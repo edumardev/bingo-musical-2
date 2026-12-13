@@ -24,9 +24,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -43,6 +43,15 @@ jobs:
           else
             id=$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40 | sed -E 's/-+$//')
             echo "id=$id" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comprobar credencial de Firebase
+        env:
+          HAS_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO != '' }}
+        run: |
+          if [ "$HAS_SECRET" != "true" ]; then
+            echo "::error::Falta el secreto FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO. Mira la sección 'Despliegue automático' del README."
+            exit 1
           fi
 
       - name: Desplegar en producción
