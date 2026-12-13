@@ -62,3 +62,9 @@ El workflow `.github/workflows/deploy.yml` despliega en Firebase Hosting sin nec
 - Para desplegar una rama a mano: **Actions → Desplegar en Firebase → Run workflow** y elige la rama.
 
 Necesita el secreto de repositorio `FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO` con el JSON de una cuenta de servicio de Google Cloud con el rol *Firebase Hosting Admin* (y *API Keys Viewer*), del proyecto `bingo-musical-premo`.
+
+## Imprimir cartones
+
+En la pantalla de inicio, **Imprimir cartones** genera un PDF A4 con 4 cartones por hoja. Eliges la temática, cuántos cartones y si los números van al azar o seguidos. Cada cartón lleva impreso su número, que es el que se escribe en **Comprobar** durante la partida.
+
+Las temáticas con plantilla (`cardTemplate` + `cardLayout` en `src/themes.json`) escriben las canciones en las casillas vacías de la imagen. Las demás usan un diseño genérico.
