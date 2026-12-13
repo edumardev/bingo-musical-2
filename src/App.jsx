@@ -1,17 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
 import { THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
-import { cardAt, countCards, CARD_SIZE } from "./lib/combinations";
+import { cardAt, countCards, isMobileCard, CARD_SIZE } from "./lib/combinations";
 import PrintScreen from "./PrintScreen";
 import AdminScreen from "./AdminScreen";
+import MobileCard from "./MobileCard";
+import SharePanel from "./SharePanel";
 
 const STORAGE_KEY = "bingo-musical:partida";
+
+// Código corto de cada partida: va en el enlace de los cartones del móvil para
+// que una partida nueva reparta cartones nuevos.
+const newGameCode = () => Math.random().toString(36).slice(2, 8);
+
+// …/#jugar/<temática>/<partida> abre el cartón del móvil.
+function mobileRoute() {
+  const match = window.location.hash.match(/^#jugar\/([\w-]+)\/([\w-]+)$/);
+  return match ? { themeId: match[1], gameCode: match[2] } : null;
+}
 
 function loadSavedGame() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && themeById(saved.themeId) && Array.isArray(saved.drawn)) {
-      return saved;
+      return { code: newGameCode(), ...saved };
     }
   } catch {
     // Partida guardada corrupta: se ignora.
@@ -25,11 +37,15 @@ export default function App() {
   const [error, setError] = useState(null);
   const [printing, setPrinting] = useState(false);
   const [admin, setAdmin] = useState(() => window.location.hash === "#admin");
+  const [mobile, setMobile] = useState(mobileRoute);
 
   // El área de administración tiene su propia dirección (…/#admin) para
   // poder guardarla en favoritos.
   useEffect(() => {
-    const onHash = () => setAdmin(window.location.hash === "#admin");
+    const onHash = () => {
+      setAdmin(window.location.hash === "#admin");
+      setMobile(mobileRoute());
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -60,11 +76,12 @@ export default function App() {
     };
   }, [themeId]);
 
-  const start = (id) => setGame({ themeId: id, drawn: [] });
+  const start = (id) => setGame({ themeId: id, drawn: [], code: newGameCode() });
   const exit = () => {
     if (window.confirm("¿Terminar la partida actual?")) setGame(null);
   };
 
+  if (mobile) return <MobileCard key={`${mobile.themeId}/${mobile.gameCode}`} {...mobile} />;
   if (admin) return <AdminScreen onBack={() => openAdmin(false)} />;
   if (!game && printing) return <PrintScreen onBack={() => setPrinting(false)} />;
   if (!game) return <StartScreen onStart={start} onPrint={() => setPrinting(true)} onAdmin={() => openAdmin(true)} />;
@@ -87,6 +104,7 @@ export default function App() {
     <GameScreen
       theme={themeById(game.themeId)}
       songs={songs}
+      gameCode={game.code}
       drawn={game.drawn}
       setDrawn={(drawn) => setGame((g) => ({ ...g, drawn }))}
       onExit={exit}
@@ -124,7 +142,7 @@ function StartScreen({ onStart, onPrint, onAdmin }) {
   );
 }
 
-function GameScreen({ theme, songs, drawn, setDrawn, onExit }) {
+function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
   const songById = useMemo(
     () => Object.fromEntries(songs.map((s) => [s.id, s])),
     [songs]
@@ -132,6 +150,7 @@ function GameScreen({ theme, songs, drawn, setDrawn, onExit }) {
   const current = drawn.length ? songById[drawn[drawn.length - 1]] : null;
   const finished = drawn.length >= songs.length;
   const [reloadKey, setReloadKey] = useState(0);
+  const [sharing, setSharing] = useState(false);
 
   const next = () => {
     const pending = songs.filter((s) => !drawn.includes(s.id));
@@ -155,8 +174,10 @@ function GameScreen({ theme, songs, drawn, setDrawn, onExit }) {
         <span className="progress">
           {drawn.length} / {songs.length} canciones
         </span>
+        <button onClick={() => setSharing(true)}>📱 Cartones en el móvil</button>
         <button onClick={onExit}>Terminar partida</button>
       </header>
+      {sharing && <SharePanel theme={theme} gameCode={gameCode} onClose={() => setSharing(false)} />}
 
       <section className="panel player">
         {current ? (
@@ -242,6 +263,7 @@ function CardChecker({ songs, drawn }) {
             {missing.length
               ? `Cartón ${checked}: faltan ${missing.length} de ${CARD_SIZE}`
               : `🎉 ¡Cartón ${checked} ganador!`}
+            {isMobileCard(songs.length, checked) && " 📱"}
           </p>
           <ul className="card-songs">
             {card.map((id) => (
