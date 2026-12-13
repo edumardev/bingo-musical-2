@@ -295,5 +295,13 @@
     "name": "Bingo Años 90",
     "emoji": "💿",
     "songs": "/songs-noventa.csv"
+  },
+  {
+    "id": "frases",
+    "name": "Bingo Frases célebres",
+    "emoji": "💬",
+    "songs": "/songs-frases.csv",
+    "tipo": "frases",
+    "incompleta": true
   }
 ]
