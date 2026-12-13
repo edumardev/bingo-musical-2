@@ -14,6 +14,12 @@ La partida se guarda en el navegador, así que recargar la página no la pierde.
 
 Cada cartón tiene 10 canciones. Su número es la posición de esa combinación en orden lexicográfico (empezando en 0), así que hay tantos cartones como combinaciones de 10 canciones: 646.646 con 22 canciones o 1.961.256 con 24. El cálculo está en `src/lib/combinations.js`.
 
+Los números se reparten en dos mitades que no se pisan: la primera mitad para los cartones impresos y la segunda para los del móvil, así que un cartón del móvil nunca coincide con uno impreso desde la app.
+
+## Jugar desde el móvil
+
+Durante la partida, el botón **📱 Cartones en el móvil** muestra un código QR y un enlace (`…/#jugar/<temática>/<partida>`). Al abrirlo, cada móvil recibe un cartón al azar de la mitad reservada al móvil y ya se puede jugar: se toca una canción para marcarla o desmarcarla. El cartón y las marcas se guardan en el propio móvil, así que recargar o cerrar el navegador no los pierde. Cada partida nueva tiene su propio enlace y reparte cartones nuevos. El presentador comprueba un cartón del móvil igual que uno impreso, escribiendo su número en **Comprobar** (aparece con 📱).
+
 ## Crear una temática nueva (automático)
 
 1. Crea `temas/<id>.json` con el nombre, un emoji y las canciones en formato `Artista - Título` (mínimo 10):

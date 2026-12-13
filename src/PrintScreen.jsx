@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
-import { countCards } from "./lib/combinations";
+import { printableCards } from "./lib/combinations";
 import { buildCardsPdf, randomCardNumbers } from "./lib/cardsPdf";
 
 const MAX_CARDS = 400;
@@ -28,7 +28,8 @@ export default function PrintScreen({ onBack }) {
   }, [themeId]);
 
   const theme = themeById(themeId);
-  const total = songs ? countCards(songs.length) : 0;
+  // Solo la primera mitad de números: la otra es para los cartones del móvil.
+  const total = songs ? printableCards(songs.length) : 0;
   const n = Math.max(1, Math.min(MAX_CARDS, Number(count) || 0));
   const start = Math.max(0, Number(from) || 0);
   const invalidRange = mode === "range" && start + n > total;
@@ -66,7 +67,7 @@ export default function PrintScreen({ onBack }) {
         </label>
         <p className="muted">
           {songs
-            ? `${songs.length} canciones · ${total.toLocaleString("es-ES")} cartones posibles · ${
+            ? `${songs.length} canciones · ${total.toLocaleString("es-ES")} cartones imprimibles · ${
                 theme.cardTemplate ? "plantilla propia" : "diseño genérico"
               }`
             : "Cargando canciones…"}

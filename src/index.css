@@ -256,3 +256,64 @@ a.button {
 .warn-box { border: 1px solid rgba(255, 200, 97, 0.5); background: rgba(255, 200, 97, 0.08); border-radius: 10px; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .warn-box label { display: flex; gap: 0.5rem; align-items: center; }
 .warn-box input { width: auto; }
+
+/* Compartir los cartones del móvil */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 20, 0.8);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 20;
+}
+.share-panel { width: min(480px, 100%); align-items: center; text-align: center; }
+.share-panel .qr { width: min(320px, 70vw); aspect-ratio: 1; border-radius: 12px; background: #fff; }
+.share-link { color: var(--accent); overflow-wrap: anywhere; font-size: 0.9rem; }
+
+/* Cartón en el móvil */
+.mobile-card { max-width: 560px; padding: 1rem 0.9rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.mobile-header { text-align: center; }
+.mobile-header h1 { font-size: 1.5rem; }
+.card-number { margin: 0.3rem 0 0; color: var(--muted); }
+.card-number strong { color: var(--text); font-size: 1.3rem; letter-spacing: 0.03em; }
+.mobile-card .hint { text-align: center; }
+.mobile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.mobile-grid button {
+  width: 100%;
+  min-height: 5.5rem;
+  height: 100%;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.mobile-grid button.marked {
+  background: linear-gradient(135deg, var(--ok), #1f9e6b);
+  border-color: transparent;
+  color: #08140f;
+  position: relative;
+}
+.mobile-grid button.marked::after {
+  content: "✓";
+  position: absolute;
+  top: 0.2rem;
+  right: 0.45rem;
+  font-size: 1rem;
+}
+.bingo-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  padding: 1rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  animation: pop 0.4s ease-out;
+}
+.bingo-banner span { font-size: 1rem; font-weight: 600; }
+@keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }

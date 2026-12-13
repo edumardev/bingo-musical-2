@@ -42,3 +42,22 @@ export function cardAt(items, index, size = CARD_SIZE) {
   }
   return card;
 }
+
+// Los números de cartón se reparten en dos mitades que nunca se pisan:
+//  - la primera mitad, [0, printableCards), es para los cartones impresos;
+//  - la segunda, [printableCards, total), para los cartones del móvil.
+// Así un cartón del móvil nunca puede coincidir con uno impreso desde la app.
+export function printableCards(totalSongs) {
+  return Math.floor(countCards(totalSongs) / 2);
+}
+
+export function isMobileCard(totalSongs, number) {
+  return number >= printableCards(totalSongs) && number < countCards(totalSongs);
+}
+
+export function randomMobileCard(totalSongs) {
+  const first = printableCards(totalSongs);
+  const span = countCards(totalSongs) - first;
+  const random = crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+  return first + Math.floor(random * span);
+}
