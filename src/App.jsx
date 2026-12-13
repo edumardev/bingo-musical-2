@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
-import { cardAt, countCards, isMobileCard, CARD_SIZE } from "./lib/combinations";
 import PrintScreen from "./PrintScreen";
 import AdminScreen from "./AdminScreen";
 import MobileCard from "./MobileCard";
 import SharePanel from "./SharePanel";
+import TvScreen from "./TvScreen";
+import CardChecker from "./CardChecker";
 
 const STORAGE_KEY = "bingo-musical:partida";
 
@@ -151,6 +152,7 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
   const finished = drawn.length >= songs.length;
   const [reloadKey, setReloadKey] = useState(0);
   const [sharing, setSharing] = useState(false);
+  const [tv, setTv] = useState(false);
 
   const next = () => {
     const pending = songs.filter((s) => !drawn.includes(s.id));
@@ -158,12 +160,30 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
     const pick = pending[Math.floor(Math.random() * pending.length)];
     setDrawn([...drawn, pick.id]);
   };
+  const repeat = () => setReloadKey((k) => k + 1);
 
   const undo = () => {
     if (drawn.length && window.confirm("¿Deshacer la última canción?")) {
       setDrawn(drawn.slice(0, -1));
     }
   };
+
+  if (tv) {
+    return (
+      <TvScreen
+        theme={theme}
+        songs={songs}
+        gameCode={gameCode}
+        drawn={drawn}
+        current={current}
+        finished={finished}
+        reloadKey={reloadKey}
+        onNext={next}
+        onRepeat={repeat}
+        onExit={() => setTv(false)}
+      />
+    );
+  }
 
   return (
     <main className="screen game">
@@ -174,6 +194,7 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         <span className="progress">
           {drawn.length} / {songs.length} canciones
         </span>
+        <button className="primary" onClick={() => setTv(true)}>📺 Modo tele</button>
         <button onClick={() => setSharing(true)}>📱 Cartones en el móvil</button>
         <button onClick={onExit}>Terminar partida</button>
       </header>
@@ -200,7 +221,7 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
           <div className="video placeholder">Pulsa «Siguiente» para sacar la primera canción</div>
         )}
         <div className="actions">
-          <button onClick={() => setReloadKey((k) => k + 1)} disabled={!current}>
+          <button onClick={repeat} disabled={!current}>
             ↻ Repetir
           </button>
           <button onClick={undo} disabled={!drawn.length}>
@@ -228,79 +249,5 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         )}
       </section>
     </main>
-  );
-}
-
-function CardChecker({ songs, drawn }) {
-  const [value, setValue] = useState("");
-  const [checked, setChecked] = useState(null); // número de cartón comprobado
-  const total = countCards(songs.length);
-  const ids = useMemo(() => songs.map((s) => s.id), [songs]);
-  const names = useMemo(
-    () => Object.fromEntries(songs.map((s) => [s.id, s.name])),
-    [songs]
-  );
-
-  const check = (e) => {
-    e.preventDefault();
-    setChecked(value.trim() === "" ? null : Number(value));
-  };
-
-  let result = null;
-  if (checked !== null) {
-    const card = cardAt(ids, checked);
-    if (!card) {
-      result = (
-        <p className="error">
-          Número de cartón no válido. Debe estar entre 0 y {(total - 1).toLocaleString("es-ES")}.
-        </p>
-      );
-    } else {
-      const missing = card.filter((id) => !drawn.includes(id));
-      result = (
-        <div className={`card-result ${missing.length ? "" : "winner"}`}>
-          <p className="verdict">
-            {missing.length
-              ? `Cartón ${checked}: faltan ${missing.length} de ${CARD_SIZE}`
-              : `🎉 ¡Cartón ${checked} ganador!`}
-            {isMobileCard(songs.length, checked) && " 📱"}
-          </p>
-          <ul className="card-songs">
-            {card.map((id) => (
-              <li key={id} className={drawn.includes(id) ? "hit" : "miss"}>
-                <span className="song-id">{id}</span> {names[id]}
-              </li>
-            ))}
-          </ul>
-        </div>
-      );
-    }
-  }
-
-  return (
-    <div className="checker">
-      <form onSubmit={check}>
-        <input
-          type="number"
-          inputMode="numeric"
-          placeholder="Nº de cartón"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-        />
-        <button type="submit" className="primary">
-          Comprobar
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setValue("");
-            setChecked(null);
-          }}
-        >
-          Limpiar
-        </button>
-      </form>
-      {result}
-    </div>
   );
 }
