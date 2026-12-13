@@ -153,7 +153,7 @@ export function serialize(theme, kind, tema, songs) {
     canciones.push(entry);
     if (resolved) {
       lock[cancion] = resolved;
-      filas.push({ id: i + 1, nombre: nombreCsv(cancion), url: urlEmbed(resolved.video, resolved.inicio, resolved.fin) });
+      filas.push({ id: i + 1, nombre: nombreCsv(cancion, tema.tipo), url: urlEmbed(resolved.video, resolved.inicio, resolved.fin) });
     }
   });
   const json = (data) => JSON.stringify(data, null, 2) + "\n";

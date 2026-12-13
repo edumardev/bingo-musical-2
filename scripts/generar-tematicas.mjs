@@ -303,15 +303,16 @@ async function generarTematica(fichero) {
   const filas = resultado
     .map((r, i) => ({ r, id: i + 1 }))
     .filter(({ r }) => !r.error)
-    .map(({ r, id }) => ({ id, nombre: nombreCsv(r.cancion), url: urlEmbed(r.video, r.inicio, r.fin) }));
+    .map(({ r, id }) => ({ id, nombre: nombreCsv(r.cancion, tema.tipo), url: urlEmbed(r.video, r.inicio, r.fin) }));
   writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), construirCsv(filas));
 
   const validas = filas.length;
+  const repetidos = [...new Set(filas.map((f) => f.nombre).filter((n, i, a) => a.indexOf(n) !== i))];
   const informe = [
     `# Informe de ${tema.name}`,
     "",
     esFrases
-      ? `Cada fragmento empieza unos segundos antes de la frase y acaba justo después. La columna «Transcripción» es lo que dicen los subtítulos alrededor de la frase. Revisa sobre todo las filas con aviso.${validas < 10 ? `\n\n**Faltan ${10 - validas} frases para poder jugar** (cada cartón lleva 10). Con 20 o más hay cartones de sobra para una partida.` : ""}`
+      ? `Cada fragmento empieza unos segundos antes de la frase y acaba justo después. La columna «Transcripción» es lo que dicen los subtítulos alrededor de la frase. Revisa sobre todo las filas con aviso.${validas < 10 ? `\n\n**Faltan ${10 - validas} frases para poder jugar** (cada cartón lleva 10). Con 20 o más hay cartones de sobra para una partida.` : ""}${repetidos.length ? `\n\n⚠️ En el cartón solo sale quién dice la frase, y estas aparecen más de una vez (no se distinguirían): ${repetidos.join(", ")}. Añade la obra entre paréntesis para diferenciarlas.` : ""}`
       : `Fragmentos de ${duracion} s. Revisa sobre todo las filas con aviso.`,
     "",
     esFrases ? "| # | Frase | Vídeo | Tramo | Transcripción | Aviso |" : "| # | Canción | Vídeo | Tramo | Letra del tramo | Aviso |",
