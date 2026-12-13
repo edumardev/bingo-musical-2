@@ -1,0 +1,29 @@
+[
+  {
+    "id": "peliculas",
+    "name": "Bingo Películas",
+    "emoji": "🎬",
+    "songs": "/songsPeliculas.csv",
+    "cardTemplate": "/bingoPeliculas.png"
+  },
+  {
+    "id": "actual",
+    "name": "Bingo Actual",
+    "emoji": "🎧",
+    "songs": "/songsActual.csv",
+    "cardTemplate": "/bingoActual.png"
+  },
+  {
+    "id": "antiguo",
+    "name": "Bingo Antiguo",
+    "emoji": "📻",
+    "songs": "/songsAntiguo.csv",
+    "cardTemplate": "/bingoAntiguo.png"
+  },
+  {
+    "id": "noventa",
+    "name": "Bingo Años 90",
+    "emoji": "💿",
+    "songs": "/songs-noventa.csv"
+  }
+]

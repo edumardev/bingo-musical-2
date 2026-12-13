@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   checks: write
   pull-requests: write
 
@@ -32,6 +32,23 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Genera las temáticas nuevas o cambiadas de temas/*.json y guarda el
+      # resultado en la rama (CSV, informe y registro en src/themes.json).
+      - name: Generar temáticas
+        run: |
+          pipx install yt-dlp
+          node scripts/generar-tematicas.mjs
+
+      - name: Guardar temáticas generadas
+        run: |
+          if [ -n "$(git status --porcelain public src temas)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public src temas
+            git commit -m "Generar temáticas"
+            git push
+          fi
       - run: npm run lint
       - run: npm run build
 

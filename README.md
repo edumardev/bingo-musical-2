@@ -14,10 +14,32 @@ La partida se guarda en el navegador, así que recargar la página no la pierde.
 
 Cada cartón tiene 10 canciones. Su número es la posición de esa combinación en orden lexicográfico (empezando en 0), así que hay tantos cartones como combinaciones de 10 canciones: 646.646 con 22 canciones o 1.961.256 con 24. El cálculo está en `src/lib/combinations.js`.
 
-## Añadir una temática
+## Crear una temática nueva (automático)
 
-1. Crea un CSV en `public/` con las columnas `ID,NOMBRE,URL` (la URL es el enlace de inserción de YouTube, puede ser un clip). Los ID deben ser 1, 2, 3… sin huecos.
-2. Añade la temática en `src/themes.js`.
+1. Crea `temas/<id>.json` con el nombre, un emoji y las canciones en formato `Artista - Título` (mínimo 10):
+
+   ```json
+   {
+     "name": "Bingo Años 90",
+     "emoji": "💿",
+     "fragmento": 20,
+     "canciones": ["Spice Girls - Wannabe", "Oasis - Wonderwall"]
+   }
+   ```
+
+2. Haz commit en una rama. GitHub Actions ejecuta `scripts/generar-tematicas.mjs`, que para cada canción:
+   - busca el vídeo en YouTube (prefiere el audio oficial y descarta los que no se pueden insertar),
+   - busca su letra sincronizada en [LRCLIB](https://lrclib.net) con la misma duración que el vídeo,
+   - elige un tramo de `fragmento` segundos que no diga el título ni el artista, priorizando las frases que se repiten (el estribillo).
+3. El resultado se guarda en la rama (`public/songs-<id>.csv`, `src/themes.json` y `temas/<id>.informe.md` con la letra de cada tramo para revisarlo) y se despliega en la URL de vista previa.
+
+Para corregir una canción, cambia su entrada por un objeto:
+
+```json
+{ "cancion": "Oasis - Wonderwall", "inicio": "1:05", "video": "ID_DEL_VIDEO", "claves": ["anyway"] }
+```
+
+`inicio` fija el segundo de inicio, `video` fuerza un vídeo concreto y `claves` añade palabras prohibidas. Todos son opcionales.
 
 Cambiar las canciones de una temática cambia qué canciones tiene cada número de cartón, así que hay que volver a imprimir los cartones.
 
