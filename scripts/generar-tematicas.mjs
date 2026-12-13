@@ -13,11 +13,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { aSegundos, elegirFragmento, mmss, palabrasClave } from "./lib/fragmento.mjs";
+import { VERSION_GENERADOR as VERSION, construirCsv, lockVigente, nombreCsv, urlEmbed } from "./lib/formato.mjs";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 const UA = "bingo-musical-generator/1.0";
-// Subir este número hace que se regeneren todas las canciones con la lógica nueva.
-const VERSION = 2;
 const leerJson = (p, defecto) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : defecto);
 const escribirJson = (p, datos) => writeFileSync(p, JSON.stringify(datos, null, 2) + "\n");
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -124,7 +123,8 @@ async function resolver(c, duracionFragmento) {
   let aviso = null;
   if (c.inicio !== undefined) {
     const inicio = aSegundos(c.inicio);
-    fragmento = { inicio, fin: inicio + duracionFragmento, letra: [] };
+    const fin = c.fin !== undefined ? aSegundos(c.fin) : inicio + duracionFragmento;
+    fragmento = { inicio, fin, letra: [] };
     aviso = "inicio fijado a mano";
   } else if (letra?.syncedLyrics) {
     fragmento = elegirFragmento({
@@ -158,8 +158,6 @@ async function resolver(c, duracionFragmento) {
   };
 }
 
-const csvCampo = (s) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
-
 async function generarTematica(fichero) {
   const ruta = join(RAIZ, "temas", fichero);
   const tema = leerJson(ruta);
@@ -174,7 +172,7 @@ async function generarTematica(fichero) {
   let cambios = false;
   for (const c of canciones) {
     const previo = lock[c.cancion];
-    if (previo && previo.entrada === c.original && previo.version === VERSION && !previo.error) {
+    if (lockVigente(previo, c.original)) {
       resultado.push(previo);
       continue;
     }
@@ -194,16 +192,11 @@ async function generarTematica(fichero) {
     escribirJson(rutaLock, nuevoLock);
   }
 
-  const filas = ["ID,NOMBRE,URL"];
-  resultado.forEach((r, i) => {
-    if (r.error) return;
-    const url = `https://www.youtube.com/embed/${r.video}?start=${r.inicio}&end=${r.fin}&autoplay=1`;
-    // Mismo formato que las temáticas originales: «TÍTULO - ARTISTA».
-    const [artista, ...titulo] = r.cancion.split(" - ");
-    const nombre = `${titulo.join(" - ")} - ${artista}`.toUpperCase();
-    filas.push([i + 1, csvCampo(nombre), url].join(","));
-  });
-  writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), filas.join("\n") + "\n");
+  const filas = resultado
+    .map((r, i) => ({ r, id: i + 1 }))
+    .filter(({ r }) => !r.error)
+    .map(({ r, id }) => ({ id, nombre: nombreCsv(r.cancion), url: urlEmbed(r.video, r.inicio, r.fin) }));
+  writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), construirCsv(filas));
 
   const informe = [
     `# Informe de ${tema.name}`,

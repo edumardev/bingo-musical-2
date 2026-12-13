@@ -51,6 +51,9 @@ jobs:
           fi
       - run: npm run lint
       - run: npm run build
+        env:
+          # El área de administración guarda los cambios en la misma rama.
+          VITE_GIT_BRANCH: ${{ github.ref_name }}
 
       - name: Nombre del canal
         id: channel
