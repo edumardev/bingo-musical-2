@@ -21,20 +21,22 @@
       "Upside, inside out"
     ],
     "aviso": null,
-    "entrada": "\"Ricky Martin - Livin' La Vida Loca\""
+    "entrada": "\"Ricky Martin - Livin' La Vida Loca\"",
+    "version": 2
   },
   "Los del Río - Macarena": {
     "cancion": "Los del Río - Macarena",
-    "video": "2zvd1JQ0EKY",
-    "videoTitulo": "Los Del Rio - Macarena (Lyrics)",
-    "canal": "",
-    "duracionVideo": 223,
+    "video": "Z7EsuR5I8SE",
+    "videoTitulo": "Macarena",
+    "canal": "Los del Rio Oficial",
+    "duracionVideo": 250,
     "desfaseLetra": 0,
-    "inicio": 67,
-    "fin": 87,
+    "inicio": 75,
+    "fin": 95,
     "letra": [],
     "aviso": "no hay tramo sin el título",
-    "entrada": "\"Los del Río - Macarena\""
+    "entrada": "\"Los del Río - Macarena\"",
+    "version": 2
   },
   "Spice Girls - Wannabe": {
     "cancion": "Spice Girls - Wannabe",
@@ -57,7 +59,8 @@
       "So here's a story from A to Z"
     ],
     "aviso": null,
-    "entrada": "\"Spice Girls - Wannabe\""
+    "entrada": "\"Spice Girls - Wannabe\"",
+    "version": 2
   },
   "Backstreet Boys - I Want It That Way": {
     "cancion": "Backstreet Boys - I Want It That Way",
@@ -77,7 +80,8 @@
       "Ain't nothin' but a mistake (don't wanna hear you say)"
     ],
     "aviso": null,
-    "entrada": "\"Backstreet Boys - I Want It That Way\""
+    "entrada": "\"Backstreet Boys - I Want It That Way\"",
+    "version": 2
   },
   "Britney Spears - ...Baby One More Time": {
     "cancion": "Britney Spears - ...Baby One More Time",
@@ -96,15 +100,16 @@
       "When I'm not with you, I lose my mind, give me a sign"
     ],
     "aviso": null,
-    "entrada": "\"Britney Spears - ...Baby One More Time\""
+    "entrada": "\"Britney Spears - ...Baby One More Time\"",
+    "version": 2
   },
   "Shakira - Estoy Aquí": {
     "cancion": "Shakira - Estoy Aquí",
-    "video": "wkyl6YzAK-w",
-    "videoTitulo": "Shakira - Estoy Aquí (Letra/Lyrics)",
-    "canal": "Lazy Fox",
-    "duracionVideo": 233,
-    "desfaseLetra": 0,
+    "video": "pPOtQipclAg",
+    "videoTitulo": "Shakira - Estoy Aquí (Audio)",
+    "canal": "AlexAraujoVEVO",
+    "duracionVideo": 236,
+    "desfaseLetra": 1,
     "inicio": 84,
     "fin": 104,
     "letra": [
@@ -119,18 +124,20 @@
       "Mil años con otros mil más (mil años con otros mil más)"
     ],
     "aviso": null,
-    "entrada": "\"Shakira - Estoy Aquí\""
+    "entrada": "\"Shakira - Estoy Aquí\"",
+    "version": 2
   },
   "Alejandro Sanz - Corazón Partío": {
     "cancion": "Alejandro Sanz - Corazón Partío",
-    "video": "BO8qTZI0Elo",
-    "videoTitulo": "Corazón partío (Demo)",
-    "canal": "Alejandro Sanz",
-    "duracionVideo": 252,
-    "desfaseLetra": 0,
-    "inicio": 39,
-    "fin": 59,
+    "video": "UYEksVqSJXk",
+    "videoTitulo": "Alejandro Sanz - Corazón Partío",
+    "canal": "Gabriel Tovar",
+    "duracionVideo": 344,
+    "desfaseLetra": 1,
+    "inicio": 29,
+    "fin": 49,
     "letra": [
+      "Que la vida va y viene y que no se detiene",
       "¿Y qué sé yo?",
       "Pero miénteme, aunque sea dime que algo queda",
       "Entre nosotros dos, que en tu habitación",
@@ -140,13 +147,14 @@
       "Sin ningún por qué"
     ],
     "aviso": null,
-    "entrada": "\"Alejandro Sanz - Corazón Partío\""
+    "entrada": "\"Alejandro Sanz - Corazón Partío\"",
+    "version": 2
   },
   "Enrique Iglesias - Experiencia Religiosa": {
     "cancion": "Enrique Iglesias - Experiencia Religiosa",
     "video": "y-n935vlTpA",
     "videoTitulo": "Enrique Iglesias - Experiencia Religiosa",
-    "canal": "",
+    "canal": "Enrique Iglesias",
     "duracionVideo": 333,
     "desfaseLetra": 0,
     "inicio": 129,
@@ -159,7 +167,8 @@
       "Las horas pasan mejor entre tus brazos"
     ],
     "aviso": null,
-    "entrada": "\"Enrique Iglesias - Experiencia Religiosa\""
+    "entrada": "\"Enrique Iglesias - Experiencia Religiosa\"",
+    "version": 2
   },
   "Jarabe de Palo - La Flaca": {
     "cancion": "Jarabe de Palo - La Flaca",
@@ -179,7 +188,8 @@
       "Aunque sólo uno fuera"
     ],
     "aviso": null,
-    "entrada": "\"Jarabe de Palo - La Flaca\""
+    "entrada": "\"Jarabe de Palo - La Flaca\"",
+    "version": 2
   },
   "Celtas Cortos - 20 de abril": {
     "cancion": "Celtas Cortos - 20 de abril",
@@ -200,7 +210,8 @@
       "Han cambiado, sí"
     ],
     "aviso": null,
-    "entrada": "\"Celtas Cortos - 20 de abril\""
+    "entrada": "\"Celtas Cortos - 20 de abril\"",
+    "version": 2
   },
   "Héroes del Silencio - Entre dos tierras": {
     "cancion": "Héroes del Silencio - Entre dos tierras",
@@ -218,28 +229,30 @@
       "Si yo no tengo la culpa de ver que"
     ],
     "aviso": null,
-    "entrada": "\"Héroes del Silencio - Entre dos tierras\""
+    "entrada": "\"Héroes del Silencio - Entre dos tierras\"",
+    "version": 2
   },
   "Nirvana - Smells Like Teen Spirit": {
     "cancion": "Nirvana - Smells Like Teen Spirit",
-    "video": "Q6SHkQMFVlc",
-    "videoTitulo": "Nirvana - Smells Like Teen Spirit",
-    "canal": "My Music Harbourage",
-    "duracionVideo": 301,
+    "video": "JyGNABrosb8",
+    "videoTitulo": "Nirvana - Smells Like Teen Spirit [Nevermind] [HQ Sound]",
+    "canal": "Lucatone18",
+    "duracionVideo": 302,
     "desfaseLetra": 0,
     "inicio": 54,
     "fin": 74,
     "letra": [
-      "Hello, hello, hello, how low?",
-      "Hello, hello, hello, how low?",
-      "Hello, hello, hello, how low?",
+      "Hello, hello, hello, how low",
+      "Hello, hello, hello, how low",
+      "Hello, hello, hello, how low",
       "Hello, hello, hello",
       "With the lights out, it's less dangerous",
       "Here we are now, entertain us",
       "I feel stupid and contagious"
     ],
     "aviso": null,
-    "entrada": "\"Nirvana - Smells Like Teen Spirit\""
+    "entrada": "\"Nirvana - Smells Like Teen Spirit\"",
+    "version": 2
   },
   "Oasis - Wonderwall": {
     "cancion": "Oasis - Wonderwall",
@@ -257,7 +270,8 @@
       "You're gonna be the one that saves me (saves me)"
     ],
     "aviso": null,
-    "entrada": "\"Oasis - Wonderwall\""
+    "entrada": "\"Oasis - Wonderwall\"",
+    "version": 2
   },
   "Whitney Houston - I Will Always Love You": {
     "cancion": "Whitney Houston - I Will Always Love You",
@@ -276,7 +290,8 @@
       "Please, don't cry"
     ],
     "aviso": null,
-    "entrada": "\"Whitney Houston - I Will Always Love You\""
+    "entrada": "\"Whitney Houston - I Will Always Love You\"",
+    "version": 2
   },
   "Haddaway - What Is Love": {
     "cancion": "Haddaway - What Is Love",
@@ -295,7 +310,8 @@
       "Oh-whoa, whoa, ohh, ooh"
     ],
     "aviso": null,
-    "entrada": "\"Haddaway - What Is Love\""
+    "entrada": "\"Haddaway - What Is Love\"",
+    "version": 2
   },
   "Eiffel 65 - Blue (Da Ba Dee)": {
     "cancion": "Eiffel 65 - Blue (Da Ba Dee)",
@@ -304,18 +320,25 @@
     "canal": "eiffel65",
     "duracionVideo": 220,
     "desfaseLetra": 0,
-    "inicio": 54,
-    "fin": 74,
+    "inicio": 133,
+    "fin": 153,
     "letra": [
       "Da ba dee da ba daa",
       "Da ba dee da ba daa",
       "Da ba dee da ba daa",
       "Da ba dee da ba daa",
       "Da ba dee da ba daa",
-      "Da ba dee da ba daa"
+      "Da ba dee da ba daa",
+      "Inside and outside",
+      "Blue his house with a blue little window",
+      "And a blue Corvette",
+      "And everything is blue for him and himself",
+      "And everybody around",
+      "Cause he ain't got nobody to listen"
     ],
-    "aviso": null,
-    "entrada": "\"Eiffel 65 - Blue (Da Ba Dee)\""
+    "aviso": "contiene alguna palabra clave suelta",
+    "entrada": "\"Eiffel 65 - Blue (Da Ba Dee)\"",
+    "version": 2
   },
   "Aqua - Barbie Girl": {
     "cancion": "Aqua - Barbie Girl",
@@ -336,7 +359,8 @@
       "If you say, \"I'm always yours\""
     ],
     "aviso": null,
-    "entrada": "\"Aqua - Barbie Girl\""
+    "entrada": "\"Aqua - Barbie Girl\"",
+    "version": 2
   },
   "Cher - Believe": {
     "cancion": "Cher - Believe",
@@ -360,7 +384,8 @@
       "There's no talking to you"
     ],
     "aviso": null,
-    "entrada": "\"Cher - Believe\""
+    "entrada": "\"Cher - Believe\"",
+    "version": 2
   },
   "Lou Bega - Mambo No. 5": {
     "cancion": "Lou Bega - Mambo No. 5",
@@ -384,7 +409,8 @@
       "A little bit of you makes me your man"
     ],
     "aviso": null,
-    "entrada": "\"Lou Bega - Mambo No. 5\""
+    "entrada": "\"Lou Bega - Mambo No. 5\"",
+    "version": 2
   },
   "Los Rodríguez - Sin documentos": {
     "cancion": "Los Rodríguez - Sin documentos",
@@ -393,18 +419,19 @@
     "canal": "Jose Luis Rodríguez",
     "duracionVideo": 287,
     "desfaseLetra": 0,
-    "inicio": 150,
-    "fin": 170,
+    "inicio": 140,
+    "fin": 160,
     "letra": [
+      "Que lo haré por el tiempo que tuvimos",
+      "Porque no queda salida, porque pareces dormida",
       "Porque buscando tu sonrisa estaría toda mi vida",
       "Quiero ser el único que te muerda la boca",
       "Quiero saber que la vida contigo no va a terminar",
-      "¡Porque sí, porque sí, porque sí!",
-      "Porque en esta vida no quiero pasar más de un día entero sin ti",
       "¡Porque sí, porque sí, porque sí!"
     ],
     "aviso": null,
-    "entrada": "\"Los Rodríguez - Sin documentos\""
+    "entrada": "\"Los Rodríguez - Sin documentos\"",
+    "version": 2
   },
   "Mónica Naranjo - Sobreviviré": {
     "cancion": "Mónica Naranjo - Sobreviviré",
@@ -422,7 +449,8 @@
       "Yeh, eeh, eeh, eeh (Eeh)"
     ],
     "aviso": null,
-    "entrada": "\"Mónica Naranjo - Sobreviviré\""
+    "entrada": "\"Mónica Naranjo - Sobreviviré\"",
+    "version": 2
   },
   "Ella Baila Sola - Lo echamos a suertes": {
     "cancion": "Ella Baila Sola - Lo echamos a suertes",
@@ -441,7 +469,8 @@
       "Pero me cuesta tanto decirlo a la cara"
     ],
     "aviso": null,
-    "entrada": "\"Ella Baila Sola - Lo echamos a suertes\""
+    "entrada": "\"Ella Baila Sola - Lo echamos a suertes\"",
+    "version": 2
   },
   "Alanis Morissette - Ironic": {
     "cancion": "Alanis Morissette - Ironic",
@@ -460,7 +489,8 @@
       "Mr. Play It Safe was afraid to fly"
     ],
     "aviso": null,
-    "entrada": "\"Alanis Morissette - Ironic\""
+    "entrada": "\"Alanis Morissette - Ironic\"",
+    "version": 2
   },
   "Chimo Bayo - Así me gusta a mí": {
     "cancion": "Chimo Bayo - Así me gusta a mí",
@@ -469,18 +499,25 @@
     "canal": "Chimo Bayo - Topic",
     "duracionVideo": 370,
     "desfaseLetra": 0,
-    "inicio": 243,
-    "fin": 263,
+    "inicio": 77,
+    "fin": 97,
     "letra": [
+      "Que tumban-ban, que tumban",
+      "Que tepe-tepe",
+      "Tan pan-pan, que tumban, que pin",
+      "Chiqui tan, chiquiti tan-tan-tan",
+      "Que tumban-ban, que tumban",
+      "Que tepe-tepe",
+      "Tan pan-pan, que tumban, que pin",
+      "Chiqui tan, chiquiti tan-tan-tan",
+      "Que tumban-ban, que tumban",
+      "Que tepe-tepe",
+      "Tan pan-pan, que tumban, que pin",
       "Exta sí, exta no",
-      "Exta sí, exta no",
-      "Exta sí, exta no",
-      "Exta sí, exta no",
-      "(Exta sí, exta no)",
-      "(Exta sí, exta no)",
-      "(Exta sí, exta no)"
+      "Exta sí, exta no"
     ],
     "aviso": null,
-    "entrada": "\"Chimo Bayo - Así me gusta a mí\""
+    "entrada": "\"Chimo Bayo - Así me gusta a mí\"",
+    "version": 2
   }
 }
