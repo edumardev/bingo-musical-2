@@ -6,13 +6,18 @@
 //  3. Elige un fragmento que no diga el título (ver lib/fragmento.mjs).
 //  4. Escribe public/songs-<id>.csv, temas/<id>.lock.json, temas/<id>.informe.md
 //     y registra la temática en src/themes.json.
+// Las temáticas con "tipo": "frases" (frases célebres) usan en lugar de la
+// letra la transcripción del vídeo (subtítulos de YouTube) para encontrar el
+// momento en que se dice la frase; ver resolverFrase.
 // Las canciones ya resueltas en el .lock.json no se vuelven a buscar; para
 // rehacer una, bórrala del lock o cambia su entrada en el JSON.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { aSegundos, elegirFragmento, mmss, palabrasClave } from "./lib/fragmento.mjs";
+import { localizarFrase, palabrasJson3 } from "./lib/frases.mjs";
 import { VERSION_GENERADOR as VERSION, construirCsv, lockVigente, nombreCsv, urlEmbed } from "./lib/formato.mjs";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
@@ -158,6 +163,106 @@ async function resolver(c, duracionFragmento) {
   };
 }
 
+
+// ---------- Frases célebres ----------
+
+const TMP = mkdtempSync(join(tmpdir(), "frases-"));
+
+// Subtítulos en español del vídeo, como lista de palabras con su segundo.
+// Prioriza los subtítulos manuales y, si no hay, los automáticos del idioma
+// original (no las traducciones automáticas, que no cuadran con el audio).
+function transcripcion(id) {
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  const info = JSON.parse(
+    execFileSync("yt-dlp", ["-J", "--skip-download", "--no-warnings", url], { encoding: "utf8", maxBuffer: 50 * 1024 * 1024 })
+  );
+  const esEspanol = (k) => /^es(-|$)/.test(k);
+  const manuales = Object.keys(info.subtitles || {}).filter(esEspanol);
+  const automaticos = Object.entries(info.automatic_captions || {})
+    .filter(([k, formatos]) => esEspanol(k) && formatos.some((f) => f.ext === "json3" && !/[?&]tlang=/.test(f.url)))
+    .map(([k]) => k);
+  const claves = [...manuales.map((k) => [k, "--write-subs"]), ...automaticos.map((k) => [k, "--write-auto-subs"])];
+  const meta = { titulo: info.title, canal: info.channel || info.uploader || "", duracion: info.duration };
+  for (const [clave, opcion] of claves) {
+    try {
+      execFileSync(
+        "yt-dlp",
+        ["--skip-download", opcion, "--sub-langs", clave, "--sub-format", "json3", "--no-warnings", "-o", join(TMP, "%(id)s"), url],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+      );
+      const fichero = join(TMP, `${id}.${clave}.json3`);
+      if (!existsSync(fichero)) continue;
+      const lista = palabrasJson3(JSON.parse(readFileSync(fichero, "utf8")));
+      if (lista.length) return { ...meta, palabras: lista, subtitulos: `${clave}${opcion === "--write-subs" ? "" : " (automáticos)"}` };
+    } catch (e) {
+      console.log(`  subtítulos ${clave} de ${id}: ${e.message.split("\n")[0]}`);
+    }
+  }
+  return { ...meta, palabras: [], subtitulos: null };
+}
+
+// La entrada «Autor - Frase» se guarda como { artista: autor, titulo: frase }.
+// Lo que va entre paréntesis en la frase no se busca en la transcripción.
+async function resolverFrase(c, tema) {
+  const antes = tema.antes ?? 6;
+  const despues = tema.despues ?? 3;
+  const frase = (c.texto || c.titulo).replace(/\([^)]*\)/g, " ");
+  const base = { cancion: c.cancion, entrada: c.original };
+
+  if (c.video && c.inicio !== undefined) {
+    const inicio = aSegundos(c.inicio);
+    const fin = c.fin !== undefined ? aSegundos(c.fin) : inicio + antes + despues + 4;
+    return { ...base, video: c.video, inicio, fin, letra: [], aviso: "tramo fijado a mano" };
+  }
+
+  const ids = c.video ? [c.video] : buscarYoutube(c.busqueda || `${frase} ${c.artista}`, 10).filter((v) => v.duracion <= 1800).map((v) => v.id);
+  if (!ids.length) return { ...base, error: "no se encontró en YouTube" };
+
+  const probados = [];
+  let mejor = null;
+  for (const id of ids.slice(0, 8)) {
+    let t;
+    try {
+      t = transcripcion(id);
+    } catch (e) {
+      probados.push(`${id}: ${e.message.split("\n")[0].slice(0, 120)}`);
+      continue;
+    }
+    const encontrado = localizarFrase(t.palabras, frase);
+    probados.push(`${id}: ${t.subtitulos ? `${Math.round((encontrado?.score || 0) * 100)}%` : "sin subtítulos"}`);
+    if (!encontrado || encontrado.score < 0.6) continue;
+    // A igualdad de coincidencia, mejor un vídeo corto (el clip del momento).
+    const coste = -encontrado.score + (t.duracion > 600 ? 0.05 : 0);
+    if (!mejor || coste < mejor.coste) {
+      if (c.video || (await sePuedeInsertar(id))) mejor = { id, t, encontrado, coste };
+      else probados.push(`${id}: no se puede insertar`);
+    }
+    if (mejor && mejor.encontrado.score === 1) break;
+    await esperar(800);
+  }
+  console.log(`  ${probados.join(" · ")}`);
+  if (!mejor) return { ...base, error: "no se encontró la frase en los subtítulos de ningún vídeo", probados };
+
+  const { id, t, encontrado } = mejor;
+  const inicio = c.inicio !== undefined ? aSegundos(c.inicio) : Math.max(0, Math.floor(encontrado.inicio - antes));
+  const fin = c.fin !== undefined ? aSegundos(c.fin) : Math.min(t.duracion || Infinity, Math.ceil(encontrado.fin + despues));
+  return {
+    ...base,
+    video: id,
+    videoTitulo: t.titulo,
+    canal: t.canal,
+    duracionVideo: t.duracion,
+    subtitulos: t.subtitulos,
+    coincidencia: encontrado.score,
+    momento: Number(encontrado.inicio.toFixed(1)),
+    inicio,
+    fin,
+    letra: [encontrado.texto],
+    aviso: encontrado.score < 1 ? `la transcripción solo coincide en un ${Math.round(encontrado.score * 100)}%` : null,
+    probados,
+  };
+}
+
 async function generarTematica(fichero) {
   const ruta = join(RAIZ, "temas", fichero);
   const tema = leerJson(ruta);
@@ -165,8 +270,11 @@ async function generarTematica(fichero) {
   const duracion = tema.fragmento || 20;
   const rutaLock = join(RAIZ, "temas", `${id}.lock.json`);
   const lock = leerJson(rutaLock, {});
+  const esFrases = tema.tipo === "frases";
   const canciones = tema.canciones.map((e) => ({ ...entradaCancion(e), original: JSON.stringify(e) }));
-  if (canciones.length < 10) throw new Error(`${id}: hacen falta al menos 10 canciones`);
+  // Una temática de frases se puede ir completando poco a poco: con menos de
+  // 10 se genera igual pero queda marcada como incompleta (no se puede jugar).
+  if (canciones.length < 10 && !esFrases) throw new Error(`${id}: hacen falta al menos 10 canciones`);
 
   const resultado = [];
   let cambios = false;
@@ -179,7 +287,7 @@ async function generarTematica(fichero) {
     console.log(`→ ${c.cancion}`);
     let r;
     try {
-      r = await resolver(c, duracion);
+      r = esFrases ? await resolverFrase(c, tema) : await resolver(c, duracion);
     } catch (e) {
       r = { cancion: c.cancion, error: e.message.split("\n")[0], entrada: c.original };
     }
@@ -198,16 +306,19 @@ async function generarTematica(fichero) {
     .map(({ r, id }) => ({ id, nombre: nombreCsv(r.cancion), url: urlEmbed(r.video, r.inicio, r.fin) }));
   writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), construirCsv(filas));
 
+  const validas = filas.length;
   const informe = [
     `# Informe de ${tema.name}`,
     "",
-    `Fragmentos de ${duracion} s. Revisa sobre todo las filas con aviso.`,
+    esFrases
+      ? `Cada fragmento empieza unos segundos antes de la frase y acaba justo después. La columna «Transcripción» es lo que dicen los subtítulos alrededor de la frase. Revisa sobre todo las filas con aviso.${validas < 10 ? `\n\n**Faltan ${10 - validas} frases para poder jugar** (cada cartón lleva 10). Con 20 o más hay cartones de sobra para una partida.` : ""}`
+      : `Fragmentos de ${duracion} s. Revisa sobre todo las filas con aviso.`,
     "",
-    "| # | Canción | Vídeo | Tramo | Letra del tramo | Aviso |",
+    esFrases ? "| # | Frase | Vídeo | Tramo | Transcripción | Aviso |" : "| # | Canción | Vídeo | Tramo | Letra del tramo | Aviso |",
     "|---|---|---|---|---|---|",
     ...resultado.map((r, i) =>
       r.error
-        ? `| ${i + 1} | ${r.cancion} | — | — | — | ❌ ${r.error} |`
+        ? `| ${i + 1} | ${r.cancion} | — | — | ${(r.probados || []).join(" · ") || "—"} | ❌ ${r.error} |`
         : `| ${i + 1} | ${r.cancion} | [${(r.videoTitulo || r.video).replace(/\|/g, "/")}](https://www.youtube.com/watch?v=${r.video}&t=${r.inicio}) | ${mmss(r.inicio)}–${mmss(r.fin)} | ${(r.letra || []).join(" / ").replace(/\|/g, "/") || "—"} | ${r.aviso ? "⚠️ " + r.aviso : ""} |`
     ),
     "",
@@ -222,6 +333,8 @@ async function generarTematica(fichero) {
     emoji: tema.emoji || "🎵",
     songs: `/songs-${id}.csv`,
     ...(tema.cardTemplate ? { cardTemplate: tema.cardTemplate } : {}),
+    ...(esFrases ? { tipo: "frases" } : {}),
+    ...(validas < 10 ? { incompleta: true } : {}),
   };
   const i = temas.findIndex((t) => t.id === id);
   if (i >= 0) temas[i] = entrada;
@@ -230,7 +343,7 @@ async function generarTematica(fichero) {
 
   const errores = resultado.filter((r) => r.error).length;
   const avisos = resultado.filter((r) => r.aviso).length;
-  console.log(`${id}: ${resultado.length - errores} canciones, ${avisos} avisos, ${errores} errores`);
+  console.log(`${id}: ${resultado.length - errores} ${esFrases ? "frases" : "canciones"}, ${avisos} avisos, ${errores} errores`);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, informe + "\n", { flag: "a" });
 }
 

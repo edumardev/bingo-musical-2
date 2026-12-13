@@ -1,0 +1,15 @@
+{
+  "name": "Bingo Frases célebres",
+  "emoji": "💬",
+  "tipo": "frases",
+  "antes": 6,
+  "despues": 3,
+  "canciones": [
+    "Darth Vader (Star Wars) - Luke, yo soy tu padre",
+    "Bart Simpson - Multiplícate por cero",
+    "Emilio (Aquí no hay quien viva) - Un poquito de por favor",
+    "Rey Juan Carlos - ¿Por qué no te callas?",
+    "Feijóo - Anoto OT",
+    "Gran Hermano - ¿Quién me pone la pierna encima para que no levante cabeza?"
+  ]
+}

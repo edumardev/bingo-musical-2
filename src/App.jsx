@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { THEMES, themeById } from "./themes";
+import { PLAYABLE_THEMES, THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
 import { cardAt, countCards, isMobileCard, CARD_SIZE } from "./lib/combinations";
 import PrintScreen from "./PrintScreen";
@@ -113,7 +113,7 @@ export default function App() {
 }
 
 function StartScreen({ onStart, onPrint, onAdmin }) {
-  const [selected, setSelected] = useState(THEMES[0].id);
+  const [selected, setSelected] = useState(PLAYABLE_THEMES[0].id);
   return (
     <main className="screen center">
       <h1 className="title">🎵 Bingo Musical</h1>
@@ -125,9 +125,12 @@ function StartScreen({ onStart, onPrint, onAdmin }) {
             className={`theme-card ${selected === t.id ? "selected" : ""}`}
             onClick={() => setSelected(t.id)}
             aria-pressed={selected === t.id}
+            disabled={t.incompleta}
+            title={t.incompleta ? "Necesita al menos 10 elementos para poder jugar" : undefined}
           >
             <span className="theme-emoji">{t.emoji}</span>
             {t.name}
+            {t.incompleta && <small className="muted">Próximamente</small>}
           </button>
         ))}
       </div>

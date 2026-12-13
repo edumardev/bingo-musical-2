@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { THEMES, themeById } from "./themes";
+import { PLAYABLE_THEMES as THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
 import { printableCards } from "./lib/combinations";
 import { buildCardsPdf, randomCardNumbers } from "./lib/cardsPdf";
