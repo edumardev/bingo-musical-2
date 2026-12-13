@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
+import { mobileLink } from "./lib/links";
 
 // Enlace y QR para que los jugadores abran su cartón en el móvil.
-function mobileLink(themeId, gameCode) {
-  return `${window.location.origin}${window.location.pathname}#jugar/${themeId}/${gameCode}`;
-}
 
 export default function SharePanel({ theme, gameCode, onClose }) {
   const link = mobileLink(theme.id, gameCode);

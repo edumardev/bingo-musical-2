@@ -317,3 +317,115 @@ a.button {
 }
 .bingo-banner span { font-size: 1rem; font-weight: 600; }
 @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Modo tele: todo grande, pensado para verse desde el sofá */
+.tv {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 1.5vh;
+  padding: 2.5vh 3vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #3a2470 0%, var(--bg) 70%);
+}
+.tv-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: clamp(1.1rem, 3.2vh, 2.2rem); font-weight: 700; }
+.tv-theme { color: var(--muted); }
+.tv-count strong { font-size: 1.6em; color: var(--accent); }
+.tv-stage { position: relative; display: grid; place-items: center; min-height: 0; }
+.tv-message { text-align: center; z-index: 1; }
+.tv-message p { color: var(--muted); font-size: clamp(1rem, 3vh, 2rem); margin: 1vh 0 0; }
+.tv-big { font-size: clamp(2.5rem, 11vh, 8rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* El vídeo suena tapado; «No suena» lo enseña para poder darle al play. */
+.tv-video {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  max-height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.tv-video.visible { opacity: 1; pointer-events: auto; z-index: 2; }
+.tv-video iframe { width: 100%; height: 100%; border: 0; border-radius: 16px; }
+
+.tv-eq { display: flex; justify-content: center; align-items: flex-end; gap: 1.2vh; height: 16vh; margin-bottom: 3vh; }
+.tv-eq span { width: 3.5vh; border-radius: 1vh; background: linear-gradient(var(--accent), var(--accent-2)); animation: eq 0.9s ease-in-out infinite alternate; }
+.tv-eq span:nth-child(2) { animation-delay: -0.3s; }
+.tv-eq span:nth-child(3) { animation-delay: -0.6s; }
+.tv-eq span:nth-child(4) { animation-delay: -0.15s; }
+.tv-eq span:nth-child(5) { animation-delay: -0.45s; }
+@keyframes eq { from { height: 15%; } to { height: 100%; } }
+
+.tv-reveal { display: flex; align-items: center; justify-content: center; gap: 4vw; z-index: 1; animation: pop 0.4s ease-out; max-width: 100%; }
+.tv-reveal img { height: 34vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2vh; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.5); }
+.tv-title { font-size: clamp(2rem, 10vh, 7rem); font-weight: 800; line-height: 1.05; overflow-wrap: anywhere; }
+.tv-artist { font-size: clamp(1.3rem, 5.5vh, 3.5rem); color: var(--accent); font-weight: 700; margin-top: 1vh; }
+@media (orientation: portrait) {
+  .tv-reveal { flex-direction: column; text-align: center; }
+  .tv-reveal img { height: 22vh; }
+}
+
+.tv-drawn { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.8vh; justify-content: center; }
+.tv-drawn li {
+  min-width: 5.5vh;
+  padding: 0.6vh 0.8vh;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 2.6vh, 1.6rem);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.tv-drawn li.last { background: var(--accent); border-color: var(--accent); }
+
+.tv-qr {
+  position: absolute;
+  top: 9vh;
+  right: 2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5vh;
+  padding: 1vh;
+  background: #fff;
+  color: #14111f;
+  border: none;
+  font-size: clamp(0.8rem, 2vh, 1.2rem);
+  z-index: 3;
+}
+.tv-qr img { width: 18vh; height: 18vh; display: block; }
+
+.tv-controls { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.tv-controls button { font-size: clamp(1rem, 2.6vh, 1.4rem); padding: 0.6em 1.2em; }
+.tv-controls button.primary { padding: 0.6em 2em; }
+.tv-check { width: min(720px, 100%); max-height: 90vh; overflow: auto; }
+
+.tv-winner {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(10, 8, 20, 0.85);
+  cursor: pointer;
+}
+.tv-winner i { position: absolute; top: -4vh; width: 1.6vh; height: 2.6vh; border-radius: 3px; animation: confetti linear infinite; }
+@keyframes confetti { to { transform: translateY(110vh) rotate(720deg); } }
+.tv-winner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(3rem, 16vh, 11rem);
+  font-weight: 800;
+  text-align: center;
+  animation: pop 0.5s ease-out;
+  background: linear-gradient(135deg, var(--accent), #ffc861);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tv-winner-text span { font-size: 0.4em; color: var(--text); }
