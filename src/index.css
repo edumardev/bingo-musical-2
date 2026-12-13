@@ -175,3 +175,84 @@ input {
 .print-form select { font: inherit; padding: 0.6em 0.8em; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
 .print-form input[type="number"] { width: 8em; }
 .print-form .big { align-self: center; }
+
+/* Área de administración de canciones */
+.admin { display: flex; flex-direction: column; gap: 1rem; max-width: 820px; padding-bottom: 14rem; }
+.admin a { color: var(--accent); }
+.admin code { background: var(--bg); padding: 0.1em 0.4em; border-radius: 6px; }
+.small { font-size: 0.85rem; }
+.notice { color: var(--ok); margin: 0; }
+.warn { color: #ffc861; margin: 0; }
+button.link { background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; font-weight: 400; }
+button.danger { border-color: rgba(255, 107, 107, 0.5); }
+a.button {
+  display: inline-block;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.6em 1.1em;
+  font-weight: 600;
+  color: var(--text) !important;
+  background: var(--panel);
+  text-decoration: none;
+}
+.token-status { margin: 0; color: var(--muted); }
+.token-panel ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.token-panel h3 { font-size: 1.1rem; }
+.token-panel form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.token-panel input { flex: 1; min-width: 12em; }
+
+.theme-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.theme-tabs button.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+
+.song-admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.song-admin { background: var(--bg); border-radius: 10px; border: 1px solid transparent; }
+.song-admin.open { border-color: var(--accent-2); }
+.song-summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-weight: 400;
+  padding: 0.6em 0.7em;
+}
+.song-summary .song-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.badge { font-size: 0.75rem; padding: 0.1em 0.6em; border-radius: 999px; background: var(--border); color: var(--muted); white-space: nowrap; }
+.badge.new { background: rgba(60, 207, 145, 0.2); color: var(--ok); }
+.badge.edited { background: rgba(255, 200, 97, 0.2); color: #ffc861; }
+.badge.error { background: rgba(255, 107, 107, 0.2); color: var(--error); }
+
+.song-editor { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0.8rem 0.9rem; }
+.song-editor label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
+.song-editor input { width: 100%; }
+.song-editor .actions { justify-content: flex-start; }
+.time-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.time-input { display: flex; gap: 0.3rem; }
+.time-input input { width: 5.5em; text-align: center; }
+.time-input button { padding: 0.5em 0.7em; }
+
+.save-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  width: min(800px, calc(100% - 1.5rem));
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 10;
+}
+.save-bar p, .save-bar ul { margin: 0; }
+.save-bar .actions { justify-content: flex-end; }
+.warn-box { border: 1px solid rgba(255, 200, 97, 0.5); background: rgba(255, 200, 97, 0.08); border-radius: 10px; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.warn-box label { display: flex; gap: 0.5rem; align-items: center; }
+.warn-box input { width: auto; }

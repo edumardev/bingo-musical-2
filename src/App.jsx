@@ -3,6 +3,7 @@ import { THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
 import { cardAt, countCards, CARD_SIZE } from "./lib/combinations";
 import PrintScreen from "./PrintScreen";
+import AdminScreen from "./AdminScreen";
 
 const STORAGE_KEY = "bingo-musical:partida";
 
@@ -23,6 +24,19 @@ export default function App() {
   const [songs, setSongs] = useState(null);
   const [error, setError] = useState(null);
   const [printing, setPrinting] = useState(false);
+  const [admin, setAdmin] = useState(() => window.location.hash === "#admin");
+
+  // El área de administración tiene su propia dirección (…/#admin) para
+  // poder guardarla en favoritos.
+  useEffect(() => {
+    const onHash = () => setAdmin(window.location.hash === "#admin");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  const openAdmin = (on) => {
+    window.location.hash = on ? "admin" : "";
+    setAdmin(on);
+  };
 
   useEffect(() => {
     if (game) {
@@ -51,8 +65,9 @@ export default function App() {
     if (window.confirm("¿Terminar la partida actual?")) setGame(null);
   };
 
+  if (admin) return <AdminScreen onBack={() => openAdmin(false)} />;
   if (!game && printing) return <PrintScreen onBack={() => setPrinting(false)} />;
-  if (!game) return <StartScreen onStart={start} onPrint={() => setPrinting(true)} />;
+  if (!game) return <StartScreen onStart={start} onPrint={() => setPrinting(true)} onAdmin={() => openAdmin(true)} />;
   if (error) {
     return (
       <main className="screen center">
@@ -79,7 +94,7 @@ export default function App() {
   );
 }
 
-function StartScreen({ onStart, onPrint }) {
+function StartScreen({ onStart, onPrint, onAdmin }) {
   const [selected, setSelected] = useState(THEMES[0].id);
   return (
     <main className="screen center">
@@ -101,7 +116,10 @@ function StartScreen({ onStart, onPrint }) {
       <button className="primary big" onClick={() => onStart(selected)}>
         Jugar
       </button>
-      <button onClick={onPrint}>🖨️ Imprimir cartones</button>
+      <div className="actions">
+        <button onClick={onPrint}>🖨️ Imprimir cartones</button>
+        <button onClick={onAdmin}>⚙️ Canciones</button>
+      </div>
     </main>
   );
 }

@@ -68,3 +68,13 @@ Necesita el secreto de repositorio `FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO
 En la pantalla de inicio, **Imprimir cartones** genera un PDF A4 con 4 cartones por hoja. Eliges la temática, cuántos cartones y si los números van al azar o seguidos. Cada cartón lleva impreso su número, que es el que se escribe en **Comprobar** durante la partida.
 
 Las temáticas con plantilla (`cardTemplate` + `cardLayout` en `src/themes.json`) escriben las canciones en las casillas vacías de la imagen. Las demás usan un diseño genérico.
+
+## Editar canciones (área de administración)
+
+En la pantalla de inicio, **⚙️ Canciones** (o la dirección `…/#admin`) muestra las canciones de cada temática. Al tocar una se puede cambiar su nombre, el vídeo de YouTube y el fragmento (inicio y fin, con botón para probarlo), quitarla o añadir canciones nuevas.
+
+- **Seguro:** cambiar el fragmento o el vídeo. Los cartones impresos siguen valiendo.
+- **Con cuidado:** cambiar el nombre. Corregir una errata no pasa nada; poner otra canción hace que los cartones impresos muestren la anterior.
+- **Rompe los cartones impresos:** añadir o quitar canciones, porque cambia qué canciones tiene cada número de cartón. La web lo avisa y pide confirmación.
+
+Para guardar hace falta, una vez por navegador, un token de GitHub de grano fino con acceso solo a este repositorio y el permiso *Contents: Read and write* (la propia pantalla da el enlace ya rellenado). Cada guardado es un commit en la rama desde la que se desplegó la web (`main` en producción), y GitHub Actions la vuelve a desplegar en 2 o 3 minutos. En las temáticas generadas se actualizan a la vez `temas/<id>.json`, el `.lock.json` y el CSV, para que el generador no deshaga los cambios; si una canción nueva se deja sin vídeo, la busca el generador.
