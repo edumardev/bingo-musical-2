@@ -20,7 +20,11 @@ export function normalizar(texto) {
 }
 
 export function palabrasClave(titulo, artista, extra = []) {
-  const limpio = titulo.replace(/\(.*?\)|\[.*?\]|feat\..*$|ft\..*$/gi, "");
+  // Se quita lo que no es parte del título real («feat.», «Remastered»…), pero
+  // no el resto de paréntesis: en «Blue (Da Ba Dee)» lo de dentro delata.
+  const limpio = titulo
+    .replace(/[([][^)\]]*(feat|ft\.|remaster|version|versión|remix|edit|live|directo|mono|stereo)[^)\]]*[)\]]/gi, "")
+    .replace(/\b(feat|ft)\..*$/gi, "");
   const palabras = normalizar(`${limpio} ${artista}`)
     .split(" ")
     .filter((p) => p.length >= 3 && !STOPWORDS.has(p));
@@ -69,9 +73,12 @@ export function elegirFragmento({ lrc, duracionCancion, claves, duracion = 20, t
     const textos = dentro.map((x) => normalizar(x.texto));
     const conClave = textos.some((t) => claves.some((c) => contiene(t, c)));
     const conTitulo = tituloNorm && textos.some((t) => t.includes(tituloNorm));
-    const reconocible = textos.reduce((s, t) => s + (repeticiones.get(t) || 1), 0);
+    // Las frases repetidas (estribillo) puntúan más; las vocalizaciones tipo
+    // «oh oh yeah» casi nada, porque no ayudan a reconocer la canción.
+    const peso = (t) => (new Set(t.split(" ").filter((p) => p.length >= 3)).size >= 2 ? 1 : 0.3);
+    const reconocible = textos.reduce((s, t) => s + (repeticiones.get(t) || 1) * peso(t), 0);
     const posicion = inicio / duracionCancion;
-    const puntos = reconocible + (posicion > 0.15 && posicion < 0.75 ? 2 : 0);
+    const puntos = reconocible + (posicion > 0.15 && posicion < 0.75 ? 2 : 0) - (posicion > 0.85 ? 3 : 0);
     candidatos.push({ inicio, fin, conClave, conTitulo, puntos, letra: dentro.map((x) => x.texto) });
   }
 

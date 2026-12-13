@@ -16,6 +16,8 @@ import { aSegundos, elegirFragmento, mmss, palabrasClave } from "./lib/fragmento
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 const UA = "bingo-musical-generator/1.0";
+// Subir este número hace que se regeneren todas las canciones con la lógica nueva.
+const VERSION = 2;
 const leerJson = (p, defecto) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : defecto);
 const escribirJson = (p, datos) => writeFileSync(p, JSON.stringify(datos, null, 2) + "\n");
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -90,9 +92,10 @@ async function resolver(c, duracionFragmento) {
 
   // Parejas vídeo/letra ordenadas: duraciones casi iguales (para que los
   // tiempos de la letra cuadren), preferencia por los canales «- Topic»
-  // (audio oficial, misma versión que el disco) y sin directos ni versiones.
+  // (audio oficial, misma versión que el disco) y sin directos, versiones ni
+  // vídeos con letra (mostrarían el título en pantalla).
   const penal = (v) =>
-    (/ - topic$/i.test(v.canal) ? 0 : 1.5) + (/live|directo|en vivo|cover|karaoke|remix/i.test(v.titulo) ? 5 : 0);
+    (/ - topic$/i.test(v.canal) ? 0 : 1.5) + (/live|directo|en vivo|cover|karaoke|remix|demo|lyric|letra|instrumental|8d|sped up|slowed/i.test(v.titulo) ? 5 : 0);
   const opciones = [];
   for (const v of videos) {
     for (const l of letras) {
@@ -171,7 +174,7 @@ async function generarTematica(fichero) {
   let cambios = false;
   for (const c of canciones) {
     const previo = lock[c.cancion];
-    if (previo && previo.entrada === c.original && !previo.error) {
+    if (previo && previo.entrada === c.original && previo.version === VERSION && !previo.error) {
       resultado.push(previo);
       continue;
     }
@@ -182,7 +185,7 @@ async function generarTematica(fichero) {
     } catch (e) {
       r = { cancion: c.cancion, error: e.message.split("\n")[0], entrada: c.original };
     }
-    resultado.push(r);
+    resultado.push({ ...r, version: VERSION });
     cambios = true;
     await esperar(500);
   }
