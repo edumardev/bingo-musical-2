@@ -28,5 +28,15 @@ npm install
 npm run dev      # servidor local
 npm run lint
 npm run build    # genera dist/
-firebase deploy  # publica en Firebase Hosting
+firebase deploy  # publica a mano (normalmente lo hace GitHub Actions)
 ```
+
+## Despliegue automático
+
+El workflow `.github/workflows/deploy.yml` despliega en Firebase Hosting sin necesidad de ningún ordenador:
+
+- Cada commit en `main` va a producción: https://bingo-musical-premo.web.app
+- Cada commit en cualquier otra rama va a un canal de vista previa con el nombre de la rama (caduca a los 30 días). La URL aparece en el resumen de la ejecución en la pestaña **Actions**.
+- Para desplegar una rama a mano: **Actions → Desplegar en Firebase → Run workflow** y elige la rama.
+
+Necesita el secreto de repositorio `FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO` con el JSON de una cuenta de servicio de Google Cloud con el rol *Firebase Hosting Admin* (y *API Keys Viewer*), del proyecto `bingo-musical-premo`.

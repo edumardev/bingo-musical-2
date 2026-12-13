@@ -1,0 +1,72 @@
+# Despliega en Firebase Hosting:
+#  - cada commit en main va a producción (https://bingo-musical-premo.web.app)
+#  - cada commit en otra rama va a un canal de vista previa propio de esa rama
+#  - "Run workflow" en la pestaña Actions permite desplegar cualquier rama a mano
+# Necesita el secreto FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO (JSON de una
+# cuenta de servicio con permiso de Firebase Hosting Admin).
+name: Desplegar en Firebase
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Nombre del canal
+        id: channel
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "id=live" >> "$GITHUB_OUTPUT"
+          else
+            id=$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40 | sed -E 's/-+$//')
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Desplegar en producción
+        id: live
+        if: steps.channel.outputs.id == 'live'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO }}
+          projectId: bingo-musical-premo
+          channelId: live
+
+      - name: Desplegar vista previa de la rama
+        id: preview
+        if: steps.channel.outputs.id != 'live'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BINGO_MUSICAL_PREMO }}
+          projectId: bingo-musical-premo
+          channelId: ${{ steps.channel.outputs.id }}
+          expires: 30d
+
+      - name: Resumen
+        env:
+          URL: ${{ steps.live.outputs.details_url || steps.preview.outputs.details_url }}
+        run: echo "### 🚀 Desplegado en $URL" >> "$GITHUB_STEP_SUMMARY"
