@@ -5,13 +5,13 @@
     "error": "no se encontró la frase en los subtítulos de ningún vídeo",
     "probados": [
       "bI5kutUyDfM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=bI5kutUyDfM",
-      "VqWgRA9c8OM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=VqWgRA9c8OM",
-      "rrlSOtuL6eQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=rrlSOtuL6eQ",
-      "KR4cRCGUSug: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=KR4cRCGUSug",
-      "BGVZPU3eOnA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=BGVZPU3eOnA",
       "_nSvn54WCxY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_nSvn54WCxY",
+      "VqWgRA9c8OM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=VqWgRA9c8OM",
+      "cESmgjpS_gY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=cESmgjpS_gY",
       "ahyer5WRoJo: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ahyer5WRoJo",
-      "eZCo_hZLyh0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=eZCo_hZLyh0"
+      "BGVZPU3eOnA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=BGVZPU3eOnA",
+      "rrlSOtuL6eQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=rrlSOtuL6eQ",
+      "kceTRZKAIu4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=kceTRZKAIu4"
     ],
     "version": 2
   },
@@ -25,9 +25,9 @@
       "CqNGA4_ZJPc: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=CqNGA4_ZJPc",
       "IRPwXBoR8ak: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IRPwXBoR8ak",
       "VVAtBmak_QE: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=VVAtBmak_QE",
-      "DH0Mb2Gda9I: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=DH0Mb2Gda9I",
       "cgsQ-ABxjoo: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=cgsQ-ABxjoo",
-      "ovD6-HsJol4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ovD6-HsJol4"
+      "ovD6-HsJol4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ovD6-HsJol4",
+      "sp6PMAx5HoU: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=sp6PMAx5HoU"
     ],
     "version": 2
   },
@@ -37,13 +37,13 @@
     "error": "no se encontró la frase en los subtítulos de ningún vídeo",
     "probados": [
       "SG60CTAcEoA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=SG60CTAcEoA",
-      "lVWub6QhFLg: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=lVWub6QhFLg",
       "vEaGtli3kHg: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=vEaGtli3kHg",
+      "lVWub6QhFLg: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=lVWub6QhFLg",
       "IQQhYHT8w-I: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IQQhYHT8w-I",
-      "_uk7D8VviU0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_uk7D8VviU0",
       "PBARi-vfG1o: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=PBARi-vfG1o",
-      "L643VjdHDNA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=L643VjdHDNA",
-      "LoB1L4yFI-s: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=LoB1L4yFI-s"
+      "_uk7D8VviU0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_uk7D8VviU0",
+      "LoB1L4yFI-s: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=LoB1L4yFI-s",
+      "L643VjdHDNA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=L643VjdHDNA"
     ],
     "version": 2
   },
@@ -59,7 +59,7 @@
       "RVRQloej9Sk: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=RVRQloej9Sk",
       "lUZxlXkbaxM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=lUZxlXkbaxM",
       "om0iHwO4d6o: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=om0iHwO4d6o",
-      "fX9MAkzEm40: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=fX9MAkzEm40"
+      "ZXqHSHvBcAI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ZXqHSHvBcAI"
     ],
     "version": 2
   },
@@ -75,7 +75,7 @@
       "Wt7arV2S4qY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=Wt7arV2S4qY",
       "xmrvpAJZp20: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=xmrvpAJZp20",
       "kFcT-sCfcaI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=kFcT-sCfcaI",
-      "CN12l1hGmE4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=CN12l1hGmE4"
+      "dg8G8BP85MI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=dg8G8BP85MI"
     ],
     "version": 2
   },
@@ -87,11 +87,11 @@
       "v-70yZO7hk0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=v-70yZO7hk0",
       "IE2UWJMc7RY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IE2UWJMc7RY",
       "ZDLHIwyRNg8: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ZDLHIwyRNg8",
-      "_zHYYVApEvY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_zHYYVApEvY",
-      "DQCJdNiNH1g: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=DQCJdNiNH1g",
       "hRTOV3EgdhQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=hRTOV3EgdhQ",
-      "WSx3RFJc-XQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=WSx3RFJc-XQ",
-      "0awBgu64K0U: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=0awBgu64K0U"
+      "DQCJdNiNH1g: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=DQCJdNiNH1g",
+      "_zHYYVApEvY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_zHYYVApEvY",
+      "0awBgu64K0U: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=0awBgu64K0U",
+      "WSx3RFJc-XQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=WSx3RFJc-XQ"
     ],
     "version": 2
   }
