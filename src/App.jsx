@@ -1,118 +1,262 @@
-import { useEffect, useRef, useState } from "react";
-import read from "./readCsv";
-import getCombinations from "./combinations";
+import { useEffect, useMemo, useState } from "react";
+import { THEMES, themeById } from "./themes";
+import { loadSongs } from "./lib/songs";
+import { cardAt, countCards, CARD_SIZE } from "./lib/combinations";
+
+const STORAGE_KEY = "bingo-musical:partida";
+
+function loadSavedGame() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && themeById(saved.themeId) && Array.isArray(saved.drawn)) {
+      return saved;
+    }
+  } catch {
+    // Partida guardada corrupta: se ignora.
+  }
+  return null;
+}
 
 export default function App() {
-  const [url, setUrl] = useState(null);
-  const [result, setResult] = useState([]);
-  const [nums, setNums] = useState([]);
-  const [combinations, setCombinations] = useState([])
-  const [valueTicket, setValueTicket] = useState("")
-  const [resultTicket, setResultTicket] = useState("")
-  const [state, setState] = useState(0) // 0: inicio, 1: jugando
-
-  const mapData = {
-    1: ["/bingoPeliculas.png", "/songsPeliculas.csv", 0],
-    2: ["/bingoActual.png", "/songsActual.csv", 0],
-    3: ["/bingoAntiguo.png", "/songsAntiguo.csv", 0]
-  }
-  const [type, setType] = useState(1)
-  const iframeRef = useRef(null);
+  const [game, setGame] = useState(loadSavedGame); // { themeId, drawn: [ids] }
+  const [songs, setSongs] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-
-  }, [url]);
-
-  const rand = (result) => {
-    if (nums.length >= result.length - 1) {
-      return null;
+    if (game) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(game));
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
     }
+  }, [game]);
 
-    const n = Math.floor(Math.random() * (result.length - 1)) + 1;
-    if (nums.includes(n)) {
-      return rand(result);
-    }
+  const themeId = game?.themeId;
+  useEffect(() => {
+    if (!themeId) return;
+    let cancelled = false;
+    setSongs(null);
+    setError(null);
+    loadSongs(themeById(themeId).songs)
+      .then((list) => !cancelled && setSongs(list))
+      .catch((e) => !cancelled && setError(e.message));
+    return () => {
+      cancelled = true;
+    };
+  }, [themeId]);
 
-    return n;
+  const start = (id) => setGame({ themeId: id, drawn: [] });
+  const exit = () => {
+    if (window.confirm("¿Terminar la partida actual?")) setGame(null);
   };
 
-  const next = async () => {
-    if (state === 0) {
-      const r = await read(mapData[type][1])
-      setResult(r);
-      const ids = r.slice(1).map(r => parseInt(r[0]))
-      setCombinations(getCombinations(ids, 10))
+  if (!game) return <StartScreen onStart={start} />;
+  if (error) {
+    return (
+      <main className="screen center">
+        <p className="error">{error}</p>
+        <button onClick={() => setGame(null)}>Volver</button>
+      </main>
+    );
+  }
+  if (!songs) {
+    return (
+      <main className="screen center">
+        <p>Cargando canciones…</p>
+      </main>
+    );
+  }
+  return (
+    <GameScreen
+      theme={themeById(game.themeId)}
+      songs={songs}
+      drawn={game.drawn}
+      setDrawn={(drawn) => setGame((g) => ({ ...g, drawn }))}
+      onExit={exit}
+    />
+  );
+}
 
-      setState(1)
+function StartScreen({ onStart }) {
+  const [selected, setSelected] = useState(THEMES[0].id);
+  return (
+    <main className="screen center">
+      <h1 className="title">🎵 Bingo Musical</h1>
+      <p className="subtitle">Elige la temática y empieza a jugar</p>
+      <div className="theme-grid">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            className={`theme-card ${selected === t.id ? "selected" : ""}`}
+            onClick={() => setSelected(t.id)}
+            aria-pressed={selected === t.id}
+          >
+            <span className="theme-emoji">{t.emoji}</span>
+            {t.name}
+          </button>
+        ))}
+      </div>
+      <button className="primary big" onClick={() => onStart(selected)}>
+        Jugar
+      </button>
+    </main>
+  );
+}
 
-      const num = rand(r);
-      nums.push(num);
-      if (!num) {
-        return;
-      }
-      setUrl(r[num][2]);
+function GameScreen({ theme, songs, drawn, setDrawn, onExit }) {
+  const songById = useMemo(
+    () => Object.fromEntries(songs.map((s) => [s.id, s])),
+    [songs]
+  );
+  const current = drawn.length ? songById[drawn[drawn.length - 1]] : null;
+  const finished = drawn.length >= songs.length;
+  const [reloadKey, setReloadKey] = useState(0);
 
-      return
-    }
-
-    const num = rand(result);
-    nums.push(num);
-    if (!num) {
-      return;
-    }
-    setUrl(result[num][2]);
+  const next = () => {
+    const pending = songs.filter((s) => !drawn.includes(s.id));
+    if (!pending.length) return;
+    const pick = pending[Math.floor(Math.random() * pending.length)];
+    setDrawn([...drawn, pick.id]);
   };
 
-  const check = () => {
-    const valuesIncorrect = combinations[valueTicket].filter(value => !nums.includes(value))
-    setResultTicket(valuesIncorrect.length > 0 ? valuesIncorrect : ["Ganador!"])
+  const undo = () => {
+    if (drawn.length && window.confirm("¿Deshacer la última canción?")) {
+      setDrawn(drawn.slice(0, -1));
+    }
+  };
+
+  return (
+    <main className="screen game">
+      <header className="topbar">
+        <h2>
+          {theme.emoji} {theme.name}
+        </h2>
+        <span className="progress">
+          {drawn.length} / {songs.length} canciones
+        </span>
+        <button onClick={onExit}>Terminar partida</button>
+      </header>
+
+      <section className="panel player">
+        {current ? (
+          <>
+            <h3>
+              #{drawn.length} · {current.name}
+            </h3>
+            <div className="video">
+              <iframe
+                key={`${current.id}-${reloadKey}`}
+                src={current.url}
+                title={current.name}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </>
+        ) : (
+          <div className="video placeholder">Pulsa «Siguiente» para sacar la primera canción</div>
+        )}
+        <div className="actions">
+          <button onClick={() => setReloadKey((k) => k + 1)} disabled={!current}>
+            ↻ Repetir
+          </button>
+          <button onClick={undo} disabled={!drawn.length}>
+            ↶ Deshacer
+          </button>
+          <button className="primary" onClick={next} disabled={finished}>
+            {finished ? "No quedan canciones" : "Siguiente ▶"}
+          </button>
+        </div>
+        <CardChecker songs={songs} drawn={drawn} />
+      </section>
+
+      <section className="panel list">
+        <h3>Canciones sorteadas</h3>
+        {drawn.length === 0 ? (
+          <p className="muted">Todavía no ha sonado ninguna.</p>
+        ) : (
+          <ol reversed>
+            {[...drawn].reverse().map((id) => (
+              <li key={id}>
+                <span className="song-id">{id}</span> {songById[id].name}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </main>
+  );
+}
+
+function CardChecker({ songs, drawn }) {
+  const [value, setValue] = useState("");
+  const [checked, setChecked] = useState(null); // número de cartón comprobado
+  const total = countCards(songs.length);
+  const ids = useMemo(() => songs.map((s) => s.id), [songs]);
+  const names = useMemo(
+    () => Object.fromEntries(songs.map((s) => [s.id, s.name])),
+    [songs]
+  );
+
+  const check = (e) => {
+    e.preventDefault();
+    setChecked(value.trim() === "" ? null : Number(value));
+  };
+
+  let result = null;
+  if (checked !== null) {
+    const card = cardAt(ids, checked);
+    if (!card) {
+      result = (
+        <p className="error">
+          Número de cartón no válido. Debe estar entre 0 y {(total - 1).toLocaleString("es-ES")}.
+        </p>
+      );
+    } else {
+      const missing = card.filter((id) => !drawn.includes(id));
+      result = (
+        <div className={`card-result ${missing.length ? "" : "winner"}`}>
+          <p className="verdict">
+            {missing.length
+              ? `Cartón ${checked}: faltan ${missing.length} de ${CARD_SIZE}`
+              : `🎉 ¡Cartón ${checked} ganador!`}
+          </p>
+          <ul className="card-songs">
+            {card.map((id) => (
+              <li key={id} className={drawn.includes(id) ? "hit" : "miss"}>
+                <span className="song-id">{id}</span> {names[id]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
   }
 
   return (
-    <div style={{ display: "flex", justifyContent: "center" }}>
-      {state === 1 && <div class="column1">
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <h2>Cancion actual</h2>
-          {url && (
-            <iframe
-              ref={iframeRef}
-              width="560"
-              height="315"
-              src={url}
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-            </iframe>
-          )}
-          <div style={{ display: "flex", justifyContent: "space-around", marginTop: "15px", marginBottom: "25px" }}>
-            <button onClick={() => iframeRef.current.src = iframeRef.current.src}>Refrescar</button>
-            <button onClick={next}>Siguiente</button>
-          </div>
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <input type="number" value={valueTicket} onChange={e => setValueTicket(e.target.value)}></input>
-            <button onClick={check} style={{ marginLeft: "5px", marginRight: "5px"}}>Comprobar</button>
-            <button onClick={() => setResultTicket("")}>Limpiar</button>
-            <div>{resultTicket ? resultTicket.join("-") : ""}</div>
-          </div>
-        </div>
-      </div>}
-      {state === 1 && <div class="column2" style={{ width: "560px", marginLeft: "25px" }}>
-        <h2>Lista juego</h2>
-        <ul>
-          {nums.map(n => <li>{n + "-" + result[n][1]}</li>)}
-        </ul>
-      </div>}
-      {state === 0 && <div style={{ display: "flex", flexDirection: "column", alignItems: "center", height: "200px", justifyContent: "space-around" }}>
-        <h1>BINGO MUSICAL</h1>
-        <select value={type} onChange={e => setType(e.target.value)}>
-          <option value={1}>Bingo Peliculas</option>
-          <option value={2}>Bingo Actual</option>
-          <option value={3}>Bingo Antiguo</option>
-        </select>
-        <button onClick={next}>Jugar</button>
-        <link rel="Ticket" href="/ticket" />
-      </div>}
+    <div className="checker">
+      <form onSubmit={check}>
+        <input
+          type="number"
+          inputMode="numeric"
+          placeholder="Nº de cartón"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" className="primary">
+          Comprobar
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setValue("");
+            setChecked(null);
+          }}
+        >
+          Limpiar
+        </button>
+      </form>
+      {result}
     </div>
   );
 }
