@@ -190,17 +190,18 @@ async function generarTematica(fichero) {
     await esperar(500);
   }
   const nuevoLock = Object.fromEntries(resultado.map((r) => [r.cancion, r]));
-  if (!cambios && Object.keys(nuevoLock).length === Object.keys(lock).length) {
-    console.log(`${id}: sin cambios`);
-    return;
+  if (cambios || Object.keys(nuevoLock).length !== Object.keys(lock).length) {
+    escribirJson(rutaLock, nuevoLock);
   }
-  escribirJson(rutaLock, nuevoLock);
 
   const filas = ["ID,NOMBRE,URL"];
   resultado.forEach((r, i) => {
     if (r.error) return;
     const url = `https://www.youtube.com/embed/${r.video}?start=${r.inicio}&end=${r.fin}&autoplay=1`;
-    filas.push([i + 1, csvCampo(r.cancion.toUpperCase()), url].join(","));
+    // Mismo formato que las temáticas originales: «TÍTULO - ARTISTA».
+    const [artista, ...titulo] = r.cancion.split(" - ");
+    const nombre = `${titulo.join(" - ")} - ${artista}`.toUpperCase();
+    filas.push([i + 1, csvCampo(nombre), url].join(","));
   });
   writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), filas.join("\n") + "\n");
 

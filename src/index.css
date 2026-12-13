@@ -166,3 +166,12 @@ input {
   font-weight: 700;
   color: var(--accent);
 }
+
+.title.small { font-size: clamp(2rem, 5vw, 3rem); }
+.print-form { width: min(460px, 100%); text-align: left; gap: 0.9rem; }
+.print-form label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
+.print-form label.radio { flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 400; flex-wrap: wrap; }
+.print-form fieldset { border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; margin: 0; }
+.print-form select { font: inherit; padding: 0.6em 0.8em; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.print-form input[type="number"] { width: 8em; }
+.print-form .big { align-self: center; }

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { THEMES, themeById } from "./themes";
 import { loadSongs } from "./lib/songs";
 import { cardAt, countCards, CARD_SIZE } from "./lib/combinations";
+import PrintScreen from "./PrintScreen";
 
 const STORAGE_KEY = "bingo-musical:partida";
 
@@ -21,6 +22,7 @@ export default function App() {
   const [game, setGame] = useState(loadSavedGame); // { themeId, drawn: [ids] }
   const [songs, setSongs] = useState(null);
   const [error, setError] = useState(null);
+  const [printing, setPrinting] = useState(false);
 
   useEffect(() => {
     if (game) {
@@ -49,7 +51,8 @@ export default function App() {
     if (window.confirm("¿Terminar la partida actual?")) setGame(null);
   };
 
-  if (!game) return <StartScreen onStart={start} />;
+  if (!game && printing) return <PrintScreen onBack={() => setPrinting(false)} />;
+  if (!game) return <StartScreen onStart={start} onPrint={() => setPrinting(true)} />;
   if (error) {
     return (
       <main className="screen center">
@@ -76,7 +79,7 @@ export default function App() {
   );
 }
 
-function StartScreen({ onStart }) {
+function StartScreen({ onStart, onPrint }) {
   const [selected, setSelected] = useState(THEMES[0].id);
   return (
     <main className="screen center">
@@ -98,6 +101,7 @@ function StartScreen({ onStart }) {
       <button className="primary big" onClick={() => onStart(selected)}>
         Jugar
       </button>
+      <button onClick={onPrint}>🖨️ Imprimir cartones</button>
     </main>
   );
 }
