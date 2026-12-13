@@ -19,5 +19,11 @@
     "emoji": "📻",
     "songs": "/songsAntiguo.csv",
     "cardTemplate": "/bingoAntiguo.png"
+  },
+  {
+    "id": "noventa",
+    "name": "Bingo Años 90",
+    "emoji": "💿",
+    "songs": "/songs-noventa.csv"
   }
 ]
