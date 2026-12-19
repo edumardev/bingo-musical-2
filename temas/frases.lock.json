@@ -1,98 +1,102 @@
 {
   "Darth Vader (Star Wars) - Luke, yo soy tu padre": {
     "cancion": "Darth Vader (Star Wars) - Luke, yo soy tu padre",
-    "entrada": "\"Darth Vader (Star Wars) - Luke, yo soy tu padre\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "bI5kutUyDfM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=bI5kutUyDfM",
-      "_nSvn54WCxY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_nSvn54WCxY",
-      "VqWgRA9c8OM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=VqWgRA9c8OM",
-      "cESmgjpS_gY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=cESmgjpS_gY",
-      "ahyer5WRoJo: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ahyer5WRoJo",
-      "BGVZPU3eOnA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=BGVZPU3eOnA",
-      "rrlSOtuL6eQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=rrlSOtuL6eQ",
-      "kceTRZKAIu4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=kceTRZKAIu4"
-    ],
+    "entrada": "{\"cancion\":\"Darth Vader (Star Wars) - Luke, yo soy tu padre\",\"video\":\"FetTsrYnGqM\",\"inicio\":\"1:02\",\"fin\":\"1:20\"}",
+    "video": "FetTsrYnGqM",
+    "inicio": 62,
+    "fin": 80,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   },
-  "Bart Simpson - Multiplícate por cero": {
-    "cancion": "Bart Simpson - Multiplícate por cero",
-    "entrada": "\"Bart Simpson - Multiplícate por cero\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "l9L1J8qvJPs: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=l9L1J8qvJPs",
-      "FMuxTPMv07Q: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=FMuxTPMv07Q",
-      "CqNGA4_ZJPc: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=CqNGA4_ZJPc",
-      "IRPwXBoR8ak: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IRPwXBoR8ak",
-      "VVAtBmak_QE: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=VVAtBmak_QE",
-      "cgsQ-ABxjoo: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=cgsQ-ABxjoo",
-      "ovD6-HsJol4: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ovD6-HsJol4",
-      "sp6PMAx5HoU: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=sp6PMAx5HoU"
-    ],
+  "Bart Simpson (Los Simpson) - Multiplícate por cero": {
+    "cancion": "Bart Simpson (Los Simpson) - Multiplícate por cero",
+    "entrada": "{\"cancion\":\"Bart Simpson (Los Simpson) - Multiplícate por cero\",\"video\":\"IRPwXBoR8ak\",\"inicio\":0,\"fin\":10}",
+    "video": "IRPwXBoR8ak",
+    "inicio": 0,
+    "fin": 10,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   },
   "Emilio (Aquí no hay quien viva) - Un poquito de por favor": {
     "cancion": "Emilio (Aquí no hay quien viva) - Un poquito de por favor",
-    "entrada": "\"Emilio (Aquí no hay quien viva) - Un poquito de por favor\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "SG60CTAcEoA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=SG60CTAcEoA",
-      "vEaGtli3kHg: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=vEaGtli3kHg",
-      "lVWub6QhFLg: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=lVWub6QhFLg",
-      "IQQhYHT8w-I: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IQQhYHT8w-I",
-      "PBARi-vfG1o: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=PBARi-vfG1o",
-      "_uk7D8VviU0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_uk7D8VviU0",
-      "LoB1L4yFI-s: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=LoB1L4yFI-s",
-      "L643VjdHDNA: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=L643VjdHDNA"
-    ],
+    "entrada": "{\"cancion\":\"Emilio (Aquí no hay quien viva) - Un poquito de por favor\",\"video\":\"SG60CTAcEoA\",\"inicio\":0,\"fin\":9}",
+    "video": "SG60CTAcEoA",
+    "inicio": 0,
+    "fin": 9,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   },
   "Rey Juan Carlos - ¿Por qué no te callas?": {
     "cancion": "Rey Juan Carlos - ¿Por qué no te callas?",
-    "entrada": "\"Rey Juan Carlos - ¿Por qué no te callas?\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "wizlL5acKEM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=wizlL5acKEM",
-      "e593L94DA2E: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=e593L94DA2E",
-      "NlD-mhz0Y0Y: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=NlD-mhz0Y0Y",
-      "dRi9KnVkxjU: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=dRi9KnVkxjU",
-      "RVRQloej9Sk: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=RVRQloej9Sk",
-      "lUZxlXkbaxM: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=lUZxlXkbaxM",
-      "om0iHwO4d6o: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=om0iHwO4d6o",
-      "ZXqHSHvBcAI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ZXqHSHvBcAI"
-    ],
+    "entrada": "{\"cancion\":\"Rey Juan Carlos - ¿Por qué no te callas?\",\"video\":\"wizlL5acKEM\",\"inicio\":\"0:53\",\"fin\":\"1:04\"}",
+    "video": "wizlL5acKEM",
+    "inicio": 53,
+    "fin": 64,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   },
-  "Feijóo - Anoto OT": {
-    "cancion": "Feijóo - Anoto OT",
-    "entrada": "\"Feijóo - Anoto OT\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "n2SbyRyA62Y: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=n2SbyRyA62Y",
-      "pgC0YqYhVnU: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=pgC0YqYhVnU",
-      "p7Oqe45Hz4I: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=p7Oqe45Hz4I",
-      "1D3RvfGHRIc: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=1D3RvfGHRIc",
-      "Wt7arV2S4qY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=Wt7arV2S4qY",
-      "xmrvpAJZp20: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=xmrvpAJZp20",
-      "kFcT-sCfcaI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=kFcT-sCfcaI",
-      "dg8G8BP85MI: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=dg8G8BP85MI"
-    ],
+  "Feijóo - Anotop At": {
+    "cancion": "Feijóo - Anotop At",
+    "entrada": "{\"cancion\":\"Feijóo - Anotop At\",\"video\":\"p7Oqe45Hz4I\",\"inicio\":0,\"fin\":12}",
+    "video": "p7Oqe45Hz4I",
+    "inicio": 0,
+    "fin": 12,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   },
-  "Gran Hermano - ¿Quién me pone la pierna encima para que no levante cabeza?": {
-    "cancion": "Gran Hermano - ¿Quién me pone la pierna encima para que no levante cabeza?",
-    "entrada": "\"Gran Hermano - ¿Quién me pone la pierna encima para que no levante cabeza?\"",
-    "error": "no se encontró la frase en los subtítulos de ningún vídeo",
-    "probados": [
-      "v-70yZO7hk0: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=v-70yZO7hk0",
-      "IE2UWJMc7RY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=IE2UWJMc7RY",
-      "ZDLHIwyRNg8: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=ZDLHIwyRNg8",
-      "hRTOV3EgdhQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=hRTOV3EgdhQ",
-      "DQCJdNiNH1g: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=DQCJdNiNH1g",
-      "_zHYYVApEvY: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=_zHYYVApEvY",
-      "0awBgu64K0U: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=0awBgu64K0U",
-      "WSx3RFJc-XQ: Command failed: yt-dlp -J --skip-download --no-warnings https://www.youtube.com/watch?v=WSx3RFJc-XQ"
-    ],
+  "Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?": {
+    "cancion": "Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?",
+    "entrada": "{\"cancion\":\"Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?\",\"video\":\"ZDLHIwyRNg8\",\"inicio\":0,\"fin\":13}",
+    "video": "ZDLHIwyRNg8",
+    "inicio": 0,
+    "fin": 13,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Gollum (El Señor de los Anillos) - Mi tesoro": {
+    "cancion": "Gollum (El Señor de los Anillos) - Mi tesoro",
+    "entrada": "{\"cancion\":\"Gollum (El Señor de los Anillos) - Mi tesoro\",\"video\":\"Pnoe5QDcGI4\",\"inicio\":3,\"fin\":16}",
+    "video": "Pnoe5QDcGI4",
+    "inicio": 3,
+    "fin": 16,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia": {
+    "cancion": "Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia",
+    "entrada": "{\"cancion\":\"Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia\",\"video\":\"J1UUiMIe7E8\",\"inicio\":\"4:06\",\"fin\":\"4:22\"}",
+    "video": "J1UUiMIe7E8",
+    "inicio": 246,
+    "fin": 262,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Louis van Gaal - Siempre negativo, nunca positivo": {
+    "cancion": "Louis van Gaal - Siempre negativo, nunca positivo",
+    "entrada": "{\"cancion\":\"Louis van Gaal - Siempre negativo, nunca positivo\",\"video\":\"4M-iF_zOTo4\",\"inicio\":6,\"fin\":18}",
+    "video": "4M-iF_zOTo4",
+    "inicio": 6,
+    "fin": 18,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Coque (La que se avecina) - ¿No huele un poco raro aquí?": {
+    "cancion": "Coque (La que se avecina) - ¿No huele un poco raro aquí?",
+    "entrada": "{\"cancion\":\"Coque (La que se avecina) - ¿No huele un poco raro aquí?\",\"video\":\"JstZYPc4_Ow\",\"inicio\":0,\"fin\":9}",
+    "video": "JstZYPc4_Ow",
+    "inicio": 0,
+    "fin": 9,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
     "version": 2
   }
 }
