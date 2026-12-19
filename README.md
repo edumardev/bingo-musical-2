@@ -84,3 +84,7 @@ En la pantalla de inicio, **⚙️ Canciones** (o la dirección `…/#admin`) mu
 - **Rompe los cartones impresos:** añadir o quitar canciones, porque cambia qué canciones tiene cada número de cartón. La web lo avisa y pide confirmación.
 
 Para guardar hace falta, una vez por navegador, un token de GitHub de grano fino con acceso solo a este repositorio y el permiso *Contents: Read and write* (la propia pantalla da el enlace ya rellenado). Cada guardado es un commit en la rama desde la que se desplegó la web (`main` en producción), y GitHub Actions la vuelve a desplegar en 2 o 3 minutos. En las temáticas generadas se actualizan a la vez `temas/<id>.json`, el `.lock.json` y el CSV, para que el generador no deshaga los cambios; si una canción nueva se deja sin vídeo, la busca el generador.
+
+## Temática de frases célebres
+
+`temas/frases.json` lleva `"tipo": "frases"` y cada entrada es `Autor (Obra) - Frase`. En el cartón solo sale quién la dice (`AUTOR` y debajo `OBRA`), nunca la frase. El fragmento es el momento en que se dice. Como YouTube no deja leer subtítulos desde GitHub Actions, el vídeo y los segundos se buscan a mano con la transcripción de YouTube y se fijan con `video`, `inicio` y `fin`. Con menos de 10 frases, la temática sale como «Próximamente» y no se puede jugar ni imprimir.

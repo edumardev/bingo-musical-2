@@ -1,0 +1,102 @@
+{
+  "Darth Vader (Star Wars) - Luke, yo soy tu padre": {
+    "cancion": "Darth Vader (Star Wars) - Luke, yo soy tu padre",
+    "entrada": "{\"cancion\":\"Darth Vader (Star Wars) - Luke, yo soy tu padre\",\"video\":\"FetTsrYnGqM\",\"inicio\":\"1:02\",\"fin\":\"1:20\"}",
+    "video": "FetTsrYnGqM",
+    "inicio": 62,
+    "fin": 80,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Bart Simpson (Los Simpson) - Multiplícate por cero": {
+    "cancion": "Bart Simpson (Los Simpson) - Multiplícate por cero",
+    "entrada": "{\"cancion\":\"Bart Simpson (Los Simpson) - Multiplícate por cero\",\"video\":\"IRPwXBoR8ak\",\"inicio\":0,\"fin\":10}",
+    "video": "IRPwXBoR8ak",
+    "inicio": 0,
+    "fin": 10,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Emilio (Aquí no hay quien viva) - Un poquito de por favor": {
+    "cancion": "Emilio (Aquí no hay quien viva) - Un poquito de por favor",
+    "entrada": "{\"cancion\":\"Emilio (Aquí no hay quien viva) - Un poquito de por favor\",\"video\":\"SG60CTAcEoA\",\"inicio\":0,\"fin\":9}",
+    "video": "SG60CTAcEoA",
+    "inicio": 0,
+    "fin": 9,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Rey Juan Carlos - ¿Por qué no te callas?": {
+    "cancion": "Rey Juan Carlos - ¿Por qué no te callas?",
+    "entrada": "{\"cancion\":\"Rey Juan Carlos - ¿Por qué no te callas?\",\"video\":\"wizlL5acKEM\",\"inicio\":\"0:53\",\"fin\":\"1:04\"}",
+    "video": "wizlL5acKEM",
+    "inicio": 53,
+    "fin": 64,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Feijóo - Anotop At": {
+    "cancion": "Feijóo - Anotop At",
+    "entrada": "{\"cancion\":\"Feijóo - Anotop At\",\"video\":\"p7Oqe45Hz4I\",\"inicio\":0,\"fin\":12}",
+    "video": "p7Oqe45Hz4I",
+    "inicio": 0,
+    "fin": 12,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?": {
+    "cancion": "Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?",
+    "entrada": "{\"cancion\":\"Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?\",\"video\":\"ZDLHIwyRNg8\",\"inicio\":0,\"fin\":13}",
+    "video": "ZDLHIwyRNg8",
+    "inicio": 0,
+    "fin": 13,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Gollum (El Señor de los Anillos) - Mi tesoro": {
+    "cancion": "Gollum (El Señor de los Anillos) - Mi tesoro",
+    "entrada": "{\"cancion\":\"Gollum (El Señor de los Anillos) - Mi tesoro\",\"video\":\"Pnoe5QDcGI4\",\"inicio\":3,\"fin\":16}",
+    "video": "Pnoe5QDcGI4",
+    "inicio": 3,
+    "fin": 16,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia": {
+    "cancion": "Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia",
+    "entrada": "{\"cancion\":\"Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia\",\"video\":\"J1UUiMIe7E8\",\"inicio\":\"4:06\",\"fin\":\"4:22\"}",
+    "video": "J1UUiMIe7E8",
+    "inicio": 246,
+    "fin": 262,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Louis van Gaal - Siempre negativo, nunca positivo": {
+    "cancion": "Louis van Gaal - Siempre negativo, nunca positivo",
+    "entrada": "{\"cancion\":\"Louis van Gaal - Siempre negativo, nunca positivo\",\"video\":\"4M-iF_zOTo4\",\"inicio\":6,\"fin\":18}",
+    "video": "4M-iF_zOTo4",
+    "inicio": 6,
+    "fin": 18,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  },
+  "Coque (La que se avecina) - ¿No huele un poco raro aquí?": {
+    "cancion": "Coque (La que se avecina) - ¿No huele un poco raro aquí?",
+    "entrada": "{\"cancion\":\"Coque (La que se avecina) - ¿No huele un poco raro aquí?\",\"video\":\"JstZYPc4_Ow\",\"inicio\":0,\"fin\":9}",
+    "video": "JstZYPc4_Ow",
+    "inicio": 0,
+    "fin": 9,
+    "letra": [],
+    "aviso": "tramo fijado a mano",
+    "version": 2
+  }
+}
