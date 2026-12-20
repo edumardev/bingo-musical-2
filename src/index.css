@@ -157,8 +157,20 @@ input {
 .card-songs li.miss { background: var(--bg); color: var(--muted); }
 
 .list ol { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-.list li { padding: 0.45em 0.6em; border-radius: 8px; background: var(--bg); }
-.list li:first-child { border: 1px solid var(--accent); }
+.list li { border-radius: 8px; background: var(--bg); }
+.list li.playing { outline: 1px solid var(--accent); }
+.song-row {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0.45em 0.6em;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.song-row:hover, .song-row:focus-visible { background: var(--panel); }
+.now { color: var(--accent); font-size: 0.85em; }
+.reviewing { margin: 0 0 0.6rem; color: var(--muted); }
 .song-id {
   display: inline-block;
   min-width: 2em;
@@ -380,6 +392,8 @@ a.button {
   border: 1px solid var(--border);
 }
 .tv-drawn li.last { background: var(--accent); border-color: var(--accent); }
+.tv-drawn li button { all: unset; cursor: pointer; display: block; }
+.tv-reviewing { color: var(--muted); font-size: 0.8em; }
 
 .tv-qr {
   position: absolute;

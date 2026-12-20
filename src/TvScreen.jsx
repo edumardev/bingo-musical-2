@@ -31,7 +31,7 @@ const CONFETTI = Array.from({ length: 60 }, (_, i) => ({
   color: ["#ff4f8b", "#7c5cff", "#3ccf91", "#ffc861", "#4fc3ff"][i % 5],
 }));
 
-export default function TvScreen({ theme, songs, gameCode, drawn, current, finished, reloadKey, onNext, onRepeat, onExit }) {
+export default function TvScreen({ theme, songs, gameCode, drawn, current, position, reviewing, finished, reloadKey, onNext, onPrevious, onGoTo, onLatest, onRepeat, onExit }) {
   const [revealed, setRevealed] = useState(false);
   const [showVideo, setShowVideo] = useState(false); // por si la canción no arranca sola
   const [showQr, setShowQr] = useState(true);
@@ -73,13 +73,14 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, finis
     };
   }, []);
 
+  const canNext = reviewing || !finished;
   const next = () => {
-    if (!finished) onNext();
+    if (canNext) onNext();
   };
 
   // Atajos de teclado para el portátil.
   const keys = useRef({});
-  keys.current = { next, onRepeat, onExit, current, checking, winner };
+  keys.current = { next, onPrevious, onRepeat, onExit, current, checking, winner };
   useEffect(() => {
     const onKey = (e) => {
       const k = keys.current;
@@ -94,6 +95,9 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, finis
       if (e.key === " " || e.key === "ArrowRight") {
         e.preventDefault();
         k.next();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        k.onPrevious();
       } else if (e.key === "m" || e.key === "M") {
         if (k.current) setRevealed((r) => !r);
       } else if (e.key === "r" || e.key === "R") {
@@ -120,7 +124,8 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, finis
         <span className="tv-count">
           {current ? (
             <>
-              Canción <strong>{drawn.length}</strong> de {songs.length}
+              Canción <strong>{position + 1}</strong> de {songs.length}
+              {reviewing && <span className="tv-reviewing"> · repitiendo (van {drawn.length})</span>}
             </>
           ) : (
             `${songs.length} canciones`
@@ -174,9 +179,11 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, finis
 
       {drawn.length > 0 && (
         <ol className="tv-drawn" aria-label="Canciones que ya han salido">
-          {drawn.map((id) => (
-            <li key={id} className={id === current?.id ? "last" : ""}>
-              {id}
+          {drawn.map((id, i) => (
+            <li key={id} className={i === position ? "last" : ""}>
+              <button onClick={() => onGoTo(i)} title="Volver a poner esta canción">
+                {id}
+              </button>
             </li>
           ))}
         </ol>
@@ -190,9 +197,13 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, finis
       )}
 
       <nav className="tv-controls">
-        <button className="primary" onClick={next} disabled={finished}>
-          {finished ? "Fin" : "Siguiente ▶"}
+        <button onClick={onPrevious} disabled={position <= 0} title="Canción anterior (←)">
+          ◀ Anterior
         </button>
+        <button className="primary" onClick={next} disabled={!canNext}>
+          {canNext ? "Siguiente ▶" : "Fin"}
+        </button>
+        {reviewing && <button onClick={onLatest}>⏭ Volver a la última</button>}
         <button onClick={onRepeat} disabled={!current}>
           ↻ Repetir
         </button>

@@ -151,22 +151,44 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
     () => Object.fromEntries(songs.map((s) => [s.id, s])),
     [songs]
   );
-  const current = drawn.length ? songById[drawn[drawn.length - 1]] : null;
+  // Posición de la canción que está sonando. Normalmente es la última
+  // sorteada (null), pero se puede volver atrás a una anterior para
+  // repetirla sin perder el orden del sorteo.
+  const [viewIndex, setViewIndex] = useState(null);
+  const position = viewIndex ?? drawn.length - 1;
+  const current = drawn.length ? songById[drawn[position]] : null;
+  const reviewing = viewIndex !== null;
   const finished = drawn.length >= songs.length;
   const [reloadKey, setReloadKey] = useState(0);
   const [sharing, setSharing] = useState(false);
   const [tv, setTv] = useState(false);
 
+  // Ir a una canción ya sorteada; la última vuelve al modo normal.
+  const goTo = (i) => {
+    setViewIndex(i >= drawn.length - 1 ? null : Math.max(0, i));
+    setReloadKey((k) => k + 1);
+  };
+  const previous = () => {
+    if (position > 0) goTo(position - 1);
+  };
+  // Si se está repasando una anterior, «Siguiente» avanza por las ya
+  // sorteadas; desde la última, saca una nueva.
   const next = () => {
+    if (reviewing) {
+      goTo(position + 1);
+      return;
+    }
     const pending = songs.filter((s) => !drawn.includes(s.id));
     if (!pending.length) return;
     const pick = pending[Math.floor(Math.random() * pending.length)];
     setDrawn([...drawn, pick.id]);
   };
+  const backToLatest = () => goTo(drawn.length - 1);
   const repeat = () => setReloadKey((k) => k + 1);
 
   const undo = () => {
     if (drawn.length && window.confirm("¿Deshacer la última canción?")) {
+      setViewIndex(null);
       setDrawn(drawn.slice(0, -1));
     }
   };
@@ -179,9 +201,14 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         gameCode={gameCode}
         drawn={drawn}
         current={current}
+        position={position}
+        reviewing={reviewing}
         finished={finished}
         reloadKey={reloadKey}
         onNext={next}
+        onPrevious={previous}
+        onGoTo={goTo}
+        onLatest={backToLatest}
         onRepeat={repeat}
         onExit={() => setTv(false)}
       />
@@ -207,8 +234,16 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         {current ? (
           <>
             <h3>
-              #{drawn.length} · {current.name}
+              #{position + 1} · {current.name}
             </h3>
+            {reviewing && (
+              <p className="reviewing">
+                Repasando una canción anterior (la última es la nº {drawn.length}).{" "}
+                <button className="link" onClick={backToLatest}>
+                  Volver a la última
+                </button>
+              </p>
+            )}
             <div className="video">
               <iframe
                 key={`${current.id}-${reloadKey}`}
@@ -224,14 +259,17 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
           <div className="video placeholder">Pulsa «Siguiente» para sacar la primera canción</div>
         )}
         <div className="actions">
+          <button onClick={previous} disabled={position <= 0} title="Volver a la canción anterior">
+            ◀ Anterior
+          </button>
           <button onClick={repeat} disabled={!current}>
             ↻ Repetir
           </button>
-          <button onClick={undo} disabled={!drawn.length}>
+          <button onClick={undo} disabled={!drawn.length || reviewing}>
             ↶ Deshacer
           </button>
-          <button className="primary" onClick={next} disabled={finished}>
-            {finished ? "No quedan canciones" : "Siguiente ▶"}
+          <button className="primary" onClick={next} disabled={finished && !reviewing}>
+            {finished && !reviewing ? "No quedan canciones" : "Siguiente ▶"}
           </button>
         </div>
         <CardChecker songs={songs} drawn={drawn} />
@@ -243,9 +281,12 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
           <p className="muted">Todavía no ha sonado ninguna.</p>
         ) : (
           <ol reversed>
-            {[...drawn].reverse().map((id) => (
-              <li key={id}>
-                <span className="song-id">{id}</span> {songById[id].name}
+            {drawn.map((id, i) => ({ id, i })).reverse().map(({ id, i }) => (
+              <li key={id} className={i === position ? "playing" : ""}>
+                <button className="song-row" onClick={() => goTo(i)} title="Volver a poner esta canción">
+                  <span className="song-id">{id}</span> {songById[id].name}
+                  {i === position && <span className="now"> ♪ sonando</span>}
+                </button>
               </li>
             ))}
           </ol>
