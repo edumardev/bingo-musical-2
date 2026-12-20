@@ -31,13 +31,19 @@ const CONFETTI = Array.from({ length: 60 }, (_, i) => ({
   color: ["#ff4f8b", "#7c5cff", "#3ccf91", "#ffc861", "#4fc3ff"][i % 5],
 }));
 
-export default function TvScreen({ theme, songs, gameCode, drawn, current, position, reviewing, finished, reloadKey, onNext, onPrevious, onGoTo, onLatest, onRepeat, onExit }) {
+export default function TvScreen({ theme, songs, gameCode, drawn, current, position, reviewing, finished, reloadKey, onNext, onPrevious, onGoTo, onLatest, onRepeat, onExit, onBingo, playersPanel, onPlayersOpen }) {
   const [revealed, setRevealed] = useState(false);
   const [showVideo, setShowVideo] = useState(false); // por si la canción no arranca sola
   const [showQr, setShowQr] = useState(true);
   const [qr, setQr] = useState(null);
   const [checking, setChecking] = useState(false);
   const [winner, setWinner] = useState(null); // nº de cartón ganador
+  const [winnerName, setWinnerName] = useState(null);
+  const [players, setPlayersOpen] = useState(false);
+  const showPlayers = (on) => {
+    setPlayersOpen(on);
+    onPlayersOpen?.(on);
+  };
   const enteredFullscreen = useRef(false);
   const exitRef = useRef(onExit);
   exitRef.current = onExit;
@@ -80,7 +86,7 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, posit
 
   // Atajos de teclado para el portátil.
   const keys = useRef({});
-  keys.current = { next, onPrevious, onRepeat, onExit, current, checking, winner };
+  keys.current = { next, onPrevious, onRepeat, onExit, current, checking: checking || players, winner };
   useEffect(() => {
     const onKey = (e) => {
       const k = keys.current;
@@ -218,6 +224,7 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, posit
             {showVideo ? "Tapar vídeo" : "▶ No suena"}
           </button>
         )}
+        {playersPanel && <button onClick={() => showPlayers(true)}>👥 Jugadores</button>}
         {!showQr && <button onClick={() => setShowQr(true)}>QR</button>}
         <button onClick={onExit}>Salir</button>
       </nav>
@@ -232,10 +239,24 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, posit
               onWinner={(n) => {
                 setChecking(false);
                 setWinner(n);
+                setWinnerName(null);
+                onBingo?.(n).then(setWinnerName).catch(() => {});
               }}
             />
             <div className="actions">
               <button onClick={() => setChecking(false)}>Cerrar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {players && (
+        <div className="overlay" onClick={() => showPlayers(false)}>
+          <div className="panel tv-check players-panel" onClick={(e) => e.stopPropagation()}>
+            <h2>👥 Jugadores y apuesta</h2>
+            {playersPanel}
+            <div className="actions">
+              <button onClick={() => showPlayers(false)}>Cerrar</button>
             </div>
           </div>
         </div>
@@ -251,6 +272,7 @@ export default function TvScreen({ theme, songs, gameCode, drawn, current, posit
           ))}
           <div className="tv-winner-text">
             🎉 ¡BINGO! 🎉
+            {winnerName && <span className="tv-winner-name">🏆 {winnerName}</span>}
             <span>Cartón {winner.toLocaleString("es-ES")}</span>
           </div>
         </div>

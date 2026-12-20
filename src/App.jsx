@@ -7,8 +7,17 @@ import MobileCard from "./MobileCard";
 import SharePanel from "./SharePanel";
 import TvScreen from "./TvScreen";
 import CardChecker from "./CardChecker";
+import LedgerScreen from "./LedgerScreen";
+import PlayersPanel from "./PlayersPanel";
+import { useLedgerGame } from "./lib/useLedgerGame";
+import { getGame, playersOf, saveGameInfo, setWinners } from "./lib/ledger";
 
 const STORAGE_KEY = "bingo-musical:partida";
+const BET_KEY = "bingo-musical:apuesta";
+const lastBet = () => {
+  const n = Number(localStorage.getItem(BET_KEY));
+  return Number.isFinite(n) && n >= 0 && localStorage.getItem(BET_KEY) !== null ? n : 1;
+};
 
 // Código corto de cada partida: va en el enlace de los cartones del móvil para
 // que una partida nueva reparta cartones nuevos.
@@ -38,6 +47,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [printing, setPrinting] = useState(false);
   const [admin, setAdmin] = useState(() => window.location.hash === "#admin");
+  const [ledger, setLedger] = useState(() => window.location.hash === "#apuestas");
   const [mobile, setMobile] = useState(mobileRoute);
 
   // El área de administración tiene su propia dirección (…/#admin) para
@@ -45,6 +55,7 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       setAdmin(window.location.hash === "#admin");
+      setLedger(window.location.hash === "#apuestas");
       setMobile(mobileRoute());
     };
     window.addEventListener("hashchange", onHash);
@@ -53,6 +64,10 @@ export default function App() {
   const openAdmin = (on) => {
     window.location.hash = on ? "admin" : "";
     setAdmin(on);
+  };
+  const openLedger = (on) => {
+    window.location.hash = on ? "apuestas" : "";
+    setLedger(on);
   };
 
   useEffect(() => {
@@ -77,15 +92,39 @@ export default function App() {
     };
   }, [themeId]);
 
-  const start = (id) => setGame({ themeId: id, drawn: [], code: newGameCode() });
-  const exit = () => {
-    if (window.confirm("¿Terminar la partida actual?")) setGame(null);
+  const start = (id, apuesta) => {
+    localStorage.setItem(BET_KEY, String(apuesta));
+    setGame({ themeId: id, drawn: [], code: newGameCode(), apuesta, fecha: new Date().toISOString() });
+  };
+  const exit = async () => {
+    let warning = "";
+    try {
+      const g = await getGame(game.code);
+      if (g && playersOf(g).length && g.estado !== "cerrada") {
+        warning = g.ganadores.length
+          ? "\n\nNo has pulsado «Cerrar y repartir el bote»: la partida queda sin cerrar en el histórico de apuestas."
+          : "\n\nNo has marcado ganador: la partida queda sin cerrar en el histórico de apuestas y podrás cerrarla desde allí.";
+      }
+    } catch {
+      // Sin conexión: se termina igual.
+    }
+    if (window.confirm(`¿Terminar la partida actual?${warning}`)) setGame(null);
   };
 
   if (mobile) return <MobileCard key={`${mobile.themeId}/${mobile.gameCode}`} {...mobile} />;
   if (admin) return <AdminScreen onBack={() => openAdmin(false)} />;
+  if (ledger) return <LedgerScreen onBack={() => openLedger(false)} />;
   if (!game && printing) return <PrintScreen onBack={() => setPrinting(false)} />;
-  if (!game) return <StartScreen onStart={start} onPrint={() => setPrinting(true)} onAdmin={() => openAdmin(true)} />;
+  if (!game) {
+    return (
+      <StartScreen
+        onStart={start}
+        onPrint={() => setPrinting(true)}
+        onAdmin={() => openAdmin(true)}
+        onLedger={() => openLedger(true)}
+      />
+    );
+  }
   if (error) {
     return (
       <main className="screen center">
@@ -106,6 +145,7 @@ export default function App() {
       theme={themeById(game.themeId)}
       songs={songs}
       gameCode={game.code}
+      gameInfo={game}
       drawn={game.drawn}
       setDrawn={(drawn) => setGame((g) => ({ ...g, drawn }))}
       onExit={exit}
@@ -113,8 +153,11 @@ export default function App() {
   );
 }
 
-function StartScreen({ onStart, onPrint, onAdmin }) {
+function StartScreen({ onStart, onPrint, onAdmin, onLedger }) {
   const [selected, setSelected] = useState(PLAYABLE_THEMES[0].id);
+  const [bet, setBet] = useState(() => String(lastBet()).replace(".", ","));
+  const betValue = Number(bet.replace(",", "."));
+  const validBet = bet.trim() !== "" && Number.isFinite(betValue) && betValue >= 0;
   return (
     <main className="screen center">
       <h1 className="title">🎵 Bingo Musical</h1>
@@ -135,18 +178,29 @@ function StartScreen({ onStart, onPrint, onAdmin }) {
           </button>
         ))}
       </div>
-      <button className="primary big" onClick={() => onStart(selected)}>
+      <label className="bet-start">
+        Apuesta por jugador
+        <span className="money-input">
+          <input inputMode="decimal" value={bet} onChange={(e) => setBet(e.target.value)} aria-invalid={!validBet} />€
+        </span>
+      </label>
+      <button
+        className="primary big"
+        onClick={() => onStart(selected, Math.round(betValue * 100) / 100)}
+        disabled={!validBet}
+      >
         Jugar
       </button>
       <div className="actions">
         <button onClick={onPrint}>🖨️ Imprimir cartones</button>
+        <button onClick={onLedger}>💰 Apuestas y deudas</button>
         <button onClick={onAdmin}>⚙️ Canciones</button>
       </div>
     </main>
   );
 }
 
-function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
+function GameScreen({ theme, songs, gameCode, gameInfo, drawn, setDrawn, onExit }) {
   const songById = useMemo(
     () => Object.fromEntries(songs.map((s) => [s.id, s])),
     [songs]
@@ -162,6 +216,37 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
   const [reloadKey, setReloadKey] = useState(0);
   const [sharing, setSharing] = useState(false);
   const [tv, setTv] = useState(false);
+  const [showPlayers, setShowPlayers] = useState(false);
+  const [winnerNotice, setWinnerNotice] = useState(null);
+  const ledger = useLedgerGame(gameCode, { poll: showPlayers ? 4000 : 0 });
+  const { run: runLedger } = ledger;
+
+  // Da de alta la partida en el registro de apuestas (una vez; si ya existe
+  // se respeta lo que tenga, por si se cambió la apuesta durante la partida).
+  useEffect(() => {
+    runLedger(async () => {
+      const existing = await getGame(gameCode);
+      if (existing?.fecha) return existing;
+      return saveGameInfo(gameCode, {
+        tema: theme.id,
+        temaNombre: theme.name,
+        fecha: gameInfo.fecha || new Date().toISOString(),
+        apuesta: existing?.apuesta ?? gameInfo.apuesta ?? lastBet(),
+      });
+    });
+  }, [gameCode, theme, gameInfo.fecha, gameInfo.apuesta, runLedger]);
+
+  // Un cartón ganador que pertenece a un jugador apuntado (móvil o papel con
+  // número) se marca como ganador automáticamente. Devuelve su nombre.
+  const onBingo = async (number) => {
+    const g = await runLedger(() => getGame(gameCode));
+    const player = g && playersOf(g).find((p) => p.carton === number);
+    if (!player) return null;
+    if (!g.ganadores.includes(player.id) && g.estado !== "cerrada") {
+      await runLedger(() => setWinners(gameCode, [...g.ganadores, player.id]));
+    }
+    return player.nombre;
+  };
 
   // Ir a una canción ya sorteada; la última vuelve al modo normal.
   const goTo = (i) => {
@@ -211,6 +296,9 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         onLatest={backToLatest}
         onRepeat={repeat}
         onExit={() => setTv(false)}
+        onBingo={onBingo}
+        playersPanel={<PlayersPanel code={gameCode} ledger={ledger} />}
+        onPlayersOpen={setShowPlayers}
       />
     );
   }
@@ -226,9 +314,23 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
         </span>
         <button className="primary" onClick={() => setTv(true)}>📺 Modo tele</button>
         <button onClick={() => setSharing(true)}>📱 Cartones en el móvil</button>
+        <button onClick={() => setShowPlayers(true)}>
+          👥 Jugadores{ledger.game ? ` (${playersOf(ledger.game).length})` : ""}
+        </button>
         <button onClick={onExit}>Terminar partida</button>
       </header>
       {sharing && <SharePanel theme={theme} gameCode={gameCode} onClose={() => setSharing(false)} />}
+      {showPlayers && (
+        <div className="overlay" onClick={() => setShowPlayers(false)}>
+          <div className="panel players-panel" onClick={(e) => e.stopPropagation()}>
+            <h2>👥 Jugadores y apuesta</h2>
+            <PlayersPanel code={gameCode} ledger={ledger} />
+            <div className="actions">
+              <button onClick={() => setShowPlayers(false)}>Cerrar</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <section className="panel player">
         {current ? (
@@ -272,7 +374,15 @@ function GameScreen({ theme, songs, gameCode, drawn, setDrawn, onExit }) {
             {finished && !reviewing ? "No quedan canciones" : "Siguiente ▶"}
           </button>
         </div>
-        <CardChecker songs={songs} drawn={drawn} />
+        <CardChecker
+          songs={songs}
+          drawn={drawn}
+          onWinner={async (n) => {
+            const nombre = await onBingo(n);
+            setWinnerNotice(nombre ? `🏆 ${nombre} apuntado como ganador.` : null);
+          }}
+        />
+        {winnerNotice && <p className="notice center-text">{winnerNotice}</p>}
       </section>
 
       <section className="panel list">

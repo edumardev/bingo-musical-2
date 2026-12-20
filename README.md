@@ -20,6 +20,19 @@ Los números se reparten en dos mitades que no se pisan: la primera mitad para l
 
 Durante la partida, el botón **📱 Cartones en el móvil** muestra un código QR y un enlace (`…/#jugar/<temática>/<partida>`). Al abrirlo, cada móvil recibe un cartón al azar de la mitad reservada al móvil y ya se puede jugar: se toca una canción para marcarla o desmarcarla. El cartón y las marcas se guardan en el propio móvil, así que recargar o cerrar el navegador no los pierde. Cada partida nueva tiene su propio enlace y reparte cartones nuevos. El presentador comprueba un cartón del móvil igual que uno impreso, escribiendo su número en **Comprobar** (aparece con 📱).
 
+## Apuestas y deudas
+
+Al empezar una partida se indica la **apuesta por jugador** (se recuerda la última). Durante la partida, **👥 Jugadores** (también en el modo tele) muestra quién juega y el bote:
+
+- Quien abre el QR en el móvil escribe su nombre y queda apuntado con su número de cartón.
+- A quien juega con cartón de papel se le añade a mano (el nº de cartón es opcional).
+- Se marcan uno o varios ganadores con 🏆. Si al comprobar un cartón ganador ese número es de un jugador apuntado, se marca solo.
+- **Cerrar y repartir el bote** calcula las deudas: cada perdedor debe su apuesta repartida a partes iguales entre los ganadores. Cada deuda se marca como pagada por separado.
+
+**💰 Apuestas y deudas** en la pantalla de inicio (`…/#apuestas`) junta las deudas sin saldar de todas las partidas (compensando lo que dos personas se deben entre sí) y muestra el histórico, filtrable por *sin saldar*, *saldadas* y *sin cerrar*. Desde ahí se puede abrir cualquier partida para corregirla, marcar pagos o borrarla.
+
+Los datos se guardan en Cloud Firestore del proyecto `bingo-musical-premo` (colección `partidas`, API REST en `src/lib/ledger.js`). Las reglas de seguridad están en `firestore.rules`: se publican desde la consola de Firebase (Firestore → Reglas) o con `firebase deploy --only firestore:rules`.
+
 ## Crear una temática nueva (automático)
 
 1. Crea `temas/<id>.json` con el nombre, un emoji y las canciones en formato `Artista - Título` (mínimo 10):

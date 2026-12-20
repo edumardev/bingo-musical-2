@@ -443,3 +443,52 @@ a.button {
   color: transparent;
 }
 .tv-winner-text span { font-size: 0.4em; color: var(--text); }
+
+/* Apuestas y deudas */
+.bet-start { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; font-weight: 600; }
+.money-input { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.money-input input { width: 6em; text-align: right; }
+.players-panel { width: min(640px, 100%); max-height: 90vh; overflow: auto; }
+.players { display: flex; flex-direction: column; gap: 0.9rem; text-align: left; }
+.bet-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.bet-row label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+.pot strong { color: var(--ok); font-size: 1.2em; }
+.player-list, .debt-list, .game-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.player-list li, .debt-list li {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem;
+  background: var(--bg); border-radius: 10px; border: 1px solid transparent;
+}
+.player-list li.winner { border-color: var(--ok); }
+.player-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.player-list button { padding: 0.4em 0.8em; }
+.add-player { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.add-player input { flex: 1; min-width: 9em; }
+.debts { display: flex; flex-direction: column; gap: 0.6rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.debts h3 { display: flex; align-items: center; gap: 0.5rem; }
+.debt-list li > span { flex: 1; }
+.debt-list label { display: flex; align-items: center; gap: 0.6rem; flex: 1; cursor: pointer; }
+.debt-list input[type="checkbox"] { width: 1.2em; height: 1.2em; accent-color: var(--ok); }
+.debt-list li.paid span { color: var(--muted); text-decoration: line-through; }
+.badge.status-saldada { background: rgba(60, 207, 145, 0.2); color: var(--ok); }
+.badge.status-pendiente { background: rgba(255, 107, 107, 0.2); color: var(--error); }
+.badge.status-en-juego { background: rgba(255, 200, 97, 0.2); color: #ffc861; }
+.ledger { display: flex; flex-direction: column; gap: 1rem; max-width: 820px; }
+.ledger .panel { gap: 0.8rem; }
+.balances { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.balance { padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.9rem; }
+.balance.neg { background: rgba(255, 107, 107, 0.15); color: var(--error); }
+.balance.pos { background: rgba(60, 207, 145, 0.15); color: var(--ok); }
+.game-list li { background: var(--bg); border-radius: 10px; border: 1px solid transparent; }
+.game-list li.open { border-color: var(--accent-2); }
+.game-summary {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem;
+}
+.game-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.game-detail { padding: 0 0.8rem 0.8rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.join-form { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: min(360px, 100%); }
+.join-form label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; width: 100%; font-size: 1.2rem; text-align: center; }
+.join-form input { width: 100%; font-size: 1.2rem; text-align: center; }
+.mobile-header .small { margin: 0.2rem 0 0; }
+.center-text { text-align: center; }
+.tv-winner-name { color: var(--ok) !important; font-size: 0.55em !important; }

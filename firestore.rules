@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Registro de apuestas del bingo (colección «partidas»). Lo usan sin cuenta
+// el presentador y los móviles de los jugadores, así que cualquiera con la app
+// puede leer y escribir aquí; solo se comprueba que los datos tengan la forma
+// esperada. El resto de la base de datos queda cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /partidas/{partida} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if partida.size() <= 20
+        && request.resource.data.keys().hasOnly(
+             ['tema', 'temaNombre', 'fecha', 'apuesta', 'estado', 'ganadores', 'jugadores', 'pagos'])
+        && (!('apuesta' in request.resource.data)
+            || (request.resource.data.apuesta is number
+                && request.resource.data.apuesta >= 0
+                && request.resource.data.apuesta <= 1000))
+        && (!('jugadores' in request.resource.data)
+            || (request.resource.data.jugadores is map && request.resource.data.jugadores.size() <= 100))
+        && (!('estado' in request.resource.data)
+            || request.resource.data.estado in ['abierta', 'cerrada']);
+    }
+  }
+}
