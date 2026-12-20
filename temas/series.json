@@ -54,6 +54,18 @@
     "El Ministerio del Tiempo - Sintonía",
     "Escenas de matrimonio - Sintonía",
     "Los protegidos - Sintonía",
-    "Ana y los 7 - Sintonía"
+    "Ana y los 7 - Sintonía",
+    {
+      "cancion": "El Equipo A - Sintonía",
+      "video": "5ajAKf_I3SQ",
+      "inicio": 0,
+      "fin": 20
+    },
+    {
+      "cancion": "Manolo & Benito Corporeision - Sintonía",
+      "video": "BFFWG3zXkuA",
+      "inicio": 0,
+      "fin": 20
+    }
   ]
 }
