@@ -47,6 +47,14 @@ Para corregir una canción, cambia su entrada por un objeto:
 
 `inicio` fija el segundo de inicio, `video` fuerza un vídeo concreto y `claves` añade palabras prohibidas. Todos son opcionales.
 
+Para temáticas en las que importa la versión (por ejemplo, el doblaje de España de las canciones Disney), el JSON del tema admite dos campos más:
+
+```json
+{ "busqueda": "castellano", "preferir": "castellano|españa|spain" }
+```
+
+`busqueda` sustituye a «audio» al final de la búsqueda en YouTube y `preferir` es una expresión regular que debe aparecer en el título o el canal del vídeo; si ningún vídeo la cumple se usa el mejor que haya y el informe lo marca con un aviso. Cada canción también admite `busqueda` con la consulta completa.
+
 Cambiar las canciones de una temática cambia qué canciones tiene cada número de cartón, así que hay que volver a imprimir los cartones.
 
 ## Desarrollo
