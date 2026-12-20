@@ -1,0 +1,11 @@
+{
+  "usuarios": [
+    {
+      "usuario": "edu",
+      "sal": "OqDHs2n/J8DhyTRP+oE9Cg==",
+      "iv": "QtKGQkHVRahzu4Yi",
+      "iteraciones": 600000,
+      "cifrado": "vI8h+h5Wp5JdaWWc32hjUC8l4PI7aBZ52Zr5tnU3pSuqxE6MtmQpIVame6qB1u/QwfWB96Y3gd2gY7oGnltCIY11MJGVM1YgsddN3dM4qNv71IWjf3E03QH+vKW09f5/PgsUecjIccQfC+Ad3g=="
+    }
+  ]
+}
