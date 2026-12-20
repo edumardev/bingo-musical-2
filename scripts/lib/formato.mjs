@@ -9,8 +9,14 @@ export const urlEmbed = (video, inicio, fin) =>
   `https://www.youtube.com/embed/${video}?start=${Math.floor(inicio)}&end=${Math.ceil(fin)}&autoplay=1`;
 
 // «Artista - Título» → «TÍTULO - ARTISTA», el formato de las temáticas originales.
-export function nombreCsv(cancion) {
+// En las temáticas de frases («Autor (Obra) - Frase») el cartón no puede
+// mostrar la frase: sale solo quién la dice, «AUTOR - OBRA».
+export function nombreCsv(cancion, tipo) {
   const [artista, ...titulo] = cancion.split(" - ");
+  if (tipo === "frases") {
+    const [, autor, obra] = artista.trim().match(/^(.*?)\s*(?:\(([^)]*)\))?$/);
+    return (obra ? `${autor} - ${obra}` : autor).toUpperCase();
+  }
   return `${titulo.join(" - ")} - ${artista}`.toUpperCase();
 }
 

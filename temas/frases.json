@@ -1,0 +1,19 @@
+{
+  "name": "Bingo Frases célebres",
+  "emoji": "💬",
+  "tipo": "frases",
+  "antes": 6,
+  "despues": 3,
+  "canciones": [
+    { "cancion": "Darth Vader (Star Wars) - Luke, yo soy tu padre", "video": "FetTsrYnGqM", "inicio": "1:02", "fin": "1:20" },
+    { "cancion": "Bart Simpson (Los Simpson) - Multiplícate por cero", "video": "IRPwXBoR8ak", "inicio": 0, "fin": 10 },
+    { "cancion": "Emilio (Aquí no hay quien viva) - Un poquito de por favor", "video": "SG60CTAcEoA", "inicio": 0, "fin": 9 },
+    { "cancion": "Rey Juan Carlos - ¿Por qué no te callas?", "video": "wizlL5acKEM", "inicio": "0:53", "fin": "1:04" },
+    { "cancion": "Feijóo - Anotop At", "video": "p7Oqe45Hz4I", "inicio": 0, "fin": 12 },
+    { "cancion": "Jorge Berrocal (Gran Hermano) - ¿Quién me pone la pierna encima para que no levante cabeza?", "video": "ZDLHIwyRNg8", "inicio": 0, "fin": 13 },
+    { "cancion": "Gollum (El Señor de los Anillos) - Mi tesoro", "video": "Pnoe5QDcGI4", "inicio": 3, "fin": 16 },
+    { "cancion": "Vito Corleone (El Padrino) - Vienes el día de mi boda a insultar a mi familia", "video": "J1UUiMIe7E8", "inicio": "4:06", "fin": "4:22" },
+    { "cancion": "Louis van Gaal - Siempre negativo, nunca positivo", "video": "4M-iF_zOTo4", "inicio": 6, "fin": 18 },
+    { "cancion": "Coque (La que se avecina) - ¿No huele un poco raro aquí?", "video": "JstZYPc4_Ow", "inicio": 0, "fin": 9 }
+  ]
+}
