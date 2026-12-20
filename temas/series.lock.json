@@ -376,5 +376,33 @@
     "aviso": "inicio fijado a mano",
     "entrada": "{\"cancion\":\"Manolo & Benito Corporeision - Sintonía\",\"video\":\"BFFWG3zXkuA\",\"inicio\":0,\"fin\":20}",
     "version": 2
+  },
+  "David el Gnomo - Sintonía": {
+    "cancion": "David el Gnomo - Sintonía",
+    "video": "d3eXSS8NVPw",
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
+    "desfaseLetra": null,
+    "inicio": 0,
+    "fin": 20,
+    "letra": [],
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"David el Gnomo - Sintonía\",\"video\":\"d3eXSS8NVPw\",\"inicio\":0,\"fin\":20}",
+    "version": 2
+  },
+  "Las tres mellizas - Sintonía": {
+    "cancion": "Las tres mellizas - Sintonía",
+    "video": "YhBntSxpOUg",
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
+    "desfaseLetra": null,
+    "inicio": 0,
+    "fin": 20,
+    "letra": [],
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Las tres mellizas - Sintonía\",\"video\":\"YhBntSxpOUg\",\"inicio\":0,\"fin\":20}",
+    "version": 2
   }
 }
