@@ -3,6 +3,7 @@ import { THEMES as BUILT_THEMES } from "./themes";
 import { countCards } from "./lib/combinations";
 import { BRANCH, ConflictError, NEW_TOKEN_URL, REPO, commitFiles, getToken, readFiles, setToken } from "./lib/github";
 import { diff, isEdited, parseTheme, previewUrl, serialize, themePaths, validate } from "./lib/adminSongs";
+import { ACCESS_PATH, MIN_PASSWORD, addUser, loadAccess, login, serializeAccess } from "./lib/adminAccess";
 import { mmss, parseTime, startFromUrl, videoId } from "./lib/youtube";
 
 const fmt = (n) => n.toLocaleString("es-ES");
@@ -128,7 +129,7 @@ export default function AdminScreen({ onBack }) {
           <>
             {data.readOnly && (
               <p className="warn small">
-                GitHub no responde ahora mismo: se muestran las canciones publicadas, solo para verlas. Añade el token
+                GitHub no responde ahora mismo: se muestran las canciones publicadas, solo para verlas. Entra con tu usuario
                 para poder editarlas.
               </p>
             )}
@@ -173,26 +174,179 @@ export default function AdminScreen({ onBack }) {
 }
 
 function TokenPanel({ token, onChange }) {
-  const [editing, setEditing] = useState(!token);
-  const [value, setValue] = useState("");
+  const [mode, setMode] = useState(token ? "status" : "login"); // status | login | token | user
 
-  if (token && !editing) {
+  if (token && mode === "status") {
     return (
-      <p className="token-status">
-        ✅ Conectado a GitHub: los cambios se guardan en la rama <code>{BRANCH}</code>.{" "}
-        <button className="link" onClick={() => setEditing(true)}>
+      <div className="token-status">
+        ✅ Sesión iniciada: los cambios se guardan en la rama <code>{BRANCH}</code>.{" "}
+        <button className="link" onClick={() => setMode("user")}>
+          Crear usuario y contraseña
+        </button>{" "}
+        ·{" "}
+        <button className="link" onClick={() => setMode("token")}>
           Cambiar token
+        </button>{" "}
+        ·{" "}
+        <button className="link" onClick={() => (onChange(""), setMode("login"))}>
+          Cerrar sesión
+        </button>
+      </div>
+    );
+  }
+  const back = token ? () => setMode("status") : () => setMode("login");
+  if (mode === "user" && token) return <NewUserForm token={token} onDone={back} />;
+  if (mode === "token") return <TokenForm token={token} onChange={(t) => (onChange(t), setMode("status"))} onCancel={back} />;
+  return <LoginForm onLogin={(t) => (onChange(t), setMode("status"))} onUseToken={() => setMode("token")} />;
+}
+
+function LoginForm({ onLogin, onUseToken }) {
+  const [user, setUser] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const users = await loadAccess();
+      if (!users.length) {
+        setError("Todavía no hay ningún usuario creado. Entra una vez con el token de GitHub y crea uno.");
+        return;
+      }
+      const t = await login(users, user, password);
+      if (t) onLogin(t);
+      else setError("Usuario o contraseña incorrectos.");
+    } catch (err) {
+      setError(`No se pudo comprobar: ${err.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="panel token-panel">
+      <h3>🔑 Entrar para guardar cambios</h3>
+      <p className="muted">Puedes ver las canciones sin entrar. Para guardar, entra con tu usuario y contraseña.</p>
+      <form onSubmit={submit}>
+        <input placeholder="Usuario" value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" />
+        <input
+          type="password"
+          placeholder="Contraseña"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password"
+        />
+        <button className="primary" type="submit" disabled={busy || !user.trim() || !password}>
+          {busy ? "Comprobando…" : "Entrar"}
+        </button>
+      </form>
+      {error && <p className="error small">{error}</p>}
+      <p className="muted small">
+        <button className="link" onClick={onUseToken}>
+          Entrar con un token de GitHub
         </button>
       </p>
+    </section>
+  );
+}
+
+function NewUserForm({ token, onDone }) {
+  const [user, setUser] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [done, setDone] = useState(false);
+
+  const problem = !user.trim()
+    ? null
+    : password.length < MIN_PASSWORD
+      ? `La contraseña necesita al menos ${MIN_PASSWORD} caracteres.`
+      : repeat && repeat !== password
+        ? "Las dos contraseñas no coinciden."
+        : null;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const base = await readFiles([ACCESS_PATH], token);
+      const current = base.files[ACCESS_PATH] ? JSON.parse(base.files[ACCESS_PATH].text).usuarios || [] : [];
+      const users = await addUser(current, user, password, token);
+      await commitFiles(
+        { [ACCESS_PATH]: serializeAccess(users) },
+        base,
+        `Acceso admin: usuario ${user.trim().toLowerCase()}`,
+        token,
+      );
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof ConflictError ? "Alguien ha cambiado los usuarios a la vez. Vuelve a intentarlo." : err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (done) {
+    return (
+      <section className="panel token-panel">
+        <p className="notice">
+          ✅ Usuario creado. En unos minutos, cuando se publique la web, podrás entrar con él desde cualquier móvil u
+          ordenador.
+        </p>
+        <button onClick={onDone}>Vale</button>
+      </section>
     );
   }
   return (
     <section className="panel token-panel">
-      <h3>🔑 Para poder guardar cambios</h3>
+      <h3>👤 Crear usuario y contraseña</h3>
       <p className="muted">
-        Puedes ver las canciones sin hacer nada. Para guardar hace falta un token de GitHub (se hace una sola vez en
-        cada móvil u ordenador):
+        Con ellos podrás entrar en cualquier móvil u ordenador sin pegar el token. Si el usuario ya existe, se le cambia
+        la contraseña.
       </p>
+      <form onSubmit={submit}>
+        <input placeholder="Usuario" value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" />
+        <input
+          type="password"
+          placeholder={`Contraseña (mín. ${MIN_PASSWORD})`}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          autoComplete="new-password"
+        />
+        <input
+          type="password"
+          placeholder="Repite la contraseña"
+          value={repeat}
+          onChange={(e) => setRepeat(e.target.value)}
+          autoComplete="new-password"
+        />
+        <button className="primary" type="submit" disabled={busy || !user.trim() || !!problem || repeat !== password}>
+          {busy ? "Guardando…" : "Crear"}
+        </button>
+        <button type="button" onClick={onDone}>
+          Cancelar
+        </button>
+      </form>
+      {problem && <p className="warn small">{problem}</p>}
+      {error && <p className="error small">{error}</p>}
+      <p className="muted small">
+        Elige una contraseña larga que no uses en otro sitio: el acceso caduca cuando caduque el token de GitHub y
+        entonces habrá que volver a crearlo.
+      </p>
+    </section>
+  );
+}
+
+function TokenForm({ token, onChange, onCancel }) {
+  const [value, setValue] = useState("");
+  return (
+    <section className="panel token-panel">
+      <h3>🔑 Entrar con un token de GitHub</h3>
       <ol>
         <li>
           Abre{" "}
@@ -213,8 +367,6 @@ function TokenPanel({ token, onChange }) {
         onSubmit={(e) => {
           e.preventDefault();
           onChange(value.trim());
-          setValue("");
-          setEditing(false);
         }}
       >
         <input
@@ -227,22 +379,9 @@ function TokenPanel({ token, onChange }) {
         <button className="primary" type="submit" disabled={!value.trim()}>
           Guardar token
         </button>
-        {token && (
-          <>
-            <button type="button" onClick={() => setEditing(false)}>
-              Cancelar
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onChange("");
-                setEditing(true);
-              }}
-            >
-              Olvidar token
-            </button>
-          </>
-        )}
+        <button type="button" onClick={onCancel}>
+          {token ? "Cancelar" : "Volver"}
+        </button>
       </form>
       <p className="muted small">El token solo se guarda en este navegador.</p>
     </section>
@@ -465,7 +604,7 @@ function SaveBar({ theme, data, songs, changes, problems, token, onDiscard, onSa
           ))}
         </ul>
       )}
-      {!token && <p className="warn small">Para guardar, añade arriba tu token de GitHub.</p>}
+      {!token && <p className="warn small">Para guardar, entra arriba con tu usuario y contraseña.</p>}
       {error && <p className="error">{error}</p>}
       <div className="actions">
         {conflict && <button onClick={onReload}>↻ Recargar</button>}
