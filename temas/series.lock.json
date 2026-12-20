@@ -348,5 +348,33 @@
     "aviso": null,
     "entrada": "\"Ana y los 7 - Sintonía\"",
     "version": 2
+  },
+  "El Equipo A - Sintonía": {
+    "cancion": "El Equipo A - Sintonía",
+    "video": "5ajAKf_I3SQ",
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
+    "desfaseLetra": null,
+    "inicio": 0,
+    "fin": 20,
+    "letra": [],
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"El Equipo A - Sintonía\",\"video\":\"5ajAKf_I3SQ\",\"inicio\":0,\"fin\":20}",
+    "version": 2
+  },
+  "Manolo & Benito Corporeision - Sintonía": {
+    "cancion": "Manolo & Benito Corporeision - Sintonía",
+    "video": "BFFWG3zXkuA",
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
+    "desfaseLetra": null,
+    "inicio": 0,
+    "fin": 20,
+    "letra": [],
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Manolo & Benito Corporeision - Sintonía\",\"video\":\"BFFWG3zXkuA\",\"inicio\":0,\"fin\":20}",
+    "version": 2
   }
 }

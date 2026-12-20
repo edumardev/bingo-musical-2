@@ -29,3 +29,5 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 23 | Escenas de matrimonio - Sintonía | [Opening Credits - Scenes from a Marriage (TeleCinco) / 2](https://www.youtube.com/watch?v=HRWt9YvtFP0&t=0) | 0:00–0:20 | — |  |
 | 24 | Los protegidos - Sintonía | [Cabecera de 'Los Protegidos' de Antena 3](https://www.youtube.com/watch?v=Y-q4b4x81xA&t=0) | 0:00–0:20 | — |  |
 | 25 | Ana y los 7 - Sintonía | [Ana y los 7   Cabecera 480p](https://www.youtube.com/watch?v=8PxuLUCEa3s&t=0) | 0:00–0:20 | — |  |
+| 26 | El Equipo A - Sintonía | [5ajAKf_I3SQ](https://www.youtube.com/watch?v=5ajAKf_I3SQ&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
+| 27 | Manolo & Benito Corporeision - Sintonía | [BFFWG3zXkuA](https://www.youtube.com/watch?v=BFFWG3zXkuA&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
