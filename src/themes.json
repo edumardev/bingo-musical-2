@@ -295,5 +295,17 @@
     "name": "Bingo Años 90",
     "emoji": "💿",
     "songs": "/songs-noventa.csv"
+  },
+  {
+    "id": "disney",
+    "name": "Bingo Disney",
+    "emoji": "🏰",
+    "songs": "/songs-disney.csv"
+  },
+  {
+    "id": "numeros1",
+    "name": "Bingo Números 1 LOS40",
+    "emoji": "🏆",
+    "songs": "/songs-numeros1.csv"
   }
 ]
