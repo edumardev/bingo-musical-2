@@ -10,12 +10,27 @@
     "Los hombres de Paco - Sintonía",
     "La que se avecina - Sintonía",
     "Médico de familia - Sintonía",
-    "Cuéntame cómo pasó - Cuéntame",
-    "Siete vidas - Sintonía",
+    {
+      "cancion": "Cuéntame cómo pasó - Cuéntame",
+      "video": "9-eFc4CxDqY",
+      "inicio": 0,
+      "fin": 20
+    },
+    {
+      "cancion": "Siete vidas - Sintonía",
+      "video": "puinZ4NG1zo",
+      "inicio": 0,
+      "fin": 20
+    },
     "Verano azul - Sintonía",
     "Física o Química - Sintonía",
     "El internado - Sintonía",
-    "Farmacia de guardia - Sintonía",
+    {
+      "cancion": "Farmacia de guardia - Sintonía",
+      "video": "L9NnW3NJlKI",
+      "inicio": 0,
+      "fin": 20
+    },
     "Aída - Sintonía",
     "Camera Café - Sintonía",
     "Un paso adelante - Sintonía",
@@ -23,9 +38,19 @@
     "Compañeros - Sintonía",
     "Hospital Central - Sintonía",
     "Águila Roja - Sintonía",
-    "El barco - Sintonía",
+    {
+      "cancion": "Stranger Things - Sintonía",
+      "video": "MQYm3ZxtqDo",
+      "inicio": 0,
+      "fin": 20
+    },
     "La casa de papel - My Life Is Going On",
-    "Élite - Sintonía",
+    {
+      "cancion": "Juego de Tronos - Sintonía",
+      "video": "9DwSnBHjKQ8",
+      "inicio": 0,
+      "fin": 20
+    },
     "El Ministerio del Tiempo - Sintonía",
     "Escenas de matrimonio - Sintonía",
     "Los protegidos - Sintonía",
