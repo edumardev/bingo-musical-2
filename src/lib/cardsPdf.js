@@ -100,7 +100,8 @@ function drawGenericCard(doc, theme, cx, cy, cw, ch, titleFont) {
   let size = 20;
   const subtitle = theme.name.replace(/^Bingo\s+/i, "");
   doc.setFontSize(size);
-  while (doc.getTextWidth(subtitle) > cw * 0.8 && size > 10) doc.setFontSize((size -= 1));
+  // Entre las dos notas musicales (la de la derecha empieza en el 82 %).
+  while (doc.getTextWidth(subtitle) > cw * 0.6 && size > 10) doc.setFontSize((size -= 1));
   doc.text(subtitle, cx + cw / 2, cy + ch * 0.175, { align: "center" });
 
   doc.setFillColor(...COLORS.frame);
@@ -158,8 +159,40 @@ async function loadImage(url) {
   });
 }
 
+// Parte las palabras más anchas que la casilla (con la letra ya puesta en doc):
+// primero por sus guiones (BIBIDI-BABIDI-BU) y, si aún no caben, en trozos
+// terminados en guion (SUPERCALIFRAGILÍSTICO…).
+function partirPalabras(doc, text, maxW) {
+  const cabe = (t) => doc.getTextWidth(t) <= maxW;
+  // Trozos de tamaño parecido para no dejar una letra sola en la última línea.
+  const trozos = (word) => {
+    const letras = [...word];
+    for (let n = 2; n < letras.length; n++) {
+      const largo = Math.ceil(letras.length / n);
+      const partes = Array.from({ length: n }, (_, i) => letras.slice(i * largo, (i + 1) * largo).join("")).filter(Boolean);
+      const conGuion = partes.map((p, i) => (i < partes.length - 1 ? p + "-" : p));
+      if (conGuion.every(cabe)) return conGuion;
+    }
+    return letras;
+  };
+  // Junta las partes de una palabra con guiones mientras quepan en una línea.
+  const juntar = (partes) =>
+    partes.reduce((out, p) => {
+      if (out.length && cabe(out[out.length - 1] + p)) out[out.length - 1] += p;
+      else out.push(p);
+      return out;
+    }, []);
+  return text
+    .split(/\s+/)
+    .flatMap((word) => (cabe(word) ? [word] : juntar(word.split(/(?<=-)/)).flatMap((p) => (cabe(p) ? [p] : trozos(p)))))
+    .join(" ");
+}
+
 // Escribe el título (negrita) y el artista centrados en la casilla, bajando
-// la letra hasta que quepan sin partir ninguna palabra.
+// la letra hasta que quepan sin partir ninguna palabra; por debajo de 8 pt se
+// parten las palabras demasiado largas en vez de seguir encogiendo.
+const PARTIR_DESDE = 8;
+
 function fitText(doc, [title, artist], x, y, w, h) {
   const maxW = w - 3;
   const setTitle = (size) => (doc.setFont("helvetica", "bold"), doc.setFontSize(size));
@@ -169,12 +202,15 @@ function fitText(doc, [title, artist], x, y, w, h) {
   let size = 11;
   let titleLines, artistLines, lh, total;
   for (; size >= 5; size -= 0.5) {
+    const partir = size <= PARTIR_DESDE;
     setTitle(size);
-    const titleFits = widest(title) <= maxW;
-    titleLines = doc.splitTextToSize(title, maxW);
+    const t = partir ? partirPalabras(doc, title, maxW) : title;
+    const titleFits = widest(t) <= maxW;
+    titleLines = doc.splitTextToSize(t, maxW);
     setArtist(size);
-    const artistFits = !artist || widest(artist) <= maxW;
-    artistLines = artist ? doc.splitTextToSize(artist, maxW) : [];
+    const a = artist && partir ? partirPalabras(doc, artist, maxW) : artist;
+    const artistFits = !a || widest(a) <= maxW;
+    artistLines = a ? doc.splitTextToSize(a, maxW) : [];
     lh = size * 0.3528 * 1.15; // pt → mm con interlineado
     total = titleLines.length * lh + artistLines.length * lh * 0.8;
     if (titleFits && artistFits && total <= h - 2) break;

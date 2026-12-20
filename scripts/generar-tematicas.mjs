@@ -89,9 +89,16 @@ async function sePuedeInsertar(id) {
   }
 }
 
-async function resolver(c, duracionFragmento) {
+// opciones del tema: `busqueda` sustituye a «audio» al final de la consulta de
+// YouTube (p. ej. «castellano») y `preferir` es una expresión regular que deben
+// cumplir el título o el canal del vídeo (p. ej. para quedarse con el doblaje
+// de España); los que no la cumplen solo se usan si no queda otro.
+async function resolver(c, duracionFragmento, opciones = {}) {
   const letras = await buscarLetras(c.artista, c.titulo);
-  const videos = c.video ? infoVideo(c.video) : buscarYoutube(`${c.artista} ${c.titulo} audio`);
+  const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`;
+  const preferido = opciones.preferir ? new RegExp(opciones.preferir, "i") : null;
+  const cumple = (v) => !preferido || preferido.test(`${v.titulo} ${v.canal}`);
+  const videos = c.video ? infoVideo(c.video) : buscarYoutube(consulta, preferido ? 15 : 8);
   if (!videos.length) return { cancion: c.cancion, error: "no se encontró en YouTube", entrada: c.original };
 
   // Parejas vídeo/letra ordenadas: duraciones casi iguales (para que los
@@ -99,21 +106,21 @@ async function resolver(c, duracionFragmento) {
   // (audio oficial, misma versión que el disco) y sin directos, versiones ni
   // vídeos con letra (mostrarían el título en pantalla).
   const penal = (v) =>
-    (/ - topic$/i.test(v.canal) ? 0 : 1.5) + (/live|directo|en vivo|cover|karaoke|remix|demo|lyric|letra|instrumental|8d|sped up|slowed/i.test(v.titulo) ? 5 : 0);
-  const opciones = [];
+    (/ - topic$/i.test(v.canal) ? 0 : 1.5) + (cumple(v) ? 0 : 10) + (/live|directo|en vivo|cover|karaoke|remix|demo|lyric|letra|instrumental|8d|sped up|slowed/i.test(v.titulo) ? 5 : 0);
+  const parejas = [];
   for (const v of videos) {
     for (const l of letras) {
       const dif = Math.abs(v.duracion - l.duration);
-      if (dif <= 2.5 || c.video) opciones.push({ v, l, dif, coste: dif + penal(v) });
+      if (dif <= 2.5 || c.video) parejas.push({ v, l, dif, coste: dif + penal(v) });
     }
   }
-  opciones.sort((a, b) => a.coste - b.coste);
+  parejas.sort((a, b) => a.coste - b.coste);
   for (const v of [...videos].sort((a, b) => penal(a) - penal(b))) {
-    opciones.push({ v, l: null, dif: null, coste: Infinity });
+    parejas.push({ v, l: null, dif: null, coste: Infinity });
   }
 
   let elegida = null;
-  for (const o of opciones) {
+  for (const o of parejas) {
     if (c.video || (await sePuedeInsertar(o.v.id))) {
       elegida = o;
       break;
@@ -143,6 +150,7 @@ async function resolver(c, duracionFragmento) {
   } else {
     aviso = letra?.instrumental ? "instrumental: tramo por defecto" : "sin letra sincronizada: tramo por defecto";
   }
+  if (!c.video && !cumple(video)) aviso = [`el vídeo no indica «${opciones.busqueda || opciones.preferir}»`, aviso].filter(Boolean).join("; ");
   if (!fragmento) {
     const inicio = Math.round((video.duracion || 180) * 0.3);
     fragmento = { inicio, fin: inicio + duracionFragmento, letra: [] };
@@ -287,7 +295,9 @@ async function generarTematica(fichero) {
     console.log(`→ ${c.cancion}`);
     let r;
     try {
-      r = esFrases ? await resolverFrase(c, tema) : await resolver(c, duracion);
+      r = esFrases
+        ? await resolverFrase(c, tema)
+        : await resolver(c, duracion, { busqueda: tema.busqueda, preferir: tema.preferir });
     } catch (e) {
       r = { cancion: c.cancion, error: e.message.split("\n")[0], entrada: c.original };
     }

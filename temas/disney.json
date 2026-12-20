@@ -1,0 +1,33 @@
+{
+  "name": "Bingo Disney",
+  "emoji": "🏰",
+  "fragmento": 20,
+  "busqueda": "castellano",
+  "preferir": "castellano|españa|espana|spain|european spanish|español europeo",
+  "canciones": [
+    "El Rey León - Hakuna Matata",
+    "El Rey León - El ciclo de la vida",
+    "La Sirenita - Bajo el mar",
+    "La Sirenita - Parte de tu mundo",
+    "Aladdín - Un mundo ideal",
+    "Aladdín - Príncipe Alí",
+    "La Bella y la Bestia - ¡Qué festín!",
+    "Pocahontas - Colores en el viento",
+    "Tarzán - En mi corazón estarás",
+    "Tarzán - Hijo de hombre",
+    "El libro de la selva - Busca lo más vital",
+    "El libro de la selva - Quiero ser como tú",
+    "Mary Poppins - Supercalifragilisticoespialidoso",
+    "La Sirenita - Bésala",
+    "La Cenicienta - Bibidi-Babidi-Bu",
+    "El Rey León - Voy a ser el rey león",
+    "Peter Pan - Volarás, volarás, volarás",
+    "Toy Story - Hay un amigo en mí",
+    "Frozen - Suéltalo",
+    "Frozen - ¿Y si hacemos un muñeco?",
+    "Vaiana - Qué hay más allá",
+    "Vaiana - De nada",
+    "Encanto - No se habla de Bruno",
+    "Tarzán - Dos mundos"
+  ]
+}
