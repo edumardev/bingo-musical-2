@@ -212,18 +212,18 @@
     "entrada": "\"Mary Poppins - Supercalifragilisticoespialidoso\"",
     "version": 2
   },
-  "Mary Poppins - Una cucharada de azúcar": {
-    "cancion": "Mary Poppins - Una cucharada de azúcar",
-    "video": "ArGPyyp3xiw",
-    "videoTitulo": "Mary Poppins - Un Poquito De Azúcar",
+  "La Sirenita - Bésala": {
+    "cancion": "La Sirenita - Bésala",
+    "video": "1tL93q4JJtc",
+    "videoTitulo": "La Sirenita - Bésala",
     "canal": "Paco Castellanos",
-    "duracionVideo": 247,
+    "duracionVideo": 165,
     "desfaseLetra": null,
-    "inicio": 74,
-    "fin": 94,
+    "inicio": 50,
+    "fin": 70,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Mary Poppins - Una cucharada de azúcar\"",
+    "entrada": "\"La Sirenita - Bésala\"",
     "version": 2
   },
   "La Cenicienta - Bibidi-Babidi-Bu": {
@@ -240,18 +240,18 @@
     "entrada": "\"La Cenicienta - Bibidi-Babidi-Bu\"",
     "version": 2
   },
-  "Los Aristogatos - Todos quieren ya ser gatos jazz": {
-    "cancion": "Los Aristogatos - Todos quieren ya ser gatos jazz",
-    "video": "r3jIux6V1Hg",
-    "videoTitulo": "Los Aristogatos - Todos Quieren Ser Ya Gatos Jazz (Germán Valdés \"Tin Tan\")",
-    "canal": "Paco Castellanos",
-    "duracionVideo": 356,
+  "El Rey León - Voy a ser el rey león": {
+    "cancion": "El Rey León - Voy a ser el rey león",
+    "video": "tXgIhN_fph4",
+    "videoTitulo": "El Rey León - Voy a ser el Rey León [ES-España] [HD]",
+    "canal": "BSOFilmsandGames",
+    "duracionVideo": 142,
     "desfaseLetra": null,
-    "inicio": 107,
-    "fin": 127,
+    "inicio": 43,
+    "fin": 63,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Los Aristogatos - Todos quieren ya ser gatos jazz\"",
+    "entrada": "\"El Rey León - Voy a ser el rey león\"",
     "version": 2
   },
   "Peter Pan - Volarás, volarás, volarás": {
@@ -363,18 +363,18 @@
     "entrada": "\"Encanto - No se habla de Bruno\"",
     "version": 2
   },
-  "Coco - Recuérdame": {
-    "cancion": "Coco - Recuérdame",
-    "video": "rSWj__OmHis",
-    "videoTitulo": "Gael García Bernal, Lucy Hernández - Recuérdame (Arrullo) (De “Coco”/Con letra)",
-    "canal": "DisneyMusicLAVEVO",
-    "duracionVideo": 72,
-    "desfaseLetra": 2,
-    "inicio": 22,
-    "fin": 42,
+  "Tarzán - Dos mundos": {
+    "cancion": "Tarzán - Dos mundos",
+    "video": "7uCDVHtTnR0",
+    "videoTitulo": "Tarzán | España | Dos Mundos ᴴᴰ",
+    "canal": "DisneySongSpainHD",
+    "duracionVideo": 202,
+    "desfaseLetra": null,
+    "inicio": 61,
+    "fin": 81,
     "letra": [],
-    "aviso": "el vídeo no indica «castellano»; no hay tramo sin el título",
-    "entrada": "\"Coco - Recuérdame\"",
+    "aviso": "sin letra sincronizada: tramo por defecto",
+    "entrada": "\"Tarzán - Dos mundos\"",
     "version": 2
   }
 }
