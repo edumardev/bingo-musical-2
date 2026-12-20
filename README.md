@@ -96,3 +96,7 @@ Para guardar hace falta, una vez por navegador, un token de GitHub de grano fino
 ## Temática de frases célebres
 
 `temas/frases.json` lleva `"tipo": "frases"` y cada entrada es `Autor (Obra) - Frase`. En el cartón solo sale quién la dice (`AUTOR` y debajo `OBRA`), nunca la frase. El fragmento es el momento en que se dice. Como YouTube no deja leer subtítulos desde GitHub Actions, el vídeo y los segundos se buscan a mano con la transcripción de YouTube y se fijan con `video`, `inicio` y `fin`. Con menos de 10 frases, la temática sale como «Próximamente» y no se puede jugar ni imprimir.
+
+## Temática de series de TV
+
+`temas/series.json` lleva `"tipo": "series"` y cada entrada es `Serie - Sintonía` (si la canción de la cabecera no tiene nombre conocido, vale `Sintonía`). El generador busca la cabecera en YouTube, prefiere vídeos cortos y la hace sonar desde el principio, sin buscar letra. En el cartón sale solo el nombre de la serie. Si un vídeo no es el bueno, fija `video`, `inicio` y `fin` en la entrada.

@@ -9,6 +9,9 @@
 // Las temáticas con "tipo": "frases" (frases célebres) usan en lugar de la
 // letra la transcripción del vídeo (subtítulos de YouTube) para encontrar el
 // momento en que se dice la frase; ver resolverFrase.
+// Las de "tipo": "series" («Serie - Sintonía») buscan la cabecera de la serie,
+// prefieren vídeos cortos (solo la cabecera) y suenan desde el principio, sin
+// buscar letra; en el cartón sale solo el nombre de la serie.
 // Las canciones ya resueltas en el .lock.json no se vuelven a buscar; para
 // rehacer una, bórrala del lock o cambia su entrada en el JSON.
 
@@ -94,7 +97,7 @@ async function sePuedeInsertar(id) {
 // cumplir el título o el canal del vídeo (p. ej. para quedarse con el doblaje
 // de España); los que no la cumplen solo se usan si no queda otro.
 async function resolver(c, duracionFragmento, opciones = {}) {
-  const letras = await buscarLetras(c.artista, c.titulo);
+  const letras = opciones.series ? [] : await buscarLetras(c.artista, c.titulo);
   const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`;
   const preferido = opciones.preferir ? new RegExp(opciones.preferir, "i") : null;
   const cumple = (v) => !preferido || preferido.test(`${v.titulo} ${v.canal}`);
@@ -106,6 +109,7 @@ async function resolver(c, duracionFragmento, opciones = {}) {
   // (audio oficial, misma versión que el disco) y sin directos, versiones ni
   // vídeos con letra (mostrarían el título en pantalla).
   const penal = (v) =>
+    (opciones.series ? (v.duracion > 150 ? 8 : 0) : 0) +
     (/ - topic$/i.test(v.canal) ? 0 : 1.5) + (cumple(v) ? 0 : 10) + (/live|directo|en vivo|cover|karaoke|remix|demo|lyric|letra|instrumental|8d|sped up|slowed/i.test(v.titulo) ? 5 : 0);
   const parejas = [];
   for (const v of videos) {
@@ -147,6 +151,12 @@ async function resolver(c, duracionFragmento, opciones = {}) {
       duracion: duracionFragmento,
     });
     if (fragmento?.motivo !== "ok") aviso = fragmento ? fragmento.motivo : "no hay tramo sin el título";
+  } else if (opciones.series) {
+    // La cabecera se reconoce mejor desde el arranque; en vídeos largos
+    // (capítulo, canción entera) se avisa para revisarlo.
+    const inicio = video.duracion <= 150 ? 0 : Math.round(video.duracion * 0.3);
+    fragmento = { inicio, fin: Math.min(inicio + duracionFragmento, video.duracion || Infinity), letra: [] };
+    if (video.duracion > 150) aviso = "vídeo largo, puede no ser la cabecera";
   } else {
     aviso = letra?.instrumental ? "instrumental: tramo por defecto" : "sin letra sincronizada: tramo por defecto";
   }
@@ -297,7 +307,7 @@ async function generarTematica(fichero) {
     try {
       r = esFrases
         ? await resolverFrase(c, tema)
-        : await resolver(c, duracion, { busqueda: tema.busqueda, preferir: tema.preferir });
+        : await resolver(c, duracion, { busqueda: tema.busqueda, preferir: tema.preferir, series: tema.tipo === "series" });
     } catch (e) {
       r = { cancion: c.cancion, error: e.message.split("\n")[0], entrada: c.original };
     }
@@ -344,7 +354,7 @@ async function generarTematica(fichero) {
     emoji: tema.emoji || "🎵",
     songs: `/songs-${id}.csv`,
     ...(tema.cardTemplate ? { cardTemplate: tema.cardTemplate } : {}),
-    ...(esFrases ? { tipo: "frases" } : {}),
+    ...(tema.tipo ? { tipo: tema.tipo } : {}),
     ...(validas < 10 ? { incompleta: true } : {}),
   };
   const i = temas.findIndex((t) => t.id === id);

@@ -11,8 +11,10 @@ export const urlEmbed = (video, inicio, fin) =>
 // «Artista - Título» → «TÍTULO - ARTISTA», el formato de las temáticas originales.
 // En las temáticas de frases («Autor (Obra) - Frase») el cartón no puede
 // mostrar la frase: sale solo quién la dice, «AUTOR - OBRA».
+// En las de series («Serie - Sintonía») el cartón muestra solo la serie.
 export function nombreCsv(cancion, tipo) {
   const [artista, ...titulo] = cancion.split(" - ");
+  if (tipo === "series") return artista.trim().toUpperCase();
   if (tipo === "frases") {
     const [, autor, obra] = artista.trim().match(/^(.*?)\s*(?:\(([^)]*)\))?$/);
     return (obra ? `${autor} - ${obra}` : autor).toUpperCase();
