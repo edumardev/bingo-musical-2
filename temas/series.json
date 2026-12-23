@@ -5,8 +5,18 @@
   "fragmento": 20,
   "busqueda": "cabecera",
   "canciones": [
-    "Los Serrano - Uno más uno son siete",
-    "Aquí no hay quien viva - Sintonía",
+    {
+      "cancion": "Los Serrano - Uno más uno son siete",
+      "video": "wdNKMf8xaNw",
+      "inicio": 0,
+      "fin": 20
+    },
+    {
+      "cancion": "Aquí no hay quien viva - Sintonía",
+      "video": "oEEVkJw6sow",
+      "inicio": 0,
+      "fin": 20
+    },
     "Los hombres de Paco - Sintonía",
     "La que se avecina - Sintonía",
     "Médico de familia - Sintonía",

@@ -4,8 +4,8 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 
 | # | Canción | Vídeo | Tramo | Letra del tramo | Aviso |
 |---|---|---|---|---|---|
-| 1 | Los Serrano - Uno más uno son siete | [Cabecera Los Serrano (Uno más uno son siete)](https://www.youtube.com/watch?v=2EffPj_jdH4&t=0) | 0:00–0:20 | — |  |
-| 2 | Aquí no hay quien viva - Sintonía | [Aqui no hay quien viva - Entrada](https://www.youtube.com/watch?v=4RF7YMwhz6M&t=0) | 0:00–0:20 | — |  |
+| 1 | Los Serrano - Uno más uno son siete | [Sintonia de television: Los Serrano 2003 - 2008](https://www.youtube.com/watch?v=wdNKMf8xaNw&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
+| 2 | Aquí no hay quien viva - Sintonía | [cabecera aqui no hay quien viva temporada 4](https://www.youtube.com/watch?v=oEEVkJw6sow&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 3 | Los hombres de Paco - Sintonía | [Los Hombres de Paco Cabecera (intro)](https://www.youtube.com/watch?v=WnfnJwsCMzw&t=0) | 0:00–0:20 | — |  |
 | 4 | La que se avecina - Sintonía | [Cabecera original - La que se Avecina](https://www.youtube.com/watch?v=MT9yl2MB7LQ&t=0) | 0:00–0:20 | — |  |
 | 5 | Médico de familia - Sintonía | [Opening Medico De Familia](https://www.youtube.com/watch?v=jiV9diEIlfM&t=0) | 0:00–0:20 | — |  |

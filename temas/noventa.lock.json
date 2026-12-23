@@ -454,22 +454,16 @@
   },
   "Ella Baila Sola - Lo echamos a suertes": {
     "cancion": "Ella Baila Sola - Lo echamos a suertes",
-    "video": "uUNJQE8wURw",
-    "videoTitulo": "Lo Echamos a Suertes",
-    "canal": "Ella Baila Sola - Topic",
-    "duracionVideo": 242,
-    "desfaseLetra": 0,
-    "inicio": 96,
-    "fin": 116,
-    "letra": [
-      "¿Por qué ahora necesito estar con mucha gente?",
-      "Y cuando estamos solos, no le quiero besar",
-      "¿Será que nuestra vida ya no es diferente?",
-      "Hacemos todo igual que el resto de la gente",
-      "Pero me cuesta tanto decirlo a la cara"
-    ],
-    "aviso": null,
-    "entrada": "\"Ella Baila Sola - Lo echamos a suertes\"",
+    "video": "stYs4VQBbrE",
+    "videoTitulo": "Ella Baila Sola - Lo Echamos A Suertes [Official Music Video]",
+    "canal": "Ella Baila Sola Catálogo",
+    "duracionVideo": 237,
+    "desfaseLetra": null,
+    "inicio": 92,
+    "fin": 112,
+    "letra": [],
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Ella Baila Sola - Lo echamos a suertes\",\"video\":\"stYs4VQBbrE\",\"inicio\":92,\"fin\":112}",
     "version": 2
   },
   "Alanis Morissette - Ironic": {

@@ -24,7 +24,12 @@
     "Lou Bega - Mambo No. 5",
     "Los Rodríguez - Sin documentos",
     "Mónica Naranjo - Sobreviviré",
-    "Ella Baila Sola - Lo echamos a suertes",
+    {
+      "cancion": "Ella Baila Sola - Lo echamos a suertes",
+      "video": "stYs4VQBbrE",
+      "inicio": 92,
+      "fin": 112
+    },
     "Alanis Morissette - Ironic",
     "Chimo Bayo - Así me gusta a mí"
   ]
