@@ -223,6 +223,7 @@ function GameScreen({ theme, songs, gameCode, gameInfo, drawn, setDrawn, onExit 
 
   // Da de alta la partida en el registro de apuestas (una vez; si ya existe
   // se respeta lo que tenga, por si se cambió la apuesta durante la partida).
+  // Si falló por falta de conexión, se reintenta al abrir «Jugadores».
   useEffect(() => {
     runLedger(async () => {
       const existing = await getGame(gameCode);
@@ -234,7 +235,7 @@ function GameScreen({ theme, songs, gameCode, gameInfo, drawn, setDrawn, onExit 
         apuesta: existing?.apuesta ?? gameInfo.apuesta ?? lastBet(),
       });
     });
-  }, [gameCode, theme, gameInfo.fecha, gameInfo.apuesta, runLedger]);
+  }, [gameCode, theme, gameInfo.fecha, gameInfo.apuesta, runLedger, showPlayers]);
 
   // Un cartón ganador que pertenece a un jugador apuntado (móvil o papel con
   // número) se marca como ganador automáticamente. Devuelve su nombre.

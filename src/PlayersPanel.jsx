@@ -4,6 +4,7 @@ import {
   addPlayer,
   debtsOf,
   formatMoney,
+  getGame,
   newPlayerId,
   playersOf,
   pot,
@@ -71,10 +72,14 @@ export default function PlayersPanel({ code, ledger, onChange }) {
     }
   };
 
-  const toggleWinner = (id) => {
-    const ganadores = game.ganadores.includes(id) ? game.ganadores.filter((g) => g !== id) : [...game.ganadores, id];
-    change(() => setWinners(code, ganadores));
-  };
+  // Se parte de la partida recién leída para no perder un ganador marcado
+  // justo antes (dos toques seguidos o desde otro dispositivo).
+  const toggleWinner = (id) =>
+    change(async () => {
+      const fresh = (await getGame(code)) || game;
+      const ganadores = fresh.ganadores.includes(id) ? fresh.ganadores.filter((g) => g !== id) : [...fresh.ganadores, id];
+      return setWinners(code, ganadores);
+    });
 
   const remove = (p) => {
     if (window.confirm(`¿Quitar a ${p.nombre} de la partida?`)) change(() => removePlayer(code, p.id));
