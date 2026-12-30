@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { aSegundos, elegirFragmento, mmss, palabrasClave } from "./lib/fragmento.mjs";
 import { localizarFrase, palabrasJson3 } from "./lib/frases.mjs";
-import { VERSION_GENERADOR as VERSION, construirCsv, lockVigente, nombreCsv, urlEmbed } from "./lib/formato.mjs";
+import { VERSION_GENERADOR as VERSION, construirCsv, esSintonia, lockVigente, nombreCsv, urlEmbed } from "./lib/formato.mjs";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 const UA = "bingo-musical-generator/1.0";
@@ -96,7 +96,14 @@ async function sePuedeInsertar(id) {
 // YouTube (p. ej. «castellano») y `preferir` es una expresión regular que deben
 // cumplir el título o el canal del vídeo (p. ej. para quedarse con el doblaje
 // de España); los que no la cumplen solo se usan si no queda otro.
-async function resolver(c, duracionFragmento, opciones = {}) {
+async function resolver(c, duracionFragmento, opcionesTema = {}) {
+  // Una entrada «Serie - Sintonía» se trata como cabecera en cualquier tema, y
+  // cada canción puede llevar su propio `preferir`.
+  const opciones = {
+    ...opcionesTema,
+    preferir: c.preferir ?? opcionesTema.preferir,
+    series: opcionesTema.series || esSintonia(c.cancion),
+  };
   const letras = opciones.series ? [] : await buscarLetras(c.artista, c.titulo);
   const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`;
   const preferido = opciones.preferir ? new RegExp(opciones.preferir, "i") : null;

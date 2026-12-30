@@ -1,33 +1,104 @@
 {
-  "name": "Bingo Disney",
+  "name": "Bingo Disney e Infantil",
   "emoji": "🏰",
   "fragmento": 20,
   "busqueda": "castellano",
   "preferir": "castellano|españa|espana|spain|european spanish|español europeo",
   "canciones": [
     "El Rey León - Hakuna Matata",
-    "El Rey León - El ciclo de la vida",
     "La Sirenita - Bajo el mar",
-    "La Sirenita - Parte de tu mundo",
     "Aladdín - Un mundo ideal",
-    "Aladdín - Príncipe Alí",
     "La Bella y la Bestia - ¡Qué festín!",
     "Pocahontas - Colores en el viento",
     "Tarzán - En mi corazón estarás",
-    "Tarzán - Hijo de hombre",
     "El libro de la selva - Busca lo más vital",
-    "El libro de la selva - Quiero ser como tú",
     "Mary Poppins - Supercalifragilisticoespialidoso",
-    "La Sirenita - Bésala",
     "La Cenicienta - Bibidi-Babidi-Bu",
-    "El Rey León - Voy a ser el rey león",
     "Peter Pan - Volarás, volarás, volarás",
     "Toy Story - Hay un amigo en mí",
     "Frozen - Suéltalo",
-    "Frozen - ¿Y si hacemos un muñeco?",
-    "Vaiana - Qué hay más allá",
     "Vaiana - De nada",
     "Encanto - No se habla de Bruno",
-    "Tarzán - Dos mundos"
+    {
+      "cancion": "Shrek - I'm a Believer",
+      "busqueda": "Smash Mouth I'm a Believer Shrek official audio",
+      "preferir": "smash ?mouth"
+    },
+    "Hércules - De cero a héroe",
+    "Mulán - Voy a hacer todo un hombre de ti",
+    "Blancanieves - Silbando al trabajar",
+    "Enredados - Por fin ya veo la luz",
+    {
+      "cancion": "Madagascar - Yo quiero marcha, marcha",
+      "busqueda": "Madagascar yo quiero marcha marcha castellano",
+      "preferir": "marcha"
+    },
+    {
+      "cancion": "Gru 2, mi villano favorito - Happy",
+      "busqueda": "Pharrell Williams Happy official audio",
+      "preferir": "pharrell"
+    },
+    {
+      "cancion": "Trolls - Can't Stop the Feeling",
+      "busqueda": "Justin Timberlake Can't Stop the Feeling Trolls official audio",
+      "preferir": "timberlake"
+    },
+    {
+      "cancion": "Las guerreras k-pop - Golden",
+      "busqueda": "HUNTR/X Golden KPop Demon Hunters official audio",
+      "preferir": "huntr|demon hunters"
+    },
+    {
+      "cancion": "Pokémon - Sintonía",
+      "busqueda": "Pokémon opening 1 castellano España hazte con todos"
+    },
+    {
+      "cancion": "Dragon Ball - Sintonía",
+      "busqueda": "Dragon Ball opening castellano España"
+    },
+    {
+      "cancion": "Doraemon - Sintonía",
+      "busqueda": "Doraemon opening castellano España"
+    },
+    {
+      "cancion": "Shin Chan - Sintonía",
+      "busqueda": "Shin Chan opening castellano España"
+    },
+    {
+      "cancion": "Bob Esponja - Sintonía",
+      "busqueda": "Bob Esponja intro castellano España"
+    },
+    {
+      "cancion": "Heidi - Sintonía",
+      "busqueda": "Heidi abuelito dime tú intro castellano España"
+    },
+    {
+      "cancion": "La abeja Maya - Sintonía",
+      "busqueda": "La abeja Maya intro castellano España años 70"
+    },
+    {
+      "cancion": "La Patrulla Canina - Sintonía",
+      "busqueda": "La Patrulla Canina intro castellano España"
+    },
+    {
+      "cancion": "CantaJuego - Soy una taza",
+      "busqueda": "CantaJuego Soy una taza",
+      "preferir": "canta ?juego"
+    },
+    {
+      "cancion": "Los payasos de la tele - Hola, Don Pepito",
+      "busqueda": "Hola Don Pepito Gaby Fofó Miliki",
+      "preferir": "gaby|fof[oó]|miliki|payasos"
+    },
+    {
+      "cancion": "Pinkfong - Baby Shark",
+      "busqueda": "Baby Shark Pinkfong español",
+      "preferir": "pinkfong"
+    },
+    {
+      "cancion": "Canción popular - Susanita tiene un ratón",
+      "busqueda": "Susanita tiene un ratón Gaby Fofó Miliki",
+      "preferir": "susanita"
+    }
   ]
 }
