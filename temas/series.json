@@ -18,7 +18,12 @@
       "fin": 20
     },
     "Los hombres de Paco - Sintonía",
-    "La que se avecina - Sintonía",
+    {
+      "cancion": "La que se avecina - Sintonía",
+      "video": "MT9yl2MB7LQ",
+      "inicio": 20,
+      "fin": 40
+    },
     "Médico de familia - Sintonía",
     {
       "cancion": "Cuéntame cómo pasó - Cuéntame",

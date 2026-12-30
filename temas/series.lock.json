@@ -48,11 +48,11 @@
     "canal": "sara sifre",
     "duracionVideo": 51,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 20,
+    "fin": 40,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"La que se avecina - Sintonía\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"La que se avecina - Sintonía\",\"video\":\"MT9yl2MB7LQ\",\"inicio\":20,\"fin\":40}",
     "version": 2
   },
   "Médico de familia - Sintonía": {
