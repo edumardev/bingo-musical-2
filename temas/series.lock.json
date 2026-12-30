@@ -342,11 +342,11 @@
     "canal": "",
     "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 25,
+    "fin": 40,
     "letra": [],
-    "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"El Equipo A - Sintonía\",\"video\":\"5ajAKf_I3SQ\",\"inicio\":0,\"fin\":20}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"El Equipo A - Sintonía\",\"video\":\"5ajAKf_I3SQ\",\"inicio\":25,\"fin\":40}",
     "version": 2
   },
   "Manolo & Benito Corporeision - Sintonía": {
