@@ -68,7 +68,12 @@
       "inicio": 0,
       "fin": 20
     },
-    "La casa de papel - My Life Is Going On",
+    {
+      "cancion": "La casa de papel - My Life Is Going On",
+      "video": "9KKqFjCpPL4",
+      "inicio": 20,
+      "fin": 40
+    },
     {
       "cancion": "Juego de Tronos - Sintonía",
       "video": "9DwSnBHjKQ8",

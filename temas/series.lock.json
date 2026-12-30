@@ -253,16 +253,16 @@
   },
   "La casa de papel - My Life Is Going On": {
     "cancion": "La casa de papel - My Life Is Going On",
-    "video": "-nV3b7oLKLM",
+    "video": "9KKqFjCpPL4",
     "videoTitulo": "La Casa de Papel Theme - Cecilia Krull '' My Life is Going On ''",
     "canal": "Thiago Souza",
     "duracionVideo": 53,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 20,
+    "fin": 40,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"La casa de papel - My Life Is Going On\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"La casa de papel - My Life Is Going On\",\"video\":\"9KKqFjCpPL4\",\"inicio\":20,\"fin\":40}",
     "version": 2
   },
   "Juego de Tronos - Sintonía": {
