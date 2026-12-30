@@ -118,11 +118,11 @@
     "canal": "pf7jhc",
     "duracionVideo": 40,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 10,
+    "fin": 30,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"Física o Química - Sintonía\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Física o Química - Sintonía\",\"video\":\"_ylioHeiEOs\",\"inicio\":10,\"fin\":30}",
     "version": 2
   },
   "El internado - Sintonía": {

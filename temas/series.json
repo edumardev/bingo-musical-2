@@ -38,7 +38,12 @@
       "inicio": 20,
       "fin": 40
     },
-    "Física o Química - Sintonía",
+    {
+      "cancion": "Física o Química - Sintonía",
+      "video": "_ylioHeiEOs",
+      "inicio": 10,
+      "fin": 30
+    },
     "El internado - Sintonía",
     {
       "cancion": "Farmacia de guardia - Sintonía",
