@@ -266,11 +266,11 @@
   },
   "Mulán - Voy a hacer todo un hombre de ti": {
     "cancion": "Mulán - Voy a hacer todo un hombre de ti",
-    "video": "D9pEXhgjrOg",
-    "videoTitulo": "Voy a hacer todo un hombre de ti - Mulán (Cover España)",
-    "canal": "Fran Rivas",
-    "duracionVideo": 201,
-    "desfaseLetra": 1,
+    "video": "6-8GeZjNEtw",
+    "videoTitulo": "Mulan - I'll make a man out of you [European Spanish/Español Europeo]",
+    "canal": "Imani",
+    "duracionVideo": 203,
+    "desfaseLetra": 0,
     "inicio": 160,
     "fin": 180,
     "letra": [
@@ -285,7 +285,7 @@
       "(Con valor)"
     ],
     "aviso": null,
-    "entrada": "\"Mulán - Voy a hacer todo un hombre de ti\"",
+    "entrada": "{\"cancion\":\"Mulán - Voy a hacer todo un hombre de ti\",\"evitar\":\"cover|karaoke\"}",
     "version": 2
   },
   "Blancanieves - Silbando al trabajar": {
@@ -333,15 +333,15 @@
   "Gru 2, mi villano favorito - Happy": {
     "cancion": "Gru 2, mi villano favorito - Happy",
     "video": "4m-_cqRsoqA",
-    "videoTitulo": "Pharrell Williams - Happy (Official Audio)",
-    "canal": "OfficialMProductions",
-    "duracionVideo": 233,
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 70,
-    "fin": 90,
+    "inicio": 0,
+    "fin": 20,
     "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Gru 2, mi villano favorito - Happy\",\"busqueda\":\"Pharrell Williams Happy official audio\",\"preferir\":\"pharrell\"}",
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Gru 2, mi villano favorito - Happy\",\"busqueda\":\"Pharrell Williams Happy official audio\",\"preferir\":\"pharrell\",\"video\":\"4m-_cqRsoqA\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
   "Trolls - Can't Stop the Feeling": {
@@ -368,16 +368,16 @@
   },
   "Las guerreras k-pop - Golden": {
     "cancion": "Las guerreras k-pop - Golden",
-    "video": "a7DtlXpUj4I",
-    "videoTitulo": "Golden (Glowin' Version)",
-    "canal": "HUNTR/X - Topic",
-    "duracionVideo": 191,
+    "video": "rJbSDZSt0cs",
+    "videoTitulo": "Golden - HUNTR/X (HQ Audio)",
+    "canal": "Zethy's Musics",
+    "duracionVideo": 195,
     "desfaseLetra": null,
-    "inicio": 57,
-    "fin": 77,
+    "inicio": 0,
+    "fin": 20,
     "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Las guerreras k-pop - Golden\",\"busqueda\":\"HUNTR/X Golden KPop Demon Hunters official audio\",\"preferir\":\"huntr|demon hunters\"}",
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Las guerreras k-pop - Golden\",\"busqueda\":\"HUNTR/X Golden KPop Demon Hunters official audio\",\"preferir\":\"huntr|demon hunters\",\"evitar\":\"glowin|remix|sing.?along|instrumental|cover\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
   "Pokémon - Sintonía": {
@@ -424,16 +424,16 @@
   },
   "Shin Chan - Sintonía": {
     "cancion": "Shin Chan - Sintonía",
-    "video": "Zj8qntSkBsU",
-    "videoTitulo": "[SHIN-CHAN] Ending 1 ESPAÑA",
-    "canal": "Met_Fuk",
-    "duracionVideo": 62,
+    "video": "JzeA2mA28sc",
+    "videoTitulo": "Shin Chan - Opening Castellano España (Versión Extendida Full)",
+    "canal": "Music Is Life 1",
+    "duracionVideo": 204,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 61,
+    "fin": 81,
     "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Shin Chan - Sintonía\",\"busqueda\":\"Shin Chan opening castellano España\"}",
+    "aviso": "vídeo largo, puede no ser la cabecera",
+    "entrada": "{\"cancion\":\"Shin Chan - Sintonía\",\"busqueda\":\"Shin Chan opening castellano España\",\"evitar\":\"ending|latino|catal\"}",
     "version": 2
   },
   "Bob Esponja - Sintonía": {
