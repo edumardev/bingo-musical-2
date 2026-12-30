@@ -66,7 +66,7 @@ Para temáticas en las que importa la versión (por ejemplo, el doblaje de Espa�
 { "busqueda": "castellano", "preferir": "castellano|españa|spain" }
 ```
 
-`busqueda` sustituye a «audio» al final de la búsqueda en YouTube y `preferir` es una expresión regular que debe aparecer en el título o el canal del vídeo; si ningún vídeo la cumple se usa el mejor que haya y el informe lo marca con un aviso. Cada canción también admite `busqueda` con la consulta completa y su propio `preferir`. Las entradas «Serie - Sintonía» se tratan como cabeceras en cualquier temática: suenan desde el principio y en el cartón sale solo la serie.
+`busqueda` sustituye a «audio» al final de la búsqueda en YouTube y `preferir` es una expresión regular que debe aparecer en el título o el canal del vídeo; si ningún vídeo la cumple se usa el mejor que haya y el informe lo marca con un aviso. Cada canción también admite `busqueda` con la consulta completa, su propio `preferir` y `evitar`, una expresión regular que descarta vídeos por su título. Las entradas «Serie - Sintonía» se tratan como cabeceras en cualquier temática: suenan desde el principio y en el cartón sale solo la serie.
 
 Cambiar las canciones de una temática cambia qué canciones tiene cada número de cartón, así que hay que volver a imprimir los cartones.
 

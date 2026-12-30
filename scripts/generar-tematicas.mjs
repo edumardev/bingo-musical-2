@@ -108,7 +108,12 @@ async function resolver(c, duracionFragmento, opcionesTema = {}) {
   const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`;
   const preferido = opciones.preferir ? new RegExp(opciones.preferir, "i") : null;
   const cumple = (v) => !preferido || preferido.test(`${v.titulo} ${v.canal}`);
-  const videos = c.video ? infoVideo(c.video) : buscarYoutube(consulta, preferido ? 15 : 8);
+  // `evitar` (expresión regular) descarta vídeos por su título: versiones, finales...
+  const evitar = c.evitar ? new RegExp(c.evitar, "i") : null;
+  const videos = c.video
+    ? infoVideo(c.video)
+    : buscarYoutube(consulta, preferido ? 15 : 8).filter((v) => !evitar?.test(v.titulo));
+  for (const v of videos) console.log(`  ${v.id} ${v.duracion}s ${v.titulo} [${v.canal}]`);
   if (!videos.length) return { cancion: c.cancion, error: "no se encontró en YouTube", entrada: c.original };
 
   // Parejas vídeo/letra ordenadas: duraciones casi iguales (para que los

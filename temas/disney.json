@@ -25,7 +25,10 @@
       "preferir": "smash ?mouth"
     },
     "Hércules - De cero a héroe",
-    "Mulán - Voy a hacer todo un hombre de ti",
+    {
+      "cancion": "Mulán - Voy a hacer todo un hombre de ti",
+      "evitar": "cover|karaoke"
+    },
     "Blancanieves - Silbando al trabajar",
     "Enredados - Por fin ya veo la luz",
     {
@@ -36,7 +39,10 @@
     {
       "cancion": "Gru 2, mi villano favorito - Happy",
       "busqueda": "Pharrell Williams Happy official audio",
-      "preferir": "pharrell"
+      "preferir": "pharrell",
+      "video": "4m-_cqRsoqA",
+      "inicio": 0,
+      "fin": 20
     },
     {
       "cancion": "Trolls - Can't Stop the Feeling",
@@ -46,7 +52,10 @@
     {
       "cancion": "Las guerreras k-pop - Golden",
       "busqueda": "HUNTR/X Golden KPop Demon Hunters official audio",
-      "preferir": "huntr|demon hunters"
+      "preferir": "huntr|demon hunters",
+      "evitar": "glowin|remix|sing.?along|instrumental|cover",
+      "inicio": 0,
+      "fin": 20
     },
     {
       "cancion": "Pokémon - Sintonía",
@@ -62,7 +71,8 @@
     },
     {
       "cancion": "Shin Chan - Sintonía",
-      "busqueda": "Shin Chan opening castellano España"
+      "busqueda": "Shin Chan opening castellano España",
+      "evitar": "ending|latino|catal"
     },
     {
       "cancion": "Bob Esponja - Sintonía",
