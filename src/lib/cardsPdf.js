@@ -101,7 +101,7 @@ function drawGenericCard(doc, theme, cx, cy, cw, ch, titleFont) {
   const subtitle = theme.name.replace(/^Bingo\s+/i, "");
   doc.setFontSize(size);
   // Entre las dos notas musicales (la de la derecha empieza en el 82 %).
-  while (doc.getTextWidth(subtitle) > cw * 0.6 && size > 10) doc.setFontSize((size -= 1));
+  while (doc.getTextWidth(subtitle) > cw * 0.56 && size > 10) doc.setFontSize((size -= 1));
   doc.text(subtitle, cx + cw / 2, cy + ch * 0.175, { align: "center" });
 
   doc.setFillColor(...COLORS.frame);
