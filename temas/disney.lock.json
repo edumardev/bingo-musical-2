@@ -6,11 +6,11 @@
     "canal": "Paco Castellanos",
     "duracionVideo": 214,
     "desfaseLetra": 0,
-    "inicio": 64,
-    "fin": 84,
+    "inicio": 90,
+    "fin": 103,
     "letra": [],
-    "aviso": "instrumental: tramo por defecto",
-    "entrada": "\"El Rey León - Hakuna Matata\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"El Rey León - Hakuna Matata\",\"video\":\"-ImewqAVwuw\",\"inicio\":90,\"fin\":103}",
     "version": 2
   },
   "La Sirenita - Bajo el mar": {
@@ -305,28 +305,6 @@
     "entrada": "{\"cancion\":\"Gru 2, mi villano favorito - Happy\",\"busqueda\":\"Pharrell Williams Happy official audio\",\"preferir\":\"pharrell\",\"video\":\"4m-_cqRsoqA\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
-  "Trolls - Can't Stop the Feeling": {
-    "cancion": "Trolls - Can't Stop the Feeling",
-    "video": "YxRothF-QE4",
-    "videoTitulo": "CAN'T STOP THE FEELING! (Film Version)",
-    "canal": "Justin Timberlake",
-    "duracionVideo": 238,
-    "desfaseLetra": 0,
-    "inicio": 88,
-    "fin": 108,
-    "letra": [
-      "Ooh, it's something magical",
-      "It's in the air, it's in my blood, it's rushing on (rushing on)",
-      "I don't need no reason, don't need control (don't need control)",
-      "I fly so high, no ceiling, when I'm in my zone",
-      "'Cause I got that sunshine in my pocket",
-      "Got that good soul in my feet",
-      "I feel that hot blood in my body when it drops (ooh)"
-    ],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Trolls - Can't Stop the Feeling\",\"busqueda\":\"Justin Timberlake Can't Stop the Feeling Trolls official audio\",\"preferir\":\"timberlake\"}",
-    "version": 2
-  },
   "Pokémon - Sintonía": {
     "cancion": "Pokémon - Sintonía",
     "video": "ereS6C9KJqU",
@@ -357,16 +335,16 @@
   },
   "Doraemon - Sintonía": {
     "cancion": "Doraemon - Sintonía",
-    "video": "NoSmJspvq0U",
+    "video": "HNtYbLo_e_Q",
     "videoTitulo": "Opening Doraemon - Español de España (Castellano) HD",
     "canal": "TelevisionSpain",
     "duracionVideo": 90,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 17,
+    "fin": 27,
     "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Doraemon - Sintonía\",\"busqueda\":\"Doraemon opening castellano España\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Doraemon - Sintonía\",\"busqueda\":\"Doraemon opening castellano España\",\"video\":\"HNtYbLo_e_Q\",\"inicio\":17,\"fin\":27}",
     "version": 2
   },
   "Shin Chan - Sintonía": {
@@ -391,10 +369,10 @@
     "duracionVideo": 42,
     "desfaseLetra": null,
     "inicio": 0,
-    "fin": 20,
+    "fin": 13,
     "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Bob Esponja - Sintonía\",\"busqueda\":\"Bob Esponja intro castellano España\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Bob Esponja - Sintonía\",\"busqueda\":\"Bob Esponja intro castellano España\",\"video\":\"s2V5dc7xKmY\",\"inicio\":0,\"fin\":13}",
     "version": 2
   },
   "Heidi - Sintonía": {
@@ -404,11 +382,11 @@
     "canal": "Alcyon",
     "duracionVideo": 73,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 31,
+    "fin": 45,
     "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Heidi - Sintonía\",\"busqueda\":\"Heidi abuelito dime tú intro castellano España\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Heidi - Sintonía\",\"busqueda\":\"Heidi abuelito dime tú intro castellano España\",\"video\":\"LVnEt6JZgQQ\",\"inicio\":31,\"fin\":45}",
     "version": 2
   },
   "La abeja Maya - Sintonía": {

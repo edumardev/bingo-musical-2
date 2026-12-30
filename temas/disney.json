@@ -5,7 +5,12 @@
   "busqueda": "castellano",
   "preferir": "castellano|españa|espana|spain|european spanish|español europeo",
   "canciones": [
-    "El Rey León - Hakuna Matata",
+    {
+      "cancion": "El Rey León - Hakuna Matata",
+      "video": "-ImewqAVwuw",
+      "inicio": 90,
+      "fin": 103
+    },
     "La Sirenita - Bajo el mar",
     "Aladdín - Un mundo ideal",
     "La Bella y la Bestia - ¡Qué festín!",
@@ -43,11 +48,6 @@
       "fin": 20
     },
     {
-      "cancion": "Trolls - Can't Stop the Feeling",
-      "busqueda": "Justin Timberlake Can't Stop the Feeling Trolls official audio",
-      "preferir": "timberlake"
-    },
-    {
       "cancion": "Pokémon - Sintonía",
       "busqueda": "Pokémon opening 1 castellano España hazte con todos",
       "video": "ereS6C9KJqU",
@@ -60,7 +60,10 @@
     },
     {
       "cancion": "Doraemon - Sintonía",
-      "busqueda": "Doraemon opening castellano España"
+      "busqueda": "Doraemon opening castellano España",
+      "video": "HNtYbLo_e_Q",
+      "inicio": 17,
+      "fin": 27
     },
     {
       "cancion": "Shin Chan - Sintonía",
@@ -70,11 +73,17 @@
     },
     {
       "cancion": "Bob Esponja - Sintonía",
-      "busqueda": "Bob Esponja intro castellano España"
+      "busqueda": "Bob Esponja intro castellano España",
+      "video": "s2V5dc7xKmY",
+      "inicio": 0,
+      "fin": 13
     },
     {
       "cancion": "Heidi - Sintonía",
-      "busqueda": "Heidi abuelito dime tú intro castellano España"
+      "busqueda": "Heidi abuelito dime tú intro castellano España",
+      "video": "LVnEt6JZgQQ",
+      "inicio": 31,
+      "fin": 45
     },
     {
       "cancion": "La abeja Maya - Sintonía",
