@@ -279,20 +279,6 @@
     "entrada": "{\"cancion\":\"Juego de Tronos - Sintonía\",\"video\":\"9DwSnBHjKQ8\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
-  "El Ministerio del Tiempo - Sintonía": {
-    "cancion": "El Ministerio del Tiempo - Sintonía",
-    "video": "wQPm0mCADW8",
-    "videoTitulo": "Ministerio del Tiempo - Intro",
-    "canal": "Pepe Lacallo",
-    "duracionVideo": 59,
-    "desfaseLetra": null,
-    "inicio": 30,
-    "fin": 50,
-    "letra": [],
-    "aviso": "editado a mano",
-    "entrada": "{\"cancion\":\"El Ministerio del Tiempo - Sintonía\",\"video\":\"wQPm0mCADW8\",\"inicio\":30,\"fin\":50}",
-    "version": 2
-  },
   "Escenas de matrimonio - Sintonía": {
     "cancion": "Escenas de matrimonio - Sintonía",
     "video": "HRWt9YvtFP0",
