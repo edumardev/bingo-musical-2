@@ -18,7 +18,6 @@
     "Toy Story - Hay un amigo en mí",
     "Frozen - Suéltalo",
     "Vaiana - De nada",
-    "Encanto - No se habla de Bruno",
     {
       "cancion": "Shrek - I'm a Believer",
       "busqueda": "Smash Mouth I'm a Believer Shrek official audio",
@@ -30,7 +29,6 @@
       "evitar": "cover|karaoke"
     },
     "Blancanieves - Silbando al trabajar",
-    "Enredados - Por fin ya veo la luz",
     {
       "cancion": "Madagascar - Yo quiero marcha, marcha",
       "busqueda": "Madagascar yo quiero marcha marcha castellano",
@@ -50,16 +48,11 @@
       "preferir": "timberlake"
     },
     {
-      "cancion": "Las guerreras k-pop - Golden",
-      "busqueda": "HUNTR/X Golden KPop Demon Hunters official audio",
-      "preferir": "huntr|demon hunters",
-      "evitar": "glowin|remix|sing.?along|instrumental|cover",
-      "inicio": 0,
-      "fin": 20
-    },
-    {
       "cancion": "Pokémon - Sintonía",
-      "busqueda": "Pokémon opening 1 castellano España hazte con todos"
+      "busqueda": "Pokémon opening 1 castellano España hazte con todos",
+      "video": "ereS6C9KJqU",
+      "inicio": 43,
+      "fin": 53
     },
     {
       "cancion": "Dragon Ball - Sintonía",

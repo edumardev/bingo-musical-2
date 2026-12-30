@@ -204,31 +204,6 @@
     "entrada": "\"Vaiana - De nada\"",
     "version": 2
   },
-  "Encanto - No se habla de Bruno": {
-    "cancion": "Encanto - No se habla de Bruno",
-    "video": "wTi8yLyHeb8",
-    "videoTitulo": "No se habla de Bruno (De \"Encanto\")",
-    "canal": "DisneyMusicLAVEVO",
-    "duracionVideo": 217,
-    "desfaseLetra": 0,
-    "inicio": 61,
-    "fin": 81,
-    "letra": [
-      "Siempre lo recuerdo murmurando y farfullando",
-      "Su sonido es como la arena al resbalar",
-      "Raro el don de ir visualizando",
-      "Dejará a la abuela, como a todos, temblando",
-      "Enfrentando profecías sin interpretar",
-      "¿Quieres tú intentar?",
-      "Terror en su faz",
-      "Ratas por detrás",
-      "Al oír tu nombre no hay marcha atrás",
-      "Grita mientras tiembles al despertar (hey)"
-    ],
-    "aviso": "el vídeo no indica «castellano»",
-    "entrada": "\"Encanto - No se habla de Bruno\"",
-    "version": 2
-  },
   "Shrek - I'm a Believer": {
     "cancion": "Shrek - I'm a Believer",
     "video": "0mYBSayCsH0",
@@ -302,20 +277,6 @@
     "entrada": "\"Blancanieves - Silbando al trabajar\"",
     "version": 2
   },
-  "Enredados - Por fin ya veo la luz": {
-    "cancion": "Enredados - Por fin ya veo la luz",
-    "video": "_377f9rVrLk",
-    "videoTitulo": "Enredados | España | Por fin ya veo la luz ᴴᴰ",
-    "canal": "DisneySongSpainHD",
-    "duracionVideo": 216,
-    "desfaseLetra": null,
-    "inicio": 65,
-    "fin": 85,
-    "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Enredados - Por fin ya veo la luz\"",
-    "version": 2
-  },
   "Madagascar - Yo quiero marcha, marcha": {
     "cancion": "Madagascar - Yo quiero marcha, marcha",
     "video": "DDl2hMiyxZc",
@@ -366,20 +327,6 @@
     "entrada": "{\"cancion\":\"Trolls - Can't Stop the Feeling\",\"busqueda\":\"Justin Timberlake Can't Stop the Feeling Trolls official audio\",\"preferir\":\"timberlake\"}",
     "version": 2
   },
-  "Las guerreras k-pop - Golden": {
-    "cancion": "Las guerreras k-pop - Golden",
-    "video": "rJbSDZSt0cs",
-    "videoTitulo": "Golden - HUNTR/X (HQ Audio)",
-    "canal": "Zethy's Musics",
-    "duracionVideo": 195,
-    "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
-    "letra": [],
-    "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"Las guerreras k-pop - Golden\",\"busqueda\":\"HUNTR/X Golden KPop Demon Hunters official audio\",\"preferir\":\"huntr|demon hunters\",\"evitar\":\"glowin|remix|sing.?along|instrumental|cover\",\"inicio\":0,\"fin\":20}",
-    "version": 2
-  },
   "Pokémon - Sintonía": {
     "cancion": "Pokémon - Sintonía",
     "video": "ereS6C9KJqU",
@@ -387,11 +334,11 @@
     "canal": "Migeru99",
     "duracionVideo": 61,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 43,
+    "fin": 53,
     "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Pokémon - Sintonía\",\"busqueda\":\"Pokémon opening 1 castellano España hazte con todos\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Pokémon - Sintonía\",\"busqueda\":\"Pokémon opening 1 castellano España hazte con todos\",\"video\":\"ereS6C9KJqU\",\"inicio\":43,\"fin\":53}",
     "version": 2
   },
   "Dragon Ball - Sintonía": {
