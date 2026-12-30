@@ -533,33 +533,6 @@
     "entrada": "{\"cancion\":\"Los payasos de la tele - Hola, Don Pepito\",\"busqueda\":\"Hola Don Pepito Gaby Fofó Miliki\",\"preferir\":\"gaby|fof[oó]|miliki|payasos\"}",
     "version": 2
   },
-  "Pinkfong - Baby Shark": {
-    "cancion": "Pinkfong - Baby Shark",
-    "video": "XqZsoesa55w",
-    "videoTitulo": "Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children",
-    "canal": "Baby Shark - Pinkfong Kids’ Songs & Stories",
-    "duracionVideo": 137,
-    "desfaseLetra": 1,
-    "inicio": 50,
-    "fin": 70,
-    "letra": [
-      "Let's go hunt, doo-doo, doo-doo, doo-doo",
-      "Let's go hunt, doo-doo, doo-doo, doo-doo",
-      "Let's go hunt, doo-doo, doo-doo, doo-doo",
-      "Let's go hunt",
-      "Run away, doo-doo, doo-doo, doo-doo",
-      "Run away, doo-doo, doo-doo, doo-doo",
-      "Run away, doo-doo, doo-doo, doo-doo",
-      "Run away (ah!)",
-      "Safe at last, doo-doo, doo-doo, doo-doo",
-      "Safe at last, doo-doo, doo-doo, doo-doo",
-      "Safe at last, doo-doo, doo-doo, doo-doo",
-      "Safe at last (phew)"
-    ],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"Pinkfong - Baby Shark\",\"busqueda\":\"Baby Shark Pinkfong español\",\"preferir\":\"pinkfong\"}",
-    "version": 2
-  },
   "Canción popular - Susanita tiene un ratón": {
     "cancion": "Canción popular - Susanita tiene un ratón",
     "video": "Jf72DIiO4wI",
