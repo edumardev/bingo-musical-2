@@ -4,7 +4,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 
 | # | Canción | Vídeo | Tramo | Letra del tramo | Aviso |
 |---|---|---|---|---|---|
-| 1 | El Rey León - Hakuna Matata | [El Rey León - Hakuna Matata](https://www.youtube.com/watch?v=-ImewqAVwuw&t=64) | 1:04–1:24 | — | ⚠️ instrumental: tramo por defecto |
+| 1 | El Rey León - Hakuna Matata | [El Rey León - Hakuna Matata](https://www.youtube.com/watch?v=-ImewqAVwuw&t=90) | 1:30–1:43 | — | ⚠️ editado a mano |
 | 2 | La Sirenita - Bajo el mar | [La sirenita - Bajo El Mar - Español España - Under The Sea  - Castilian](https://www.youtube.com/watch?v=CIKTyldqWK0&t=116) | 1:56–2:16 | Fíjate / Oye la flauta, oye el arpa / Y al contrabajo ponle atención / Verás las trompetas y el tambor / Disfruta de tu canción / Sí! Con la marimba y el violín / Las truchas volteando, el otro cantando / Sin olvidarnos del espadín / Que empiece la función! |  |
 | 3 | Aladdín - Un mundo ideal | [Aladdin - Un Mundo Ideal [España] [HD]](https://www.youtube.com/watch?v=RRb9Qsp44mw&t=46) | 0:46–1:06 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 4 | La Bella y la Bestia - ¡Qué festín! | [La Bella y la Bestia / España / ¡Qué festín! ᴴᴰ](https://www.youtube.com/watch?v=QpPxWS1zSk4&t=134) | 2:14–2:34 | Soñando en esos tiempos que añoramos / Solos y amargados, pero al fin usted ha llegado / ¡Ya está aquí, ya está aquí! / ¡Qué alegría para mí! / Le planché la servilleta / Y hasta el vino le elegí / Un pastel con el té / Sí, querida, ya lo sé / Mientras bailan estas tazas / Yo preparo el té con pastas / Al hervir, qué calor / ¿Una mancha? ¡No, qué horror! |  |
@@ -23,15 +23,14 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 17 | Blancanieves - Silbando al trabajar | [Blancanieves silbando al trabajar en Español Castellano](https://www.youtube.com/watch?v=9p5iukeZuNk&t=57) | 0:57–1:17 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 18 | Madagascar - Yo quiero marcha, marcha | [Videoclip de Madagascar - Yo quiero marcha marcha](https://www.youtube.com/watch?v=DDl2hMiyxZc&t=52) | 0:52–1:12 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 19 | Gru 2, mi villano favorito - Happy | [4m-_cqRsoqA](https://www.youtube.com/watch?v=4m-_cqRsoqA&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
-| 20 | Trolls - Can't Stop the Feeling | [CAN'T STOP THE FEELING! (Film Version)](https://www.youtube.com/watch?v=YxRothF-QE4&t=88) | 1:28–1:48 | Ooh, it's something magical / It's in the air, it's in my blood, it's rushing on (rushing on) / I don't need no reason, don't need control (don't need control) / I fly so high, no ceiling, when I'm in my zone / 'Cause I got that sunshine in my pocket / Got that good soul in my feet / I feel that hot blood in my body when it drops (ooh) |  |
-| 21 | Pokémon - Sintonía | [Pokémon: Hazte con todos (Opening en Castellano)](https://www.youtube.com/watch?v=ereS6C9KJqU&t=43) | 0:43–0:53 | — | ⚠️ editado a mano |
-| 22 | Dragon Ball - Sintonía | [Opening Dragon Ball Español (España)](https://www.youtube.com/watch?v=dtD_xGvkWLk&t=0) | 0:00–0:20 | — |  |
-| 23 | Doraemon - Sintonía | [Opening Doraemon - Español de España (Castellano) HD](https://www.youtube.com/watch?v=NoSmJspvq0U&t=0) | 0:00–0:20 | — |  |
-| 24 | Shin Chan - Sintonía | [JzeA2mA28sc](https://www.youtube.com/watch?v=JzeA2mA28sc&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
-| 25 | Bob Esponja - Sintonía | [Bob Esponja Intro (Español de España)](https://www.youtube.com/watch?v=s2V5dc7xKmY&t=0) | 0:00–0:20 | — |  |
-| 26 | Heidi - Sintonía | [Opening Heidi - Castellano](https://www.youtube.com/watch?v=LVnEt6JZgQQ&t=0) | 0:00–0:20 | — |  |
-| 27 | La abeja Maya - Sintonía | [La abeja Maya Opening Intro Español](https://www.youtube.com/watch?v=Z5hfIjMz5LI&t=0) | 0:00–0:20 | — | ⚠️ el vídeo no indica «castellano» |
-| 28 | La Patrulla Canina - Sintonía | [la patrulla canina (intro) (castellano)](https://www.youtube.com/watch?v=kuFg6CCyaLc&t=0) | 0:00–0:20 | — |  |
-| 29 | CantaJuego - Soy una taza | [CantaJuego - Soy una Taza](https://www.youtube.com/watch?v=fTzTFQbdYEQ&t=45) | 0:45–1:05 | Una tetera / Una cuchara / Y un cucharón / Un plato hondo / Un plato llano / Un cuchillito / Y un tenedor / Soy un salero / Azucarero / La batidora / Y una olla exprés / Chú, chú | ⚠️ contiene alguna palabra clave suelta |
-| 30 | Los payasos de la tele - Hola, Don Pepito | ["Hola Don Pepito, hola Don José" - Los payasos de la tele [HD] / FlixOlé](https://www.youtube.com/watch?v=dhtsDUqRLDg&t=42) | 0:42–1:02 | — | ⚠️ sin letra sincronizada: tramo por defecto |
-| 31 | Canción popular - Susanita tiene un ratón | [Susanita tiene un ratón - Gaby, Fofó, Miliki y Fofito](https://www.youtube.com/watch?v=Jf72DIiO4wI&t=69) | 1:09–1:29 | — | ⚠️ sin letra sincronizada: tramo por defecto |
+| 20 | Pokémon - Sintonía | [Pokémon: Hazte con todos (Opening en Castellano)](https://www.youtube.com/watch?v=ereS6C9KJqU&t=43) | 0:43–0:53 | — | ⚠️ editado a mano |
+| 21 | Dragon Ball - Sintonía | [Opening Dragon Ball Español (España)](https://www.youtube.com/watch?v=dtD_xGvkWLk&t=0) | 0:00–0:20 | — |  |
+| 22 | Doraemon - Sintonía | [Opening Doraemon - Español de España (Castellano) HD](https://www.youtube.com/watch?v=HNtYbLo_e_Q&t=17) | 0:17–0:27 | — | ⚠️ editado a mano |
+| 23 | Shin Chan - Sintonía | [JzeA2mA28sc](https://www.youtube.com/watch?v=JzeA2mA28sc&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
+| 24 | Bob Esponja - Sintonía | [Bob Esponja Intro (Español de España)](https://www.youtube.com/watch?v=s2V5dc7xKmY&t=0) | 0:00–0:13 | — | ⚠️ editado a mano |
+| 25 | Heidi - Sintonía | [Opening Heidi - Castellano](https://www.youtube.com/watch?v=LVnEt6JZgQQ&t=31) | 0:31–0:45 | — | ⚠️ editado a mano |
+| 26 | La abeja Maya - Sintonía | [La abeja Maya Opening Intro Español](https://www.youtube.com/watch?v=Z5hfIjMz5LI&t=0) | 0:00–0:20 | — | ⚠️ el vídeo no indica «castellano» |
+| 27 | La Patrulla Canina - Sintonía | [la patrulla canina (intro) (castellano)](https://www.youtube.com/watch?v=kuFg6CCyaLc&t=0) | 0:00–0:20 | — |  |
+| 28 | CantaJuego - Soy una taza | [CantaJuego - Soy una Taza](https://www.youtube.com/watch?v=fTzTFQbdYEQ&t=45) | 0:45–1:05 | Una tetera / Una cuchara / Y un cucharón / Un plato hondo / Un plato llano / Un cuchillito / Y un tenedor / Soy un salero / Azucarero / La batidora / Y una olla exprés / Chú, chú | ⚠️ contiene alguna palabra clave suelta |
+| 29 | Los payasos de la tele - Hola, Don Pepito | ["Hola Don Pepito, hola Don José" - Los payasos de la tele [HD] / FlixOlé](https://www.youtube.com/watch?v=dhtsDUqRLDg&t=42) | 0:42–1:02 | — | ⚠️ sin letra sincronizada: tramo por defecto |
+| 30 | Canción popular - Susanita tiene un ratón | [Susanita tiene un ratón - Gaby, Fofó, Miliki y Fofito](https://www.youtube.com/watch?v=Jf72DIiO4wI&t=69) | 1:09–1:29 | — | ⚠️ sin letra sincronizada: tramo por defecto |
