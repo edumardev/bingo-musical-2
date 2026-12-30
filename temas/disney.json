@@ -71,8 +71,9 @@
     },
     {
       "cancion": "Shin Chan - Sintonía",
-      "busqueda": "Shin Chan opening castellano España",
-      "evitar": "ending|latino|catal"
+      "video": "JzeA2mA28sc",
+      "inicio": 0,
+      "fin": 20
     },
     {
       "cancion": "Bob Esponja - Sintonía",
