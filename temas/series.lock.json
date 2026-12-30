@@ -286,11 +286,11 @@
     "canal": "Pepe Lacallo",
     "duracionVideo": 59,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 30,
+    "fin": 50,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"El Ministerio del Tiempo - Sintonía\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"El Ministerio del Tiempo - Sintonía\",\"video\":\"wQPm0mCADW8\",\"inicio\":30,\"fin\":50}",
     "version": 2
   },
   "Escenas de matrimonio - Sintonía": {
