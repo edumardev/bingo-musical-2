@@ -11,9 +11,9 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 5 | Pocahontas - Colores en el viento | [Pocahontas   Colores en el viento 1080p Castellano](https://www.youtube.com/watch?v=98DECdEbMP4&t=73) | 1:13–1:33 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 6 | Tarzán - En mi corazón estarás | [Tarzán - En mi corazón vivirás [4K] Castellano ](https://www.youtube.com/watch?v=rX0s_pLunmA&t=75) | 1:15–1:35 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 7 | El libro de la selva - Busca lo más vital | [LIBRO DE LA SELVA: BUSCA LO MAS VITAL - BALÚ - Disney 1080p - Castellano.](https://www.youtube.com/watch?v=64ywp19ByxU&t=35) | 0:35–0:55 | — | ⚠️ sin letra sincronizada: tramo por defecto |
-| 8 | Mary Poppins - Supercalifragilisticoespialidoso | [Mary Poppins - Supercalifragilisticoespialidoso](https://www.youtube.com/watch?v=zGwD7snulX4&t=37) | 0:37–0:57 | — | ⚠️ sin letra sincronizada: tramo por defecto |
-| 9 | La Cenicienta - Bibidi-Babidi-Bu | [La Cenicienta - Bibidi-Babidi-Bu](https://www.youtube.com/watch?v=cCk_j2rLN8A&t=87) | 1:27–1:47 | — | ⚠️ sin letra sincronizada: tramo por defecto |
-| 10 | Peter Pan - Volarás, volarás, volarás | [Peter Pan - ¡Volarás!, ¡Volarás!, ¡Volarás!](https://www.youtube.com/watch?v=zqCh0lHeiag&t=79) | 1:19–1:39 | — | ⚠️ sin letra sincronizada: tramo por defecto |
+| 8 | Mary Poppins - Supercalifragilisticoespialidoso | [Mary Poppins - Supercalifragilisticoespialidoso](https://www.youtube.com/watch?v=zGwD7snulX4&t=23) | 0:23–0:36 | — | ⚠️ editado a mano |
+| 9 | La Cenicienta - Bibidi-Babidi-Bu | [La Cenicienta - Bibidi-Babidi-Bu](https://www.youtube.com/watch?v=vuWmDrU5ljc&t=31) | 0:31–0:50 | — | ⚠️ editado a mano |
+| 10 | Peter Pan - Cancion | [Peter Pan - ¡Volarás!, ¡Volarás!, ¡Volarás!](https://www.youtube.com/watch?v=gWFsWHQVENY&t=0) | 0:00–0:15 | — | ⚠️ editado a mano |
 | 11 | Toy Story - Hay un amigo en mí | [Toy Story - Hay un amigo en mí [España] [HD]](https://www.youtube.com/watch?v=-KmBrQEcNUI&t=24) | 0:24–0:44 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 12 | Frozen - Suéltalo | [Frozen - ¡Suéltalo! (castellano)](https://www.youtube.com/watch?v=gN_mCzUx2RE&t=66) | 1:06–1:26 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 13 | Vaiana - De nada | [De nada español castellano](https://www.youtube.com/watch?v=fTZt9sp3GEo&t=57) | 0:57–1:17 | — | ⚠️ sin letra sincronizada: tramo por defecto |
@@ -24,7 +24,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 18 | Madagascar - Yo quiero marcha, marcha | [Videoclip de Madagascar - Yo quiero marcha marcha](https://www.youtube.com/watch?v=DDl2hMiyxZc&t=52) | 0:52–1:12 | — | ⚠️ sin letra sincronizada: tramo por defecto |
 | 19 | Gru 2, mi villano favorito - Happy | [4m-_cqRsoqA](https://www.youtube.com/watch?v=4m-_cqRsoqA&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 20 | Pokémon - Sintonía | [Pokémon: Hazte con todos (Opening en Castellano)](https://www.youtube.com/watch?v=ereS6C9KJqU&t=43) | 0:43–0:53 | — | ⚠️ editado a mano |
-| 21 | Dragon Ball - Sintonía | [Opening Dragon Ball Español (España)](https://www.youtube.com/watch?v=dtD_xGvkWLk&t=0) | 0:00–0:20 | — |  |
+| 21 | Dragon Ball - Sintonía | [Opening Dragon Ball Español (España)](https://www.youtube.com/watch?v=dtD_xGvkWLk&t=17) | 0:17–0:33 | — | ⚠️ editado a mano |
 | 22 | Doraemon - Sintonía | [Opening Doraemon - Español de España (Castellano) HD](https://www.youtube.com/watch?v=HNtYbLo_e_Q&t=17) | 0:17–0:27 | — | ⚠️ editado a mano |
 | 23 | Shin Chan - Sintonía | [JzeA2mA28sc](https://www.youtube.com/watch?v=JzeA2mA28sc&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 24 | Bob Esponja - Sintonía | [Bob Esponja Intro (Español de España)](https://www.youtube.com/watch?v=s2V5dc7xKmY&t=0) | 0:00–0:13 | — | ⚠️ editado a mano |
