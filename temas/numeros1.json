@@ -27,7 +27,12 @@
     "Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52",
     "Miley Cyrus - Flowers",
     "Karol G - Si antes te hubiera conocido",
-    "Alaska y Dinarama - A quién le importa",
+    {
+      "cancion": "Alaska y Dinarama - A quién le importa",
+      "video": "t3P0RC8Gv9M",
+      "inicio": 111,
+      "fin": 130
+    },
     "Mecano - Cruz de navajas",
     "Gabinete Caligari - El calor del amor en un bar",
     "Sonia y Selena - Yo quiero bailar",

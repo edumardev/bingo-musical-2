@@ -558,15 +558,11 @@
     "canal": "Raúl H. Cortés",
     "duracionVideo": 206,
     "desfaseLetra": 0,
-    "inicio": 91,
-    "fin": 111,
-    "letra": [
-      "Yo soy así y así seguiré",
-      "Nunca cambiaré",
-      "Quizá la culpa es mía, por no seguir la norma"
-    ],
-    "aviso": null,
-    "entrada": "\"Alaska y Dinarama - A quién le importa\"",
+    "inicio": 111,
+    "fin": 130,
+    "letra": [],
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Alaska y Dinarama - A quién le importa\",\"video\":\"t3P0RC8Gv9M\",\"inicio\":111,\"fin\":130}",
     "version": 2
   },
   "Mecano - Cruz de navajas": {
