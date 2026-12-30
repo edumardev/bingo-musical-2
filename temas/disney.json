@@ -17,9 +17,24 @@
     "Pocahontas - Colores en el viento",
     "Tarzán - En mi corazón estarás",
     "El libro de la selva - Busca lo más vital",
-    "Mary Poppins - Supercalifragilisticoespialidoso",
-    "La Cenicienta - Bibidi-Babidi-Bu",
-    "Peter Pan - Volarás, volarás, volarás",
+    {
+      "cancion": "Mary Poppins - Supercalifragilisticoespialidoso",
+      "video": "zGwD7snulX4",
+      "inicio": 23,
+      "fin": 36
+    },
+    {
+      "cancion": "La Cenicienta - Bibidi-Babidi-Bu",
+      "video": "vuWmDrU5ljc",
+      "inicio": 31,
+      "fin": 50
+    },
+    {
+      "cancion": "Peter Pan - Cancion",
+      "video": "gWFsWHQVENY",
+      "inicio": 0,
+      "fin": 15
+    },
     "Toy Story - Hay un amigo en mí",
     "Frozen - Suéltalo",
     "Vaiana - De nada",
@@ -56,7 +71,10 @@
     },
     {
       "cancion": "Dragon Ball - Sintonía",
-      "busqueda": "Dragon Ball opening castellano España"
+      "busqueda": "Dragon Ball opening castellano España",
+      "video": "dtD_xGvkWLk",
+      "inicio": 17,
+      "fin": 33
     },
     {
       "cancion": "Doraemon - Sintonía",
