@@ -22,7 +22,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 16 | Compañeros - Sintonía | [Compañeros / Serie 1998 / Intro España](https://www.youtube.com/watch?v=G8ff1ijO63g&t=0) | 0:00–0:20 | — |  |
 | 17 | Hospital Central - Sintonía | [Sintonia de television: Hospital Central 2000 - 2012](https://www.youtube.com/watch?v=WYOmquKINQU&t=0) | 0:00–0:20 | — |  |
 | 18 | Stranger Things - Sintonía | [MQYm3ZxtqDo](https://www.youtube.com/watch?v=MQYm3ZxtqDo&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
-| 19 | La casa de papel - My Life Is Going On | [La Casa de Papel Theme - Cecilia Krull '' My Life is Going On ''](https://www.youtube.com/watch?v=-nV3b7oLKLM&t=0) | 0:00–0:20 | — |  |
+| 19 | La casa de papel - My Life Is Going On | [La Casa de Papel Theme - Cecilia Krull '' My Life is Going On ''](https://www.youtube.com/watch?v=9KKqFjCpPL4&t=20) | 0:20–0:40 | — | ⚠️ editado a mano |
 | 20 | Juego de Tronos - Sintonía | [9DwSnBHjKQ8](https://www.youtube.com/watch?v=9DwSnBHjKQ8&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 21 | Escenas de matrimonio - Sintonía | [Opening Credits - Scenes from a Marriage (TeleCinco) / 2](https://www.youtube.com/watch?v=HRWt9YvtFP0&t=0) | 0:00–0:20 | — |  |
 | 22 | Los protegidos - Sintonía | [Cabecera de 'Los Protegidos' de Antena 3](https://www.youtube.com/watch?v=Y-q4b4x81xA&t=0) | 0:00–0:20 | — |  |
