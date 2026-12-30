@@ -337,7 +337,7 @@
   },
   "Manolo & Benito Corporeision - Sintonía": {
     "cancion": "Manolo & Benito Corporeision - Sintonía",
-    "video": "BFFWG3zXkuA",
+    "video": "tHS-3jvsVcc",
     "videoTitulo": "",
     "canal": "",
     "duracionVideo": 0,
@@ -345,8 +345,8 @@
     "inicio": 0,
     "fin": 20,
     "letra": [],
-    "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"Manolo & Benito Corporeision - Sintonía\",\"video\":\"BFFWG3zXkuA\",\"inicio\":0,\"fin\":20}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Manolo & Benito Corporeision - Sintonía\",\"video\":\"tHS-3jvsVcc\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
   "David el Gnomo - Sintonía": {
