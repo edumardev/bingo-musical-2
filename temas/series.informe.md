@@ -12,7 +12,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 6 | Cuéntame cómo pasó - Cuéntame | [9-eFc4CxDqY](https://www.youtube.com/watch?v=9-eFc4CxDqY&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 7 | Siete vidas - Sintonía | [puinZ4NG1zo](https://www.youtube.com/watch?v=puinZ4NG1zo&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 8 | Verano azul - Sintonía | [Verano Azul Sintonía Serie TV](https://www.youtube.com/watch?v=ZKdzVtLJeoM&t=20) | 0:20–0:40 | — | ⚠️ editado a mano |
-| 9 | Física o Química - Sintonía | [Física o Química Intro - Genérico de Físico ou Química (Season 2/Temporada 2)](https://www.youtube.com/watch?v=_ylioHeiEOs&t=0) | 0:00–0:20 | — |  |
+| 9 | Física o Química - Sintonía | [Física o Química Intro - Genérico de Físico ou Química (Season 2/Temporada 2)](https://www.youtube.com/watch?v=_ylioHeiEOs&t=10) | 0:10–0:30 | — | ⚠️ editado a mano |
 | 10 | El internado - Sintonía | [Cabecera de El Internado](https://www.youtube.com/watch?v=mE1DbEaI1ag&t=0) | 0:00–0:20 | — |  |
 | 11 | Farmacia de guardia - Sintonía | [L9NnW3NJlKI](https://www.youtube.com/watch?v=L9NnW3NJlKI&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 12 | Aída - Sintonía | [Aída Title Sequence and Intro Spanish Spain - FDF 2025 HD 1440p](https://www.youtube.com/watch?v=u1tSwcA37uk&t=0) | 0:00–0:20 | — |  |
