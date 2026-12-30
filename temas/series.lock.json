@@ -384,11 +384,11 @@
     "canal": "",
     "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 51,
+    "fin": 65,
     "letra": [],
-    "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"Las tres mellizas - Sintonía\",\"video\":\"YhBntSxpOUg\",\"inicio\":0,\"fin\":20}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Las tres mellizas - Sintonía\",\"video\":\"YhBntSxpOUg\",\"inicio\":51,\"fin\":65}",
     "version": 2
   }
 }
