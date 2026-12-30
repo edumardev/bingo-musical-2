@@ -29,7 +29,7 @@ Al empezar una partida se indica la **apuesta por jugador** (se recuerda la últ
 - Se marcan uno o varios ganadores con 🏆. Si al comprobar un cartón ganador ese número es de un jugador apuntado, se marca solo.
 - **Cerrar y repartir el bote** calcula las deudas: cada perdedor debe su apuesta repartida a partes iguales entre los ganadores. Cada deuda se marca como pagada por separado.
 
-**💰 Apuestas y deudas** en la pantalla de inicio (`…/#apuestas`) junta las deudas sin saldar de todas las partidas (compensando lo que dos personas se deben entre sí) y muestra el histórico, filtrable por *sin saldar*, *saldadas* y *sin cerrar*. Desde ahí se puede abrir cualquier partida para corregirla, marcar pagos o borrarla.
+**💰 Apuestas y deudas** en la pantalla de inicio (`…/#apuestas`) calcula, con las deudas sin saldar de todas las partidas, los mínimos pagos para que todos queden en paz (a partir del saldo neto de cada persona). Cada pago se marca con «✓ Pagado» y se guarda en la colección `liquidaciones`; cuando todos los que se deben entre sí quedan a cero, sus deudas se marcan como pagadas en cada partida y muestra el histórico, filtrable por *sin saldar*, *saldadas* y *sin cerrar*. Desde ahí se puede abrir cualquier partida para corregirla, marcar pagos o borrarla.
 
 Los datos se guardan en Cloud Firestore del proyecto `bingo-musical-premo` (colección `partidas`, API REST en `src/lib/ledger.js`). Las reglas de seguridad están en `firestore.rules`: se publican desde la consola de Firebase (Firestore → Reglas) o con `firebase deploy --only firestore:rules`.
 

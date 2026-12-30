@@ -21,5 +21,18 @@ service cloud.firestore {
         && (!('estado' in request.resource.data)
             || request.resource.data.estado in ['abierta', 'cerrada']);
     }
+
+    // Pagos hechos para saldar deudas (simplificadas entre varias partidas).
+    match /liquidaciones/{pago} {
+      allow read: if true;
+      allow delete: if true;
+      allow create, update: if pago.size() <= 30
+        && request.resource.data.keys().hasOnly(['de', 'a', 'importe', 'fecha', 'aplicada'])
+        && request.resource.data.de is string
+        && request.resource.data.a is string
+        && request.resource.data.importe is number
+        && request.resource.data.importe > 0
+        && request.resource.data.importe <= 10000;
+    }
   }
 }

@@ -89,7 +89,7 @@ const docCode = (name) => name.split("/").pop();
 
 // Escribe solo los campos indicados (los demás se conservan). `fields` puede
 // usar rutas con punto («jugadores.j123»); un valor undefined borra el campo.
-async function patch(code, fields) {
+async function patchDoc(path, fields) {
   const paths = Object.keys(fields);
   const body = {};
   for (const [path, value] of Object.entries(fields)) {
@@ -103,11 +103,15 @@ async function patch(code, fields) {
     target[parts.at(-1)] = value;
   }
   const mask = paths.map((p) => `updateMask.fieldPaths=${encodeURIComponent(p)}`).join("&");
-  const doc = await request(`partidas/${encodeURIComponent(code)}?${mask}`, {
+  const doc = await request(`${path}?${mask}`, {
     method: "PATCH",
     body: JSON.stringify({ fields: toFields(body) }),
   });
-  return normalizeGame(code, fromFields(doc.fields || {}));
+  return fromFields(doc.fields || {});
+}
+
+async function patch(code, fields) {
+  return normalizeGame(code, await patchDoc(`partidas/${encodeURIComponent(code)}`, fields));
 }
 
 export async function getGame(code) {
@@ -214,46 +218,141 @@ export const personKey = (name) =>
     .toLowerCase()
     .replace(/\s+/g, " ");
 
-// Junta las deudas sin pagar de todas las partidas. Para cada pareja de
-// personas compensa lo que se deben entre sí y devuelve quién debe a quién.
-export function pendingSummary(games) {
+// ---------- Pagos simplificados ----------
+//
+// «Deudas sin saldar» no muestra deuda a deuda, sino los mínimos pagos que
+// dejan a todos a cero: se calcula el saldo neto de cada persona (lo que le
+// deben menos lo que debe, sumando todas las partidas sin saldar) y los que
+// deben pagan a los que les deben.
+//
+// Cuando alguien hace uno de esos pagos se apunta en liquidaciones/<id>
+// (de, a, importe, fecha, aplicada). Ese pago cuenta en los saldos hasta que
+// todo un grupo de personas que se deben entre sí queda a cero: entonces sus
+// deudas de cada partida se marcan como pagadas y los pagos como aplicados,
+// así el histórico de cada partida también pasa a «saldada».
+
+const cents = (n) => Math.round(n * 100);
+
+export async function listSettlements() {
+  const data = await request("liquidaciones?pageSize=300");
+  return (data?.documents || [])
+    .map((doc) => ({ id: docCode(doc.name), ...fromFields(doc.fields || {}) }))
+    .filter((s) => !s.aplicada)
+    .sort((x, y) => (x.fecha || "").localeCompare(y.fecha || ""));
+}
+
+export async function deleteSettlement(id) {
+  await request(`liquidaciones/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+async function addSettlement({ de, a, importe }) {
+  const id = `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const fields = await patchDoc(`liquidaciones/${id}`, { de, a, importe, fecha: new Date().toISOString(), aplicada: false });
+  return { id, ...fields };
+}
+
+// Saldos netos y pagos mínimos a partir de las deudas sin pagar y los pagos
+// ya hechos a cuenta. Las personas se identifican por su nombre (sin
+// mayúsculas ni tildes). Devuelve también, para cada grupo de personas
+// conectadas por deudas, si ya está a cero (`closedGroups`).
+export function pendingSummary(games, settlements = []) {
   const names = {};
-  const pairs = {}; // "a|b" con a < b → { neto (lo que a debe a b), deudas: [{code, key}] }
-  const balance = {};
+  const balance = {}; // en céntimos
+  const parent = {};
+  const find = (k) => (parent[k] === k ? k : (parent[k] = find(parent[k])));
+  const join = (x, y) => {
+    for (const k of [x, y]) if (!(k in parent)) parent[k] = k;
+    parent[find(x)] = find(y);
+  };
+  const debts = []; // { from, to, code, key }
+  const addMove = (fromName, toName, amount) => {
+    const from = personKey(fromName);
+    const to = personKey(toName);
+    names[from] = names[from] || fromName.trim();
+    names[to] = names[to] || toName.trim();
+    balance[from] = (balance[from] || 0) - amount;
+    balance[to] = (balance[to] || 0) + amount;
+    join(from, to);
+    return { from, to };
+  };
   for (const game of games) {
     for (const d of debtsOf(game)) {
       if (d.pagado) continue;
-      const from = personKey(d.deNombre);
-      const to = personKey(d.aNombre);
-      names[from] = names[from] || d.deNombre.trim();
-      names[to] = names[to] || d.aNombre.trim();
-      balance[from] = (balance[from] || 0) - d.importe;
-      balance[to] = (balance[to] || 0) + d.importe;
-      if (from === to) continue;
-      const [a, b] = from < to ? [from, to] : [to, from];
-      const pair = (pairs[`${a}|${b}`] = pairs[`${a}|${b}`] || { a, b, neto: 0, deudas: [] });
-      pair.neto += from === a ? d.importe : -d.importe;
-      pair.deudas.push({ code: game.code, key: d.key });
+      debts.push({ ...addMove(d.deNombre, d.aNombre, d.importe), code: game.code, key: d.key });
     }
   }
-  const lines = Object.values(pairs)
-    .map((p) => {
-      const forward = p.neto >= 0;
-      return {
-        id: `${p.a}|${p.b}`,
-        de: names[forward ? p.a : p.b],
-        a: names[forward ? p.b : p.a],
-        importe: Math.abs(p.neto),
-        deudas: p.deudas,
-        partidas: new Set(p.deudas.map((d) => d.code)).size,
-      };
-    })
-    .sort((x, y) => y.importe - x.importe);
-  const people = Object.entries(balance)
-    .map(([k, v]) => ({ nombre: names[k], saldo: v }))
-    .filter((p) => Math.abs(p.saldo) > 0.004)
-    .sort((x, y) => x.saldo - y.saldo);
-  return { lines, people };
+  // Un pago hecho de X a Y deja a X con menos deuda y a Y con menos crédito.
+  for (const st of settlements) addMove(st.a, st.de, st.importe);
+
+  const people = Object.keys(balance).map((k) => ({ key: k, nombre: names[k], saldo: cents(balance[k]) }));
+  // Al redondear a céntimos (1 € entre 3 ganadores) un grupo puede no sumar
+  // cero: el céntimo que sobra o falta se le ajusta a quien más saldo tiene.
+  const groups = {};
+  for (const p of people) (groups[find(p.key)] = groups[find(p.key)] || []).push(p);
+  for (const members of Object.values(groups)) {
+    const rest = members.reduce((sum, p) => sum + p.saldo, 0);
+    if (rest) members.sort((x, y) => Math.abs(y.saldo) - Math.abs(x.saldo))[0].saldo -= rest;
+  }
+
+  // Pagos mínimos: el que más debe paga al que más le deben, y así sucesivamente.
+  const debtors = people.filter((p) => p.saldo < 0).map((p) => ({ ...p, left: -p.saldo }));
+  const creditors = people.filter((p) => p.saldo > 0).map((p) => ({ ...p, left: p.saldo }));
+  const transfers = [];
+  debtors.sort((x, y) => y.left - x.left);
+  creditors.sort((x, y) => y.left - x.left);
+  let i = 0;
+  let j = 0;
+  while (i < debtors.length && j < creditors.length) {
+    const amount = Math.min(debtors[i].left, creditors[j].left);
+    if (amount > 0) {
+      transfers.push({
+        id: `${debtors[i].key}>${creditors[j].key}`,
+        de: debtors[i].nombre,
+        a: creditors[j].nombre,
+        importe: amount / 100,
+      });
+    }
+    debtors[i].left -= amount;
+    creditors[j].left -= amount;
+    if (!debtors[i].left) i++;
+    if (!creditors[j].left) j++;
+  }
+
+  // Grupos ya a cero: sus deudas y pagos pueden darse por saldados.
+  const groupOpen = {};
+  for (const p of people) if (p.saldo !== 0) groupOpen[find(p.key)] = true;
+  const settledDebts = debts.filter((d) => !groupOpen[find(d.from)]);
+  const settledPayments = settlements.filter((st) => !groupOpen[find(personKey(st.de))]);
+
+  return {
+    transfers,
+    people: people
+      .filter((p) => p.saldo !== 0)
+      .map((p) => ({ nombre: p.nombre, saldo: p.saldo / 100 }))
+      .sort((x, y) => x.saldo - y.saldo),
+    settledDebts,
+    settledPayments,
+  };
+}
+
+// Marca como pagadas las deudas de los grupos que ya están a cero y aplica
+// los pagos a cuenta que las saldaron. Devuelve las partidas cambiadas.
+export async function applySettled(games, settlements) {
+  const { settledDebts, settledPayments } = pendingSummary(games, settlements);
+  const byGame = {};
+  for (const d of settledDebts) (byGame[d.code] = byGame[d.code] || []).push(d.key);
+  const changed = [];
+  for (const [code, keys] of Object.entries(byGame)) changed.push(await setPaid(code, keys, true));
+  for (const st of settledPayments) {
+    await patchDoc(`liquidaciones/${encodeURIComponent(st.id)}`, { aplicada: true });
+  }
+  return changed;
+}
+
+// Apunta que `transfer.de` ha pagado a `transfer.a` y salda lo que quede a cero.
+export async function payTransfer(games, settlements, transfer) {
+  const settlement = await addSettlement(transfer);
+  return applySettled(games, [...settlements, settlement]);
 }
 
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });

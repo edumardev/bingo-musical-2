@@ -492,3 +492,6 @@ a.button {
 .mobile-header .small { margin: 0.2rem 0 0; }
 .center-text { text-align: center; }
 .tv-winner-name { color: var(--ok) !important; font-size: 0.55em !important; }
+.payments { display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.payments h4 { margin: 0; }
+.paid-payment span { color: var(--muted); }
