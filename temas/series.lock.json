@@ -104,11 +104,11 @@
     "canal": "Alberto Martín",
     "duracionVideo": 101,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 20,
+    "fin": 40,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"Verano azul - Sintonía\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Verano azul - Sintonía\",\"video\":\"ZKdzVtLJeoM\",\"inicio\":20,\"fin\":40}",
     "version": 2
   },
   "Física o Química - Sintonía": {

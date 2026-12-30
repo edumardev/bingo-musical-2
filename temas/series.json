@@ -32,7 +32,12 @@
       "inicio": 0,
       "fin": 20
     },
-    "Verano azul - Sintonía",
+    {
+      "cancion": "Verano azul - Sintonía",
+      "video": "ZKdzVtLJeoM",
+      "inicio": 20,
+      "fin": 40
+    },
     "Física o Química - Sintonía",
     "El internado - Sintonía",
     {
