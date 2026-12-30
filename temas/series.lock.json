@@ -76,11 +76,11 @@
     "canal": "",
     "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 10,
+    "fin": 25,
     "letra": [],
-    "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"Cuéntame cómo pasó - Cuéntame\",\"video\":\"9-eFc4CxDqY\",\"inicio\":0,\"fin\":20}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Cuéntame cómo pasó - Cuéntame\",\"video\":\"9-eFc4CxDqY\",\"inicio\":10,\"fin\":25}",
     "version": 2
   },
   "Siete vidas - Sintonía": {
