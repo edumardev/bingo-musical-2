@@ -425,15 +425,15 @@
   "Shin Chan - Sintonía": {
     "cancion": "Shin Chan - Sintonía",
     "video": "JzeA2mA28sc",
-    "videoTitulo": "Shin Chan - Opening Castellano España (Versión Extendida Full)",
-    "canal": "Music Is Life 1",
-    "duracionVideo": 204,
+    "videoTitulo": "",
+    "canal": "",
+    "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 61,
-    "fin": 81,
+    "inicio": 0,
+    "fin": 20,
     "letra": [],
-    "aviso": "vídeo largo, puede no ser la cabecera",
-    "entrada": "{\"cancion\":\"Shin Chan - Sintonía\",\"busqueda\":\"Shin Chan opening castellano España\",\"evitar\":\"ending|latino|catal\"}",
+    "aviso": "inicio fijado a mano",
+    "entrada": "{\"cancion\":\"Shin Chan - Sintonía\",\"video\":\"JzeA2mA28sc\",\"inicio\":0,\"fin\":20}",
     "version": 2
   },
   "Bob Esponja - Sintonía": {

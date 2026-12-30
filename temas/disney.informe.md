@@ -30,7 +30,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 24 | Pokémon - Sintonía | [Pokémon: Hazte con todos (Opening en Castellano)](https://www.youtube.com/watch?v=ereS6C9KJqU&t=0) | 0:00–0:20 | — |  |
 | 25 | Dragon Ball - Sintonía | [Opening Dragon Ball Español (España)](https://www.youtube.com/watch?v=dtD_xGvkWLk&t=0) | 0:00–0:20 | — |  |
 | 26 | Doraemon - Sintonía | [Opening Doraemon - Español de España (Castellano) HD](https://www.youtube.com/watch?v=NoSmJspvq0U&t=0) | 0:00–0:20 | — |  |
-| 27 | Shin Chan - Sintonía | [Shin Chan - Opening Castellano España (Versión Extendida Full)](https://www.youtube.com/watch?v=JzeA2mA28sc&t=61) | 1:01–1:21 | — | ⚠️ vídeo largo, puede no ser la cabecera |
+| 27 | Shin Chan - Sintonía | [JzeA2mA28sc](https://www.youtube.com/watch?v=JzeA2mA28sc&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 28 | Bob Esponja - Sintonía | [Bob Esponja Intro (Español de España)](https://www.youtube.com/watch?v=s2V5dc7xKmY&t=0) | 0:00–0:20 | — |  |
 | 29 | Heidi - Sintonía | [Opening Heidi - Castellano](https://www.youtube.com/watch?v=LVnEt6JZgQQ&t=0) | 0:00–0:20 | — |  |
 | 30 | La abeja Maya - Sintonía | [La abeja Maya Opening Intro Español](https://www.youtube.com/watch?v=Z5hfIjMz5LI&t=0) | 0:00–0:20 | — | ⚠️ el vídeo no indica «castellano» |
