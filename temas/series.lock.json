@@ -104,11 +104,11 @@
     "canal": "Alberto Martín",
     "duracionVideo": 101,
     "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
+    "inicio": 20,
+    "fin": 40,
     "letra": [],
-    "aviso": null,
-    "entrada": "\"Verano azul - Sintonía\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Verano azul - Sintonía\",\"video\":\"ZKdzVtLJeoM\",\"inicio\":20,\"fin\":40}",
     "version": 2
   },
   "Física o Química - Sintonía": {
@@ -235,20 +235,6 @@
     "letra": [],
     "aviso": null,
     "entrada": "\"Hospital Central - Sintonía\"",
-    "version": 2
-  },
-  "Águila Roja - Sintonía": {
-    "cancion": "Águila Roja - Sintonía",
-    "video": "U12HXnHZq_E",
-    "videoTitulo": "Águila Roja Theme",
-    "canal": "Lucie Adámková",
-    "duracionVideo": 21,
-    "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
-    "letra": [],
-    "aviso": null,
-    "entrada": "\"Águila Roja - Sintonía\"",
     "version": 2
   },
   "Stranger Things - Sintonía": {
