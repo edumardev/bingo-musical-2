@@ -7,7 +7,7 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 1 | Los Serrano - Uno más uno son siete | [Sintonia de television: Los Serrano 2003 - 2008](https://www.youtube.com/watch?v=wdNKMf8xaNw&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 2 | Aquí no hay quien viva - Sintonía | [cabecera aqui no hay quien viva temporada 4](https://www.youtube.com/watch?v=oEEVkJw6sow&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
 | 3 | Los hombres de Paco - Sintonía | [Los Hombres de Paco Cabecera (intro)](https://www.youtube.com/watch?v=WnfnJwsCMzw&t=0) | 0:00–0:20 | — |  |
-| 4 | La que se avecina - Sintonía | [Cabecera original - La que se Avecina](https://www.youtube.com/watch?v=MT9yl2MB7LQ&t=0) | 0:00–0:20 | — |  |
+| 4 | La que se avecina - Sintonía | [Cabecera original - La que se Avecina](https://www.youtube.com/watch?v=MT9yl2MB7LQ&t=20) | 0:20–0:40 | — | ⚠️ editado a mano |
 | 5 | Médico de familia - Sintonía | [Opening Medico De Familia](https://www.youtube.com/watch?v=jiV9diEIlfM&t=0) | 0:00–0:20 | — |  |
 | 6 | Cuéntame cómo pasó - Cuéntame | [9-eFc4CxDqY](https://www.youtube.com/watch?v=9-eFc4CxDqY&t=10) | 0:10–0:25 | — | ⚠️ editado a mano |
 | 7 | Siete vidas - Sintonía | [puinZ4NG1zo](https://www.youtube.com/watch?v=puinZ4NG1zo&t=0) | 0:00–0:20 | — | ⚠️ inicio fijado a mano |
