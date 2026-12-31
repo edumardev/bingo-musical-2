@@ -14,30 +14,51 @@
     "La Sirenita - Bajo el mar",
     "Aladdín - Un mundo ideal",
     "La Bella y la Bestia - ¡Qué festín!",
-    "Pocahontas - Colores en el viento",
-    "Tarzán - En mi corazón estarás",
-    "El libro de la selva - Busca lo más vital",
+    {
+      "cancion": "Pocahontas - Colores en el viento",
+      "nombre": "POCAHONTAS"
+    },
+    {
+      "cancion": "Tarzán - En mi corazón estarás",
+      "nombre": "TARZÁN"
+    },
+    {
+      "cancion": "El libro de la selva - Busca lo más vital",
+      "nombre": "EL LIBRO DE LA SELVA"
+    },
     {
       "cancion": "Mary Poppins - Supercalifragilisticoespialidoso",
       "video": "zGwD7snulX4",
       "inicio": 23,
-      "fin": 36
+      "fin": 36,
+      "nombre": "MARY POPPINS"
     },
     {
       "cancion": "La Cenicienta - Bibidi-Babidi-Bu",
       "video": "vuWmDrU5ljc",
       "inicio": 31,
-      "fin": 50
+      "fin": 50,
+      "nombre": "LA CENICIENTA"
     },
     {
       "cancion": "Peter Pan - Cancion",
       "video": "gWFsWHQVENY",
       "inicio": 0,
-      "fin": 15
+      "fin": 15,
+      "nombre": "PETER PAN"
     },
-    "Toy Story - Hay un amigo en mí",
-    "Frozen - Suéltalo",
-    "Vaiana - De nada",
+    {
+      "cancion": "Toy Story - Hay un amigo en mí",
+      "nombre": "TOY STORY"
+    },
+    {
+      "cancion": "Frozen - Suéltalo",
+      "nombre": "FROZEN"
+    },
+    {
+      "cancion": "Vaiana - De nada",
+      "nombre": "VAIANA"
+    },
     {
       "cancion": "Shrek - I'm a Believer",
       "busqueda": "Smash Mouth I'm a Believer Shrek official audio",
@@ -46,13 +67,23 @@
     "Hércules - De cero a héroe",
     {
       "cancion": "Mulán - Voy a hacer todo un hombre de ti",
-      "evitar": "cover|karaoke"
+      "evitar": "cover|karaoke",
+      "nombre": "MULÁN"
     },
-    "Blancanieves - Silbando al trabajar",
+    {
+      "cancion": "BLANCANIEVES",
+      "video": "qqbI0T-IXck",
+      "inicio": 107,
+      "fin": 120
+    },
     {
       "cancion": "Madagascar - Yo quiero marcha, marcha",
       "busqueda": "Madagascar yo quiero marcha marcha castellano",
-      "preferir": "marcha"
+      "preferir": "marcha",
+      "nombre": "MADAGASCAR",
+      "video": "DDl2hMiyxZc",
+      "inicio": 135,
+      "fin": 160
     },
     {
       "cancion": "Gru 2, mi villano favorito - Happy",
@@ -60,7 +91,8 @@
       "preferir": "pharrell",
       "video": "4m-_cqRsoqA",
       "inicio": 0,
-      "fin": 20
+      "fin": 20,
+      "nombre": "GRU, MI VILLANO FAVORITO"
     },
     {
       "cancion": "Pokémon - Sintonía",
@@ -108,10 +140,6 @@
       "busqueda": "La abeja Maya intro castellano España años 70"
     },
     {
-      "cancion": "La Patrulla Canina - Sintonía",
-      "busqueda": "La Patrulla Canina intro castellano España"
-    },
-    {
       "cancion": "CantaJuego - Soy una taza",
       "busqueda": "CantaJuego Soy una taza",
       "preferir": "canta ?juego"
@@ -119,12 +147,14 @@
     {
       "cancion": "Los payasos de la tele - Hola, Don Pepito",
       "busqueda": "Hola Don Pepito Gaby Fofó Miliki",
-      "preferir": "gaby|fof[oó]|miliki|payasos"
+      "preferir": "gaby|fof[oó]|miliki|payasos",
+      "nombre": "LOS PAYASOS DE LA TELE"
     },
     {
       "cancion": "Canción popular - Susanita tiene un ratón",
       "busqueda": "Susanita tiene un ratón Gaby Fofó Miliki",
-      "preferir": "susanita"
+      "preferir": "susanita",
+      "nombre": "SUSANITA TIENE UN RATÓN"
     }
   ]
 }

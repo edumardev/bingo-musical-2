@@ -89,7 +89,7 @@
     "fin": 93,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Pocahontas - Colores en el viento\"",
+    "entrada": "{\"cancion\":\"Pocahontas - Colores en el viento\",\"nombre\":\"POCAHONTAS\"}",
     "version": 2
   },
   "Tarzán - En mi corazón estarás": {
@@ -103,7 +103,7 @@
     "fin": 95,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Tarzán - En mi corazón estarás\"",
+    "entrada": "{\"cancion\":\"Tarzán - En mi corazón estarás\",\"nombre\":\"TARZÁN\"}",
     "version": 2
   },
   "El libro de la selva - Busca lo más vital": {
@@ -117,7 +117,7 @@
     "fin": 55,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"El libro de la selva - Busca lo más vital\"",
+    "entrada": "{\"cancion\":\"El libro de la selva - Busca lo más vital\",\"nombre\":\"EL LIBRO DE LA SELVA\"}",
     "version": 2
   },
   "Mary Poppins - Supercalifragilisticoespialidoso": {
@@ -131,7 +131,7 @@
     "fin": 36,
     "letra": [],
     "aviso": "editado a mano",
-    "entrada": "{\"cancion\":\"Mary Poppins - Supercalifragilisticoespialidoso\",\"video\":\"zGwD7snulX4\",\"inicio\":23,\"fin\":36}",
+    "entrada": "{\"cancion\":\"Mary Poppins - Supercalifragilisticoespialidoso\",\"video\":\"zGwD7snulX4\",\"inicio\":23,\"fin\":36,\"nombre\":\"MARY POPPINS\"}",
     "version": 2
   },
   "La Cenicienta - Bibidi-Babidi-Bu": {
@@ -145,7 +145,7 @@
     "fin": 50,
     "letra": [],
     "aviso": "editado a mano",
-    "entrada": "{\"cancion\":\"La Cenicienta - Bibidi-Babidi-Bu\",\"video\":\"vuWmDrU5ljc\",\"inicio\":31,\"fin\":50}",
+    "entrada": "{\"cancion\":\"La Cenicienta - Bibidi-Babidi-Bu\",\"video\":\"vuWmDrU5ljc\",\"inicio\":31,\"fin\":50,\"nombre\":\"LA CENICIENTA\"}",
     "version": 2
   },
   "Peter Pan - Cancion": {
@@ -159,7 +159,7 @@
     "fin": 15,
     "letra": [],
     "aviso": "editado a mano",
-    "entrada": "{\"cancion\":\"Peter Pan - Cancion\",\"video\":\"gWFsWHQVENY\",\"inicio\":0,\"fin\":15}",
+    "entrada": "{\"cancion\":\"Peter Pan - Cancion\",\"video\":\"gWFsWHQVENY\",\"inicio\":0,\"fin\":15,\"nombre\":\"PETER PAN\"}",
     "version": 2
   },
   "Toy Story - Hay un amigo en mí": {
@@ -173,7 +173,7 @@
     "fin": 44,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Toy Story - Hay un amigo en mí\"",
+    "entrada": "{\"cancion\":\"Toy Story - Hay un amigo en mí\",\"nombre\":\"TOY STORY\"}",
     "version": 2
   },
   "Frozen - Suéltalo": {
@@ -187,7 +187,7 @@
     "fin": 86,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Frozen - Suéltalo\"",
+    "entrada": "{\"cancion\":\"Frozen - Suéltalo\",\"nombre\":\"FROZEN\"}",
     "version": 2
   },
   "Vaiana - De nada": {
@@ -201,7 +201,7 @@
     "fin": 77,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Vaiana - De nada\"",
+    "entrada": "{\"cancion\":\"Vaiana - De nada\",\"nombre\":\"VAIANA\"}",
     "version": 2
   },
   "Shrek - I'm a Believer": {
@@ -260,21 +260,21 @@
       "(Con valor)"
     ],
     "aviso": null,
-    "entrada": "{\"cancion\":\"Mulán - Voy a hacer todo un hombre de ti\",\"evitar\":\"cover|karaoke\"}",
+    "entrada": "{\"cancion\":\"Mulán - Voy a hacer todo un hombre de ti\",\"evitar\":\"cover|karaoke\",\"nombre\":\"MULÁN\"}",
     "version": 2
   },
-  "Blancanieves - Silbando al trabajar": {
-    "cancion": "Blancanieves - Silbando al trabajar",
-    "video": "9p5iukeZuNk",
+  "BLANCANIEVES": {
+    "cancion": "BLANCANIEVES",
+    "video": "qqbI0T-IXck",
     "videoTitulo": "Blancanieves silbando al trabajar en Español Castellano",
     "canal": "La random Chocolate",
     "duracionVideo": 189,
     "desfaseLetra": null,
-    "inicio": 57,
-    "fin": 77,
+    "inicio": 107,
+    "fin": 120,
     "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "\"Blancanieves - Silbando al trabajar\"",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"BLANCANIEVES\",\"video\":\"qqbI0T-IXck\",\"inicio\":107,\"fin\":120}",
     "version": 2
   },
   "Madagascar - Yo quiero marcha, marcha": {
@@ -284,11 +284,11 @@
     "canal": "ChristianDDC",
     "duracionVideo": 172,
     "desfaseLetra": null,
-    "inicio": 52,
-    "fin": 72,
+    "inicio": 135,
+    "fin": 160,
     "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Madagascar - Yo quiero marcha, marcha\",\"busqueda\":\"Madagascar yo quiero marcha marcha castellano\",\"preferir\":\"marcha\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Madagascar - Yo quiero marcha, marcha\",\"busqueda\":\"Madagascar yo quiero marcha marcha castellano\",\"preferir\":\"marcha\",\"nombre\":\"MADAGASCAR\",\"video\":\"DDl2hMiyxZc\",\"inicio\":135,\"fin\":160}",
     "version": 2
   },
   "Gru 2, mi villano favorito - Happy": {
@@ -302,7 +302,7 @@
     "fin": 20,
     "letra": [],
     "aviso": "inicio fijado a mano",
-    "entrada": "{\"cancion\":\"Gru 2, mi villano favorito - Happy\",\"busqueda\":\"Pharrell Williams Happy official audio\",\"preferir\":\"pharrell\",\"video\":\"4m-_cqRsoqA\",\"inicio\":0,\"fin\":20}",
+    "entrada": "{\"cancion\":\"Gru 2, mi villano favorito - Happy\",\"busqueda\":\"Pharrell Williams Happy official audio\",\"preferir\":\"pharrell\",\"video\":\"4m-_cqRsoqA\",\"inicio\":0,\"fin\":20,\"nombre\":\"GRU, MI VILLANO FAVORITO\"}",
     "version": 2
   },
   "Pokémon - Sintonía": {
@@ -403,20 +403,6 @@
     "entrada": "{\"cancion\":\"La abeja Maya - Sintonía\",\"busqueda\":\"La abeja Maya intro castellano España años 70\"}",
     "version": 2
   },
-  "La Patrulla Canina - Sintonía": {
-    "cancion": "La Patrulla Canina - Sintonía",
-    "video": "kuFg6CCyaLc",
-    "videoTitulo": "la patrulla canina (intro) (castellano)",
-    "canal": "Cuenta Hackeada",
-    "duracionVideo": 40,
-    "desfaseLetra": null,
-    "inicio": 0,
-    "fin": 20,
-    "letra": [],
-    "aviso": null,
-    "entrada": "{\"cancion\":\"La Patrulla Canina - Sintonía\",\"busqueda\":\"La Patrulla Canina intro castellano España\"}",
-    "version": 2
-  },
   "CantaJuego - Soy una taza": {
     "cancion": "CantaJuego - Soy una taza",
     "video": "fTzTFQbdYEQ",
@@ -455,7 +441,7 @@
     "fin": 62,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Los payasos de la tele - Hola, Don Pepito\",\"busqueda\":\"Hola Don Pepito Gaby Fofó Miliki\",\"preferir\":\"gaby|fof[oó]|miliki|payasos\"}",
+    "entrada": "{\"cancion\":\"Los payasos de la tele - Hola, Don Pepito\",\"busqueda\":\"Hola Don Pepito Gaby Fofó Miliki\",\"preferir\":\"gaby|fof[oó]|miliki|payasos\",\"nombre\":\"LOS PAYASOS DE LA TELE\"}",
     "version": 2
   },
   "Canción popular - Susanita tiene un ratón": {
@@ -469,7 +455,7 @@
     "fin": 89,
     "letra": [],
     "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Canción popular - Susanita tiene un ratón\",\"busqueda\":\"Susanita tiene un ratón Gaby Fofó Miliki\",\"preferir\":\"susanita\"}",
+    "entrada": "{\"cancion\":\"Canción popular - Susanita tiene un ratón\",\"busqueda\":\"Susanita tiene un ratón Gaby Fofó Miliki\",\"preferir\":\"susanita\",\"nombre\":\"SUSANITA TIENE UN RATÓN\"}",
     "version": 2
   }
 }
