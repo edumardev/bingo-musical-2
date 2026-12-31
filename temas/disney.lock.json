@@ -437,11 +437,11 @@
     "canal": "FlixOlé",
     "duracionVideo": 140,
     "desfaseLetra": null,
-    "inicio": 42,
-    "fin": 62,
+    "inicio": 40,
+    "fin": 50,
     "letra": [],
-    "aviso": "sin letra sincronizada: tramo por defecto",
-    "entrada": "{\"cancion\":\"Los payasos de la tele - Hola, Don Pepito\",\"busqueda\":\"Hola Don Pepito Gaby Fofó Miliki\",\"preferir\":\"gaby|fof[oó]|miliki|payasos\",\"nombre\":\"LOS PAYASOS DE LA TELE\"}",
+    "aviso": "editado a mano",
+    "entrada": "{\"cancion\":\"Los payasos de la tele - Hola, Don Pepito\",\"busqueda\":\"Hola Don Pepito Gaby Fofó Miliki\",\"preferir\":\"gaby|fof[oó]|miliki|payasos\",\"nombre\":\"LOS PAYASOS DE LA TELE - Hola, Don...\",\"video\":\"dhtsDUqRLDg\",\"inicio\":40,\"fin\":50}",
     "version": 2
   },
   "Canción popular - Susanita tiene un ratón": {
