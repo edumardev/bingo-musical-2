@@ -356,11 +356,11 @@
     "canal": "",
     "duracionVideo": 0,
     "desfaseLetra": null,
-    "inicio": 20,
-    "fin": 40,
+    "inicio": 17,
+    "fin": 30,
     "letra": [],
     "aviso": "editado a mano",
-    "entrada": "{\"cancion\":\"David el Gnomo - Sintonía\",\"video\":\"d3eXSS8NVPw\",\"inicio\":20,\"fin\":40}",
+    "entrada": "{\"cancion\":\"David el Gnomo - Sintonía\",\"video\":\"d3eXSS8NVPw\",\"inicio\":17,\"fin\":30}",
     "version": 2
   },
   "Las tres mellizas - Sintonía": {
