@@ -188,7 +188,7 @@
       "Te envío poemas de mi puño y letra"
     ],
     "aviso": null,
-    "entrada": "\"Carlos Baute & Marta Sánchez - Colgando en tus manos\"",
+    "entrada": "{\"cancion\":\"Carlos Baute & Marta Sánchez - Colgando en tus manos\",\"nombre\":\"COLGANDO EN TUS MANOS - CARLOS BAUTE\"}",
     "version": 2
   },
   "Shakira - Waka Waka (Esto es África)": {
@@ -330,7 +330,7 @@
       "Girls hit your hallelujah (whoo)"
     ],
     "aviso": null,
-    "entrada": "\"Mark Ronson & Bruno Mars - Uptown Funk\"",
+    "entrada": "{\"cancion\":\"Mark Ronson & Bruno Mars - Uptown Funk\",\"nombre\":\"UPTOWN FUNK - BRUNO MARS\"}",
     "version": 2
   },
   "Justin Timberlake - Can't Stop the Feeling!": {
@@ -500,7 +500,7 @@
       "Que ya no quiero nada que no sea contigo"
     ],
     "aviso": null,
-    "entrada": "\"Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52\"",
+    "entrada": "{\"cancion\":\"Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52\",\"nombre\":\"BIZARRAP & QUEVEDO\"}",
     "version": 2
   },
   "Miley Cyrus - Flowers": {

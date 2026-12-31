@@ -11,20 +11,29 @@
     "Amaral - Días de verano",
     "Shakira - Hips Don't Lie",
     "Kate Ryan - Ella elle l'a",
-    "Carlos Baute & Marta Sánchez - Colgando en tus manos",
+    {
+      "cancion": "Carlos Baute & Marta Sánchez - Colgando en tus manos",
+      "nombre": "COLGANDO EN TUS MANOS - CARLOS BAUTE"
+    },
     "Shakira - Waka Waka (Esto es África)",
     "Pitbull - Give Me Everything",
     "Adele - Someone Like You",
     "Miley Cyrus - Wrecking Ball",
     "Pharrell Williams - Happy",
-    "Mark Ronson & Bruno Mars - Uptown Funk",
+    {
+      "cancion": "Mark Ronson & Bruno Mars - Uptown Funk",
+      "nombre": "UPTOWN FUNK - BRUNO MARS"
+    },
     "Justin Timberlake - Can't Stop the Feeling!",
     "Ed Sheeran - Shape of You",
     "Aitana & Ana Guerra - Lo malo",
     "Shawn Mendes & Camila Cabello - Señorita",
     "The Weeknd - Blinding Lights",
     "Rauw Alejandro - Todo de ti",
-    "Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52",
+    {
+      "cancion": "Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52",
+      "nombre": "BIZARRAP & QUEVEDO"
+    },
     "Miley Cyrus - Flowers",
     "Karol G - Si antes te hubiera conocido",
     {
