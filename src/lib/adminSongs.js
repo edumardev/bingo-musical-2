@@ -5,7 +5,7 @@
 //    scripts/generar-tematicas.mjs. Aquí se actualizan los tres a la vez para
 //    que el generador no deshaga los cambios.
 import Papa from "papaparse";
-import { construirCsv, lockVigente, nombreCsv, urlEmbed, VERSION_GENERADOR } from "../../scripts/lib/formato.mjs";
+import { construirCsv, lockVigente, nombreCsv, nombreEntrada, urlEmbed, VERSION_GENERADOR } from "../../scripts/lib/formato.mjs";
 import { parseEmbedUrl } from "./youtube";
 
 export const themePaths = (theme) => {
@@ -34,7 +34,9 @@ export function parseTheme(theme, files) {
       const ok = lockVigente(previo, JSON.stringify(entry));
       const song = {
         key: newKey(),
-        name: cancion,
+        name: nombreEntrada(entry, tema.tipo), // tal y como sale en el cartón
+        cancion, // con qué se busca (y clave en el lock)
+        search: "",
         video: ok ? previo.video : (entry.video ?? null),
         start: ok ? previo.inicio : null,
         end: ok ? previo.fin : null,
@@ -43,7 +45,7 @@ export function parseTheme(theme, files) {
         entry,
         lock: ok ? previo : null,
       };
-      song.original = { name: song.name, video: song.video, start: song.start, end: song.end };
+      song.original = { name: song.name, search: "", video: song.video, start: song.start, end: song.end };
       return song;
     });
     return { kind: "generated", tema, songs };
@@ -65,7 +67,7 @@ export function parseTheme(theme, files) {
   return { kind: "manual", songs };
 }
 
-const sameMedia = (s) => s.original && s.video === s.original.video && s.start === s.original.start && s.end === s.original.end;
+const sameMedia = (s) => s.original && (s.video || !s.search) && s.video === s.original.video && s.start === s.original.start && s.end === s.original.end;
 export const isEdited = (s) => !s.original || s.name !== s.original.name || !sameMedia(s);
 
 // Cambios respecto a lo cargado. `structural` = cambia la lista de canciones,
@@ -86,18 +88,33 @@ export function diff(original, songs) {
   };
 }
 
+// Texto con el que se identifica y se busca una canción en temas/<id>.json. El
+// título del cartón es libre y no lo cambia, salvo que se esté poniendo otra
+// canción (título nuevo y vídeo nuevo o sin vídeo).
+function claveBusqueda(s) {
+  if (!s.video && s.search?.trim()) return s.search.trim();
+  const otra = !s.original || (s.name !== s.original.name && (!s.video || s.video !== s.original.video));
+  return otra ? s.name.trim() : s.cancion;
+}
+
 // Problemas que impiden guardar.
 export function validate(kind, songs) {
   const problems = [];
   if (songs.length < 10) problems.push("Hacen falta al menos 10 canciones.");
   const names = new Set();
+  const claves = new Set();
   songs.forEach((s, i) => {
     const label = `Canción ${i + 1}`;
     if (!s.name.trim()) problems.push(`${label}: falta el nombre.`);
-    if (kind === "generated" && !s.name.includes(" - ")) problems.push(`${label}: escribe el nombre como «Artista - Título».`);
     const key = s.name.trim().toLowerCase();
-    if (key && names.has(key)) problems.push(`${label}: «${s.name}» está repetida.`);
+    const repetida = key && names.has(key);
+    if (repetida) problems.push(`${label}: «${s.name}» está repetida.`);
     names.add(key);
+    if (kind === "generated" && key) {
+      const clave = claveBusqueda(s);
+      if (!repetida && claves.has(clave)) problems.push(`${label}: «${clave}» ya está en la temática con otro título.`);
+      claves.add(clave);
+    }
     // En las temáticas generadas se puede dejar vacío: lo busca el generador.
     if (kind === "manual" && !s.video) problems.push(`${label}: falta el vídeo de YouTube.`);
     if (kind === "manual" && (s.start === null || s.end === null)) problems.push(`${label}: falta el inicio o el fin.`);
@@ -124,17 +141,31 @@ export function serialize(theme, kind, tema, songs) {
   const lock = {};
   const filas = [];
   songs.forEach((s, i) => {
-    const cancion = s.name.trim();
+    const cancion = claveBusqueda(s);
     let entry = s.entry;
     let resolved = s.lock;
     if (isEdited(s)) {
-      if (!s.video || s.start === null || s.end === null) {
+      // Los ajustes de búsqueda (preferir, evitar…) solo valen para la misma canción.
+      const previa = typeof s.entry === "object" ? s.entry : {};
+      const base = { ...(cancion === s.cancion ? previa : {}), cancion };
+      delete base.nombre;
+      const nombre = s.name.trim();
+      if (nombre.toUpperCase() !== nombreCsv(cancion, tema.tipo)) base.nombre = nombre;
+
+      if (s.lock && sameMedia(s)) {
+        // Solo cambia el título: vídeo, tramo y letra siguen igual.
+        entry = base;
+        resolved = { ...s.lock, entrada: JSON.stringify(entry) };
+      } else if (!s.video || s.start === null || s.end === null) {
         // Falta vídeo o tramo: lo completa el generador en GitHub Actions.
-        entry = s.video ? { cancion, video: s.video } : cancion;
+        delete base.video;
+        delete base.inicio;
+        delete base.fin;
+        entry = s.video ? { ...base, video: s.video } : base;
+        if (Object.keys(entry).length === 1) entry = cancion;
         resolved = null;
       } else {
-        const extra = s.entry && typeof s.entry === "object" ? s.entry : {};
-        entry = { ...extra, cancion, video: s.video, inicio: s.start, fin: s.end };
+        entry = { ...base, video: s.video, inicio: s.start, fin: s.end };
         const keepLyrics = s.lock && s.lock.video === s.video && s.lock.inicio === s.start;
         resolved = {
           ...(s.lock || {}),
@@ -153,7 +184,7 @@ export function serialize(theme, kind, tema, songs) {
     canciones.push(entry);
     if (resolved) {
       lock[cancion] = resolved;
-      filas.push({ id: i + 1, nombre: nombreCsv(cancion, tema.tipo), url: urlEmbed(resolved.video, resolved.inicio, resolved.fin) });
+      filas.push({ id: i + 1, nombre: nombreEntrada(entry, tema.tipo), url: urlEmbed(resolved.video, resolved.inicio, resolved.fin) });
     }
   });
   const json = (data) => JSON.stringify(data, null, 2) + "\n";

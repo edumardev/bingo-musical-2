@@ -144,6 +144,7 @@ export default function AdminScreen({ onBack }) {
                   index={i}
                   song={s}
                   kind={data.kind}
+                  tipo={data.tema?.tipo}
                   open={open === s.key}
                   onToggle={() => setOpen(open === s.key ? null : s.key)}
                   onChange={(patch) => update(s.key, patch)}
@@ -388,7 +389,7 @@ function TokenForm({ token, onChange, onCancel }) {
   );
 }
 
-function SongRow({ index, song, kind, open, onToggle, onChange, onRemove }) {
+function SongRow({ index, song, kind, tipo, open, onToggle, onChange, onRemove }) {
   const isNew = !song.original;
   const edited = isEdited(song);
   const range = song.start !== null && song.end !== null ? `${mmss(song.start)}–${mmss(song.end)}` : null;
@@ -406,7 +407,7 @@ function SongRow({ index, song, kind, open, onToggle, onChange, onRemove }) {
         {badge}
         <span className="muted">{range || "sin fragmento"}</span>
       </button>
-      {open && <SongEditor song={song} kind={kind} onChange={onChange} onRemove={onRemove} />}
+      {open && <SongEditor song={song} kind={kind} tipo={tipo} onChange={onChange} onRemove={onRemove} />}
     </li>
   );
 }
@@ -441,7 +442,7 @@ function TimeField({ label, value, onChange }) {
   );
 }
 
-function SongEditor({ song, kind, onChange, onRemove }) {
+function SongEditor({ song, kind, tipo, onChange, onRemove }) {
   const [videoText, setVideoText] = useState(song.video ? `https://youtu.be/${song.video}` : "");
   const [playing, setPlaying] = useState(0);
   const [videoError, setVideoError] = useState(null);
@@ -470,9 +471,17 @@ function SongEditor({ song, kind, onChange, onRemove }) {
   return (
     <div className="song-editor">
       <label>
-        Nombre {kind === "generated" ? "(Artista - Título)" : "(como sale en el cartón)"}
-        <input value={song.name} onChange={(e) => onChange({ name: e.target.value })} />
+        Título (como sale en el cartón)
+        <input
+          className="card-name"
+          value={song.name}
+          placeholder="Escribe lo que quieras"
+          onChange={(e) => onChange({ name: e.target.value })}
+        />
       </label>
+      {song.cancion && song.cancion.toUpperCase() !== song.name.toUpperCase() && (
+        <p className="muted small">Canción original: {song.cancion}</p>
+      )}
       {nameChanged && (
         <p className="warn small">
           Si solo corriges una errata no pasa nada. Si pones otra canción, los cartones ya impresos seguirán mostrando
@@ -490,7 +499,19 @@ function SongEditor({ song, kind, onChange, onRemove }) {
       </label>
       {videoError && <p className="error small">{videoError}</p>}
       {kind === "generated" && !song.video && (
-        <p className="muted small">Déjalo vacío y se buscará solo (vídeo y fragmento) al guardar, en unos minutos.</p>
+        <>
+          <p className="muted small">Déjalo vacío y se buscará solo (vídeo y fragmento) al guardar, en unos minutos.</p>
+          <label>
+            Qué buscar en YouTube (opcional, no sale en el cartón)
+            <input
+              value={song.search || ""}
+              placeholder={
+                tipo === "frases" ? "Autor - Frase que dice" : "Artista - Título. Si lo dejas vacío, se busca el título"
+              }
+              onChange={(e) => onChange({ search: e.target.value })}
+            />
+          </label>
+        </>
       )}
       {song.video && (
         <div className="time-row">

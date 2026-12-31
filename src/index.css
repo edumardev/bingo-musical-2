@@ -239,6 +239,7 @@ a.button {
 .song-editor { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0.8rem 0.9rem; }
 .song-editor label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
 .song-editor input { width: 100%; }
+.song-editor .card-name:not(:placeholder-shown), .song-admin .song-name { text-transform: uppercase; }
 .song-editor .actions { justify-content: flex-start; }
 .time-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
 .time-input { display: flex; gap: 0.3rem; }

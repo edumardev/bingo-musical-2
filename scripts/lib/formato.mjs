@@ -22,8 +22,14 @@ export function nombreCsv(cancion, tipo) {
     const [, autor, obra] = artista.trim().match(/^(.*?)\s*(?:\(([^)]*)\))?$/);
     return (obra ? `${autor} - ${obra}` : autor).toUpperCase();
   }
+  if (!titulo.length) return cancion.trim().toUpperCase();
   return `${titulo.join(" - ")} - ${artista}`.toUpperCase();
 }
+
+// Lo que sale en el cartón para una entrada del JSON: su `nombre` si se ha
+// escrito a mano (texto libre) o, si no, el que se deduce de `cancion`.
+export const nombreEntrada = (entrada, tipo) =>
+  entrada?.nombre?.trim().toUpperCase() || nombreCsv(typeof entrada === "string" ? entrada : entrada.cancion, tipo);
 
 export const csvCampo = (s) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 

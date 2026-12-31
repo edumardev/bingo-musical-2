@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { aSegundos, elegirFragmento, mmss, palabrasClave } from "./lib/fragmento.mjs";
 import { localizarFrase, palabrasJson3 } from "./lib/frases.mjs";
-import { VERSION_GENERADOR as VERSION, construirCsv, esSintonia, lockVigente, nombreCsv, urlEmbed } from "./lib/formato.mjs";
+import { VERSION_GENERADOR as VERSION, construirCsv, esSintonia, lockVigente, nombreEntrada, urlEmbed } from "./lib/formato.mjs";
 
 const RAIZ = new URL("..", import.meta.url).pathname;
 const UA = "bingo-musical-generator/1.0";
@@ -29,10 +29,12 @@ const leerJson = (p, defecto) => (existsSync(p) ? JSON.parse(readFileSync(p, "ut
 const escribirJson = (p, datos) => writeFileSync(p, JSON.stringify(datos, null, 2) + "\n");
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// «Artista - Título» da mejores resultados con la letra, pero también vale un
+// texto cualquiera: entonces se busca tal cual.
 function entradaCancion(e) {
   const obj = typeof e === "string" ? { cancion: e } : e;
   const [artista, ...resto] = obj.cancion.split(" - ");
-  if (!resto.length) throw new Error(`Formato «Artista - Título» esperado: ${obj.cancion}`);
+  if (!resto.length) return { ...obj, artista: "", titulo: obj.cancion.trim() };
   return { ...obj, artista: artista.trim(), titulo: resto.join(" - ").trim() };
 }
 
@@ -52,8 +54,12 @@ function buscarYoutube(consulta, n = 8) {
 
 async function buscarLetras(artista, titulo) {
   const url = new URL("https://lrclib.net/api/search");
-  url.searchParams.set("artist_name", artista);
-  url.searchParams.set("track_name", titulo);
+  if (artista) {
+    url.searchParams.set("artist_name", artista);
+    url.searchParams.set("track_name", titulo);
+  } else {
+    url.searchParams.set("q", titulo);
+  }
   for (let intento = 0; intento < 3; intento++) {
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA } });
@@ -105,7 +111,7 @@ async function resolver(c, duracionFragmento, opcionesTema = {}) {
     series: opcionesTema.series || esSintonia(c.cancion),
   };
   const letras = opciones.series ? [] : await buscarLetras(c.artista, c.titulo);
-  const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`;
+  const consulta = c.busqueda || `${c.artista} ${c.titulo} ${opciones.busqueda || "audio"}`.trim();
   const preferido = opciones.preferir ? new RegExp(opciones.preferir, "i") : null;
   const cumple = (v) => !preferido || preferido.test(`${v.titulo} ${v.canal}`);
   // `evitar` (expresión regular) descarta vídeos por su título: versiones, finales...
@@ -333,9 +339,9 @@ async function generarTematica(fichero) {
   }
 
   const filas = resultado
-    .map((r, i) => ({ r, id: i + 1 }))
+    .map((r, i) => ({ r, id: i + 1, nombre: nombreEntrada(tema.canciones[i], tema.tipo) }))
     .filter(({ r }) => !r.error)
-    .map(({ r, id }) => ({ id, nombre: nombreCsv(r.cancion, tema.tipo), url: urlEmbed(r.video, r.inicio, r.fin) }));
+    .map(({ r, id, nombre }) => ({ id, nombre, url: urlEmbed(r.video, r.inicio, r.fin) }));
   writeFileSync(join(RAIZ, "public", `songs-${id}.csv`), construirCsv(filas));
 
   const validas = filas.length;

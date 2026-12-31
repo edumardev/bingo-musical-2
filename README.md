@@ -58,6 +58,8 @@ Para corregir una canción, cambia su entrada por un objeto:
 { "cancion": "Oasis - Wonderwall", "inicio": "1:05", "video": "ID_DEL_VIDEO", "claves": ["anyway"] }
 ```
 
+El cartón muestra `TÍTULO - ARTISTA`. Para que salga otro texto, añade `"nombre": "Lo que quieras"` a la entrada (es lo que hace el área de administración al editar un título): el vídeo y el fragmento no cambian. `cancion` tampoco tiene que llevar guion; si no lo lleva, se busca tal cual.
+
 `inicio` fija el segundo de inicio, `video` fuerza un vídeo concreto y `claves` añade palabras prohibidas. Todos son opcionales.
 
 Para temáticas en las que importa la versión (por ejemplo, el doblaje de España de las canciones Disney), el JSON del tema admite dos campos más:
