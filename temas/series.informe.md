@@ -29,5 +29,5 @@ Fragmentos de 20 s. Revisa sobre todo las filas con aviso.
 | 23 | Ana y los 7 - Sintonía | [Ana y los 7   Cabecera 480p](https://www.youtube.com/watch?v=8PxuLUCEa3s&t=0) | 0:00–0:20 | — |  |
 | 24 | El Equipo A - Sintonía | [5ajAKf_I3SQ](https://www.youtube.com/watch?v=5ajAKf_I3SQ&t=25) | 0:25–0:40 | — | ⚠️ editado a mano |
 | 25 | Manolo & Benito Corporeision - Sintonía | [tHS-3jvsVcc](https://www.youtube.com/watch?v=tHS-3jvsVcc&t=0) | 0:00–0:20 | — | ⚠️ editado a mano |
-| 26 | David el Gnomo - Sintonía | [d3eXSS8NVPw](https://www.youtube.com/watch?v=d3eXSS8NVPw&t=20) | 0:20–0:40 | — | ⚠️ editado a mano |
+| 26 | David el Gnomo - Sintonía | [d3eXSS8NVPw](https://www.youtube.com/watch?v=d3eXSS8NVPw&t=17) | 0:17–0:30 | — | ⚠️ editado a mano |
 | 27 | Las tres mellizas - Sintonía | [YhBntSxpOUg](https://www.youtube.com/watch?v=YhBntSxpOUg&t=51) | 0:51–1:05 | — | ⚠️ editado a mano |
